@@ -89,7 +89,7 @@ Dokumentationsdateien enden exakt auf `-documentation.md` und lösen keine neue 
 
 ## Kommandos im Zielprojekt einrichten
 
-Das mitgelieferte `scripts/documentation.mjs` arbeitet ohne externe Pakete mit Node.js ab Version 18. Kopiere es bei der Einführung beispielsweise nach `scripts/resource-bound-docs.mjs` im Zielprojekt und dokumentiere es dort nach dem Gruppenschema. Der Skill muss später nicht installiert sein, um die Projektprüfung auszuführen.
+Die mitgelieferten `scripts/documentation.mjs` und `scripts/finish.mjs` arbeiten ohne externe Pakete mit Node.js ab Version 18. Kopiere sie bei der Einführung beispielsweise nach `scripts/resource-bound-docs.mjs` und `scripts/resource-bound-finish.mjs` im Zielprojekt und dokumentiere sie dort nach dem Gruppenschema. Der Skill muss später nicht installiert sein, um die Projektprüfung auszuführen.
 
 Ergänze die bestehende `package.json`, ohne andere Skripte oder Metadaten zu überschreiben:
 
@@ -97,12 +97,13 @@ Ergänze die bestehende `package.json`, ohne andere Skripte oder Metadaten zu ü
 {
   "scripts": {
     "docs:index": "node scripts/resource-bound-docs.mjs index",
-    "docs:check": "node scripts/resource-bound-docs.mjs check"
+    "docs:check": "node scripts/resource-bound-docs.mjs check",
+    "docs:finish": "node scripts/resource-bound-finish.mjs"
   }
 }
 ```
 
-Ohne `package.json` lege für die angeforderten npm-Kommandos eine minimale private Datei mit diesen Skripten an. Keine Abhängigkeiten installieren. Bei einem vorhandenen gleichnamigen Prüfkommando integriere die lokale Prüfung nach Prüfung seines Zwecks, statt es blind zu ersetzen. Der Projektpfad ist standardmäßig das Arbeitsverzeichnis; ein expliziter Pfad ist als drittes Argument möglich:
+Ohne `package.json` lege für die angeforderten npm-Kommandos eine minimale private Datei mit diesen Skripten an. Keine Abhängigkeiten installieren. Bei einem vorhandenen gleichnamigen Prüfkommando integriere die lokale Prüfung nach Prüfung seines Zwecks, statt es blind zu ersetzen. Ein vorhandenes `docs:finish` darf nicht sich selbst aufrufen. Der Projektpfad ist standardmäßig das Arbeitsverzeichnis; ein expliziter Pfad ist als drittes Argument möglich:
 
 ```sh
 node /pfad/zum/documentation.mjs check /pfad/zum/projekt
@@ -110,6 +111,22 @@ node /pfad/zum/documentation.mjs check /pfad/zum/projekt
 
 `index` prüft vor dem Schreiben, ob alle erwarteten Dokus vorhanden sind und die Marker gültig sind. Fehlende Erklärungen erzeugt es nicht automatisch. Danach ersetzt bzw. ergänzt es nur die Navigationsblöcke der Ordner-Dokus. `check` arbeitet lesend und meldet fehlende oder verwaiste Dokus, falsche Titel, fehlende Kurzbeschreibungen, fehlende Dateinennungen mit Erklärung, veraltete Wegweiser und kaputte lokale Dateilinks in diesen Dokus. Dateieinträge für entfernte Dateien werden erkannt, wenn sie wie im Beispiel als Absatz oder Listenpunkt mit dem Dateinamen in Backticks beginnen. Anker, externe URLs und fachliche Richtigkeit werden nicht automatisch geprüft. Links in Codeblöcken sind Beispiele und werden ignoriert. Verwendet werden Inline-Links mit relativen Pfaden; kodiere Leerzeichen und Klammern im Linkziel.
 
+## Sparsamer Abschluss
+
+Am Ende eines Prompts mit Dateiänderungen ruft der arbeitende Agent genau einmal auf:
+
+```sh
+npm run --silent docs:finish
+```
+
+Das führt `docs:index` und danach `docs:check` aus; kein zusätzlicher Aufruf der Einzelkommandos nötig. Erfolgreiche Einzelausgaben werden zurückgehalten und durch eine kurze Erfolgszeile ersetzt. Bei einem Fehler endet die Kette mit Exitcode 1; die Diagnose ist auf zwölf Zeilen und 2.000 Zeichen begrenzt. Jeder Kindprozess hat ein Zeitlimit von 30 Sekunden. Bei Bedarf das fehlgeschlagene Einzelkommando gezielt für die volle Diagnose ausführen.
+
+Der Agent kennt seine Änderungen aus der Arbeit; das System braucht dafür keinen Start-Hook, keine Git-Abfragen, keine Snapshots und keinen Sitzungszustand. Bei reinen Fragen ohne Änderungen entfällt der Aufruf. Es gibt keine zusätzliche AI-Prüfrunde bei Erfolg und keine automatische Korrekturschleife. Nach einer Korrektur oder weiteren Änderungen wird erneut geprüft. Bei unverändert wiederholtem Fehler ohne sichere Korrekturmöglichkeit meldet der Agent einen Blocker.
+
+Die fachliche Pflege erfolgt während der normalen Änderungsarbeit: nur betroffene Dokus und relevante Verträge lesen. Unverändert richtige Aussagen werden nicht künstlich umgeschrieben. Die Skripte haben keinen Modellaufruf; die im Agent-Kontext sichtbaren Aufrufe, Erfolgsmeldungen und Fehlertexte können trotzdem Tokens kosten. Der Checker arbeitet weiterhin über den ganzen berücksichtigten Baum; dessen Laufzeit hängt von der Projektgröße ab. Keine pauschale Einsparung versprechen.
+
+Der Abschluss wird durch die Projektanweisung ausgelöst, nicht durch einen unabhängig kontrollierenden Lifecycle-Hook. Das Befolgen der Regel kann dieser Wrapper nicht selbst erzwingen.
+
 ## Agentanweisungen
 
-Verankere im Zielprojekt unter `AGENTS.md`, Abschnitt „Dokumentation“, das vollständige Schema aus dem Skill und die beiden Abschlusskommandos. Nenne dort den tatsächlichen Dateinamen der lokalen Wurzel-Doku. Verwende keine Links auf das Distributionsrepo als Ersatz für die ressourcennahe Projektdokumentation.
+Verankere im Zielprojekt unter `AGENTS.md`, Abschnitt „Dokumentation“, das vollständige Schema aus dem Skill und den sparsamen Abschluss über `docs:finish`. Nenne dort den tatsächlichen Dateinamen der lokalen Wurzel-Doku. Verwende keine Links auf das Distributionsrepo als Ersatz für die ressourcennahe Projektdokumentation.

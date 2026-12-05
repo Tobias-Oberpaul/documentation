@@ -28,13 +28,20 @@ Prüfe mit $resource-bound-documentation die bestehende Projektdokumentation.
 
 Bei der Einführung richtet der Skill lokale Dokus, den Verweis in den Projektanweisungen und die npm-Kommandos ein. Andere Agents nutzen die lokale `AGENTS.md` und die Markdown-Dokus; die automatische Erkennung ihrer Anweisungsdateien hängt vom Agent ab.
 
+## Sparsamer Abschluss pro Prompt
+
+Der Agent führt nach einem Prompt mit Dateiänderungen einmal `npm run --silent docs:finish` aus. Die [lokale Abschlussroutine](resource-bound-documentation/scripts/finish-documentation.md) ruft `docs:index` und `docs:check` nacheinander auf. Erfolgreiche Einzelausgaben bleiben beim Skript; zurück kommt nur eine kurze Erfolgszeile. Es gibt keinen Modellaufruf im Skript und keine zusätzliche AI-Prüfrunde bei Erfolg. Reine Fragen lösen keinen Dokumentationslauf aus.
+
+Der Agent liest und pflegt nur die betroffenen lokalen Dokus. Wenn deren Aussagen korrekt bleiben, ist keine Dokuänderung nötig. Die fachliche Aktualität bleibt Teil der normalen Änderungsarbeit.
+
+Da der Agent seine Dateiänderungen kennt, braucht der Abschluss keinen Start-Hook, keine Git-Snapshots und keinen Sitzungszustand. Die [Formatreferenz](resource-bound-documentation/references/format.md) beschreibt die Einrichtung der drei npm-Kommandos in weiteren Projekten. Das Auslösen bleibt eine verbindliche Agentregel; eine unabhängig erkennende Lifecycle-Überwachung ist nicht eingerichtet.
+
 ## Prüfung dieses Repos
 
 Voraussetzung ist Node.js ab Version 18 mit npm. Keine Installation von Paketen nötig.
 
 ```sh
-npm run docs:index
-npm run docs:check
+npm run --silent docs:finish
 npm test
 ```
 

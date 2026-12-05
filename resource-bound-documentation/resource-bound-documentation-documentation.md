@@ -5,6 +5,7 @@ Aufgaben:
 
 - Dokumentationsqualität oder Arbeitsablauf ändern → [Skillregeln](SKILL-documentation.md); Beispiele im [Referenzbereich](references/references-documentation.md) konsistent halten.
 - Navigationsformat oder Prüfung ändern → [Werkzeugbereich](scripts/scripts-documentation.md); die dort verlinkten Tests und Integrationsregeln mitprüfen.
+- Sparsamen Aufgabenabschluss im Zielprojekt einrichten → [Format und Integration](references/format-documentation.md); das ausführbare Skript liegt im [Werkzeugbereich](scripts/scripts-documentation.md).
 - Auffindbarkeit und vorgeschlagenen Startauftrag ändern → [Agentmetadaten](agents/agents-documentation.md).
 
 <!-- resource-bound:index:start -->

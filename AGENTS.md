@@ -24,11 +24,16 @@ Belege wichtige Aussagen an Code, Tests oder bestehenden Entscheidungen. Trenne 
 
 Prüfe nach Änderungen außerdem einen konkreten Aufgabenweg von der Wurzel zur Ressource und kontrolliere die wichtigen Aussagen am Bestand. Ein erfolgreicher Strukturcheck allein belegt keine fachliche Qualität.
 
-Nach Dateiänderungen immer ausführen:
+### Sparsamer Aufgabenabschluss
+
+Nur die betroffenen lokalen Dokus und Verträge lesen. Ihre fachliche Aktualität während der Änderungsarbeit prüfen. Bleiben die Aussagen korrekt, keine künstliche Dokuänderung, Zeitstempel oder zusätzliche ADR erzeugen. Kein vollständiger Doku-Audit und keine zusätzliche AI-Prüfrunde bei normalen Änderungen.
+
+Der Agent weiß aus seiner Arbeit, ob Dateien geändert wurden. Keine Anfangssnapshots, zusätzlichen Git-Scans oder Sitzungsmarker zur Änderungserkennung erzeugen. Reine Fragen ohne Änderungen lösen keine Prüfung aus. Nach Änderungen startet der Agent die [lokale Abschlussroutine](resource-bound-documentation/scripts/finish-documentation.md) einmal selbst. Sie führt beide Skripte nacheinander aus und hält erfolgreiche Einzelausgaben zurück. Eine automatische Lifecycle-Überwachung ist dafür nicht eingerichtet.
+
+Am Ende eines Prompts mit Dateiänderungen ausführen, nicht nach jedem Edit:
 
 ```sh
-npm run docs:index
-npm run docs:check
+npm run --silent docs:finish
 ```
 
-Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Bei Änderungen am Prüfwerkzeug zusätzlich `npm test` ausführen. Ein grüner Strukturcheck beweist nicht die fachliche Richtigkeit der Erklärungen.
+Der Wrapper führt `docs:index` und danach `docs:check` aus; nicht zusätzlich die Einzelkommandos wiederholen. Nach weiteren Dateiänderungen oder einer Fehlerkorrektur erneut prüfen. Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Bei Änderungen am Prüfwerkzeug zusätzlich `npm test` ausführen. Bei unverändert wiederholtem Fehler ohne sichere Korrekturmöglichkeit den Blocker melden, keine automatische Schleife starten. Ein grüner Strukturcheck beweist nicht die fachliche Richtigkeit der Erklärungen.

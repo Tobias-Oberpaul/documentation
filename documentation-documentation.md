@@ -5,6 +5,7 @@ Aufgaben:
 
 - Agentregeln, Beispiele oder Wegweiser ändern → [Skillbereich](resource-bound-documentation/resource-bound-documentation-documentation.md).
 - Indexierung oder Prüfung anpassen → im Skillbereich dem Wegweiser `scripts` folgen; Auswirkungen auf die [Verhaltenstests](tests/tests-documentation.md) mitprüfen.
+- Prüfung am Promptende einrichten oder deren Kosten verstehen → im [Skillbereich](resource-bound-documentation/resource-bound-documentation-documentation.md) dem Aufgabenweg für die Abschlussroutine folgen.
 - Verbindliche Regeln für dieses Repository nachlesen → [Agentanweisungen](AGENTS-documentation.md).
 
 Die lokale Ordner-Doku dient ausschließlich als Einstieg in diesen Ordner. Fachliche Inhalte bleiben in den verlinkten Gruppen neben ihren Ressourcen.

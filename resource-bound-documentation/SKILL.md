@@ -52,21 +52,30 @@ Bei einer abgelösten Entscheidung dokumentiere den Nachfolger und aktualisiere 
 
 Dateianlage, Verhaltensänderung, Umbenennung, Verschiebung und Löschung müssen im selben Arbeitsauftrag die Doku aktuell halten. Entferne veraltete Dateinennungen. Aktualisiere bei Verschiebungen die alte und neue Gruppendoku sowie eingehende Links. Entferne eine nicht mehr benötigte Gruppendoku nur, wenn ihre noch relevanten Erklärungen erhalten sind. Die Ordner-Doku bleibt bestehen, wenn sie als Wegweiser gebraucht wird.
 
+## Sparsamer Abschluss pro Prompt
+
+- Lies nur die Dokus entlang des Aufgabenwegs und die betroffenen Verträge. Führe für normale Änderungen keinen vollständigen Dokumentationsaudit aus.
+- Prüfe fachliche Aktualität während der ohnehin nötigen Änderungsarbeit. Bleiben die dokumentierten Aussagen wahr, ändere die Doku nicht künstlich. Keine Zeitstempel, Prüfbestätigungen oder neuen ADRs allein zum Nachweis einer Pflege hinzufügen.
+- Prüfe einmal am Ende eines Prompts mit Dateiänderungen, bevor die Aufgabe als abgeschlossen gilt. Nicht nach jedem einzelnen Edit. Bei reinen Fragen ohne Änderungen entfällt die Prüfung.
+- Der Abschluss besteht aus lokalen Skripten ohne Modellaufruf. Starte keine zusätzliche AI-Runde zur Dokuprüfung. Die normale Erfolgsausgabe bleibt kurz; nur Fehler erhalten konkrete Pfade und Hinweise. Wiederhole die Prüfung erst nach weiteren Änderungen oder zur Fehlerkorrektur.
+- Nutze `npm run --silent docs:finish` für den einmaligen lokalen Abschluss. Das Kommando bündelt Indexierung und Prüfung, hält erfolgreiche Einzelausgaben zurück und erzeugt keine automatischen Korrekturschleifen. Nach einem Fehler behebt der arbeitende Agent die konkrete Ursache und prüft erneut; bei einem unverändert wiederholten Fehler ohne sichere Korrekturmöglichkeit meldet er den Blocker, statt endlos weiterzuarbeiten.
+
+Der Agent weiß aus seiner Arbeit, ob er Dateien geändert hat. Verlange deshalb keine Anfangssnapshots, zusätzliche Git-Scans, Sitzungsmarker oder Aktivierung von Lifecycle-Hooks allein zur Änderungserkennung. Die Abschlussregel gilt für alle Agents, die die Projektanweisungen befolgen; das Skript erzwingt nicht von selbst, dass es aufgerufen wird.
+
 Starte später im lokalen Wurzeldokument und folge nur den relevanten Ordner- und Gruppenlinks. Ordner-Dokus können außerhalb des generierten Blocks wenige konkrete Aufgabenrouten enthalten, etwa „Rezeptformat ändern → Parsergruppe → verlinkter Verbraucher“. Formuliere das als Aufgabe und verlinke die jeweils nächste zuständige lokale Doku. Lies den tatsächlichen Bestand vor einer Änderung; eine Doku kann veraltet sein. Bei Widersprüchen kläre anhand von Code, Tests und geltenden Entscheidungen, welcher Stand korrekt ist, und repariere den Widerspruch im autorisierten Umfang. Folge bereichsübergreifenden Verträgen gezielt, statt sämtliche Dokus zu laden.
 
 ## Projektintegration und Abschluss
 
 Verlinke die lokale Wurzel-Doku aus dem vorhandenen Projekteinstieg. Ergänze die vorhandene `AGENTS.md` unter „Dokumentation“ um das Schema, die Navigation, den Qualitätsmaßstab für Agents und die Pflegepflicht. Ohne bestehende Agentanweisungen lege eine entsprechende `AGENTS.md` an. Behaupte keine garantierte Erkennung durch alle Agentprodukte.
 
-Richte beim Einführen `docs:index` und `docs:check` nach der Referenz ein; erhalte vorhandene npm-Skripte. `docs:index` aktualisiert ausschließlich die markierten Navigationsabschnitte der lokalen Ordner-Dokus. Es schreibt keine fachlichen Erklärungen und legt fehlende Dokus nicht als inhaltsleere Platzhalter an.
+Richte beim Einführen `docs:index`, `docs:check` und den gebündelten Aufruf `docs:finish` nach der Referenz ein; erhalte vorhandene npm-Skripte. `docs:index` aktualisiert ausschließlich die markierten Navigationsabschnitte der lokalen Ordner-Dokus. Es schreibt keine fachlichen Erklärungen und legt fehlende Dokus nicht als inhaltsleere Platzhalter an.
 
-Nach Dateiänderungen immer in dieser Reihenfolge ausführen:
+Am Ende eines Prompts mit Dateiänderungen führt der Agent einmal aus:
 
 ```sh
-npm run docs:index
-npm run docs:check
+npm run --silent docs:finish
 ```
 
-Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Falls Laufzeit oder Projektkommandos fehlen, behebe dies im autorisierten Einführungsumfang; andernfalls melde den konkreten Blocker und behaupte keinen erfolgreichen Abschluss.
+Dieses Kommando führt `docs:index` und `docs:check` in dieser Reihenfolge aus. Nicht zusätzlich beide Einzelschritte starten. In einem bestehenden Projekt ohne Wrapper ist dieselbe Folge aus den beiden Einzelkommandos zulässig. Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Falls Laufzeit oder Projektkommandos fehlen, behebe dies im autorisierten Einführungsumfang; andernfalls melde den konkreten Blocker und behaupte keinen erfolgreichen Abschluss.
 
 Prüfe zusätzlich die Nutzbarkeit für Agents: Folge für eine konkrete Aufgabe vom Wurzeldokument bis zum Änderungsort. Sind die betroffene Ressource, relevante Verbraucher und eine passende Prüfung erreichbar, ohne den gesamten Baum zu lesen? Verifiziere die wesentlichen Aussagen gegen den Bestand. Beim Einführen wähle repräsentative Aufgaben aus unterschiedlichen Bereichen; bei Pflege genügt die konkrete Änderung. Berichte Strukturprüfung und fachliche Prüfung getrennt und benenne offene Lücken. Ein grüner Checker beweist keine fachliche Aktualität.

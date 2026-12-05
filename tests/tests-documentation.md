@@ -8,4 +8,5 @@ Die Tests legen temporäre Projekte an und entfernen nur ihre jeweils eigens ers
 
 - Elternordner [documentation/](../documentation-documentation.md)
 - Gruppe [documentation](documentation-documentation.md) — Sichert das beobachtbare Verhalten der Gruppierung, Ordnernavigation und Prüfmeldungen ab.
+- Gruppe [finish](finish-documentation.md) — Sichert den einmaligen lokalen Dokumentationsabschluss ohne zusätzliche Erfolgsausgaben ab.
 <!-- resource-bound:index:end -->

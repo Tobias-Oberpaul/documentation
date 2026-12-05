@@ -15,4 +15,6 @@ Implementiert die lokale Navigation und die strukturelle Prüfung des Dokumentat
 
 Die [npm-Kommandos](../../package.json) rufen die CLI auf; die [Verhaltenstests](../../tests/documentation-documentation.md) importieren `run`. Die [Integrationsreferenz](../references/format-documentation.md) erklärt das Kopieren in Zielprojekte. Änderungen an Modi, Argumenten oder Markern müssen diese Verbraucher berücksichtigen.
 
-Bei Änderungen der Navigation auch den Fall einer geänderten Kurzbeschreibung und den Erhalt lokaler Linkziele prüfen. `npm test` führt die Verhaltenstests aus. Danach `npm run docs:index` und `npm run docs:check` gegen den echten Repositorybestand ausführen. Die Texte der Zielbeschreibungen sind redaktionelle Auswahlhilfen; der Checker kann ihre Relevanz nicht bewerten.
+Die [Abschlussroutine](finish-documentation.md) ruft dieselben npm-Kommandos auf, wenn der Agent sie am Aufgabenende startet. Sie hält erfolgreiche Einzelausgaben zurück und erzeugt keine fachlichen Erklärungen. Eine Änderung der Kommandonamen muss auch diesen Verbraucher berücksichtigen.
+
+Bei Änderungen der Navigation auch den Fall einer geänderten Kurzbeschreibung und den Erhalt lokaler Linkziele prüfen. `npm test` führt die Verhaltenstests aus. Danach einmal `npm run --silent docs:finish` gegen den echten Repositorybestand ausführen; dies bündelt Indexierung und Prüfung. Die Texte der Zielbeschreibungen sind redaktionelle Auswahlhilfen; der Checker kann ihre Relevanz nicht bewerten.
