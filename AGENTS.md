@@ -14,6 +14,16 @@ Jede Änderung an Dateien muss die Projekt-Doku aktuell halten. Beginne bei [doc
 - Ordner-Dokus erklären ihren eigenen Bereich und verlinken lokale Gruppendokus, direkte Unterordner sowie den Elternordner. Automatisch erzeugte Wegweiser stehen innerhalb der Marker `resource-bound:index:start` und `resource-bound:index:end`; fachliche Erklärungen stehen außerhalb.
 - Bei Änderungen, Umbenennungen, Verschiebungen und Löschungen die lokalen Erklärungen und eingehenden Links mitpflegen. Gründe nicht erfinden; unbekannte historische Entscheidungen ausdrücklich als unbekannt kennzeichnen.
 
+### Qualität für Agents
+
+Die Dokus sind Arbeitswissen für Agents. Beschreibe konkrete Verantwortlichkeiten, relevante Abhängigkeiten, nicht offensichtliche Verträge und Änderungsfolgen. Verlinke Produzenten, Verbraucher und passende Tests direkt an ihren lokalen Orten. Eine Dateigruppe muss fachliche Beziehungen zu anderen Gruppen sichtbar machen, wenn sie für Änderungen wichtig sind.
+
+Kurzbeschreibungen in Zeile 2 dienen im generierten Wegweiser als Auswahlhilfe. Ergänze bei Bedarf wenige Aufgabenrouten außerhalb des Blocks: Aufgabe → zuständige lokale Gruppe → betroffene Schnittstelle oder Prüfung. Einfache Ressourcen brauchen einen präzisen Satz; komplexe Bereiche brauchen zusätzlich ihren Änderungskontext. Keine Endnutzeranleitung, leeren Standardabschnitte oder vollständigen Inhaltskopien anlegen.
+
+Belege wichtige Aussagen an Code, Tests oder bestehenden Entscheidungen. Trenne aktuelle Rolle, geltenden Vertrag und historische Begründung. Relevante Unsicherheit explizit markieren. Kleine Gründe bleiben lokal in der Gruppendoku; folgenreiche Entscheidungen mit Alternativen können eine lokale ADR erhalten. Bestehende ADR-Konventionen erhalten, kein zentrales Archiv einführen.
+
+Prüfe nach Änderungen außerdem einen konkreten Aufgabenweg von der Wurzel zur Ressource und kontrolliere die wichtigen Aussagen am Bestand. Ein erfolgreicher Strukturcheck allein belegt keine fachliche Qualität.
+
 Nach Dateiänderungen immer ausführen:
 
 ```sh

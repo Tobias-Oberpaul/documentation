@@ -1,4 +1,6 @@
 # format
-Erklärt das Schema mit lokalen Beispielen und die Integration des Prüfwerkzeugs.
+Zeigt lokale Aufgabenwege, Änderungsfolgen, ADRs und die Integration der Prüfkommandos.
 
-`format.md` zeigt Gruppen- und Ordnerdokus, die gemeinsame Doku für gleichnamige Gruppen und Ordner, Assetbeschreibungen sowie Indexmarker. Die Anleitung zur Einbindung der npm-Kommandos macht den Checker im Zielprojekt unabhängig von einer weiterhin installierten Skill-Kopie.
+`format.md` konkretisiert die [Skillregeln](../SKILL-documentation.md) mit Gruppen- und Ordnerdokus, Aufgabenrouten, Quellenverweisen und lokalen ADRs. Die npm-Integration macht das [Prüfwerkzeug](../scripts/documentation-documentation.md) im Zielprojekt unabhängig von einer weiterhin installierten Skill-Kopie.
+
+Bei Änderungen am Markerformat oder den generierten Auswahlhilfen die Implementierung und ihre Tests mitprüfen. Die fachlichen Beispielsätze sind ein hypothetisches Projekt; sie dürfen nicht als Beleg für das Verhalten eines Zielprojekts übernommen werden.

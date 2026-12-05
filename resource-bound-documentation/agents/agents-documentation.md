@@ -7,5 +7,5 @@ Die eigentlichen Arbeitsregeln liegen eine Ebene höher in der Skill-Anleitung. 
 ## Wegweiser
 
 - Elternordner [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
-- Gruppe [openai](openai-documentation.md)
+- Gruppe [openai](openai-documentation.md) — Beschreibt die Anzeige und den vorgeschlagenen Aufruf des Skills.
 <!-- resource-bound:index:end -->

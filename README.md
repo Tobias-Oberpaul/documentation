@@ -1,9 +1,11 @@
 # Resource Bound Documentation
-Ein wiederverwendbarer Skill für Dokumentation direkt bei den Ressourcen eines Projekts.
+Ein wiederverwendbarer Skill für Agent-Dokumentation direkt bei den Ressourcen eines Projekts.
 
 Dateien mit gleichem Namen bis zum ersten Punkt teilen sich eine lokale `<gruppe>-documentation.md`. Die Ordner-Doku erklärt ihren eigenen Bereich und verlinkt Gruppen und direkte Unterordner. Agents folgen diesen Wegweisern bis zum relevanten Ort, ohne vorher die gesamte Projektdokumentation zu lesen.
 
 Erklärungen bleiben neben Code, Tests, Konfiguration, Rezepten und Assets. Sie halten fest, was eine Ressource macht, warum sie gebraucht wird und welche Verträge bei Änderungen zählen. Unbekannte Entscheidungsgründe werden als offen markiert. Es entsteht keine separate Dokumentationsbibliothek.
+
+Die erzeugte Projektdokumentation richtet sich ausschließlich an Agents. Sie liefert knappen Änderungskontext: Zuständigkeit, relevante Produzenten und Verbraucher, nicht offensichtliche Verträge und konkrete Prüfwege. Die Wegweiser zeigen die Kurzbeschreibung jedes Ziels, damit ein Agent den passenden Bereich vor dem Öffnen auswählen kann. Kleine Gründe stehen in der lokalen Gruppendoku; folgenreiche Entscheidungen können eine dort verlinkte lokale ADR bekommen.
 
 ## Einstieg
 

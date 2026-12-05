@@ -64,13 +64,20 @@ async function inventory(root) {
   return directories;
 }
 
-function navigation(directory) {
+function navigation(directory, contents) {
+  const description = absolute => {
+    const summary = (contents.get(absolute) ?? '').split('\n')[1]?.trim() ?? '';
+    // Keep summary words without transplanting relative Markdown links into a
+    // different directory. The detailed explanation stays at its original path.
+    const plain = summary.replace(/!?\[([^\]]*)\]\((?:<[^>]*>|[^)]*)\)/g, '$1').replace(/[`*_[\]<>\\]/g, '');
+    return plain ? ` — ${plain}` : '';
+  };
   const lines = [start, '## Wegweiser', ''];
   if (directory.parent) lines.push(`- Elternordner [${label(directory.parent.name)}/](../${encode(docName(directory.parent.name))})`);
   for (const name of [...directory.expected.keys()].sort()) {
-    if (name !== docName(directory.name)) lines.push(`- Gruppe [${label(name.slice(0, -suffix.length))}](${encode(name)})`);
+    if (name !== docName(directory.name)) lines.push(`- Gruppe [${label(name.slice(0, -suffix.length))}](${encode(name)})${description(path.join(directory.absolute, name))}`);
   }
-  for (const child of directory.children) lines.push(`- Ordner [${label(child.name)}/](${encode(child.name)}/${encode(docName(child.name))})`);
+  for (const child of directory.children) lines.push(`- Ordner [${label(child.name)}/](${encode(child.name)}/${encode(docName(child.name))})${description(path.join(child.absolute, docName(child.name)))}`);
   if (lines.length === 3) lines.push('Keine weiteren lokalen Gruppen oder Unterordner.');
   lines.push(end);
   return lines.join('\n');
@@ -111,6 +118,19 @@ export async function run(mode, target = process.cwd()) {
   const directories = await inventory(root);
   const errors = [];
   const writes = [];
+  const contents = new Map();
+  // Read only regular docs once, including summaries used by local navigation.
+  for (const directory of directories) {
+    for (const name of directory.expected.keys()) {
+      const absolute = path.join(directory.absolute, name);
+      try {
+        if (!(await fs.lstat(absolute)).isFile()) throw new Error('Doku muss eine reguläre Datei sein.');
+        contents.set(absolute, (await fs.readFile(absolute, 'utf8')).replace(/\r\n/g, '\n'));
+      } catch (error) {
+        errors.push(`${slash(path.relative(root, absolute))}: ${error.code === 'ENOENT' ? 'Dokumentation fehlt.' : error.message}`);
+      }
+    }
+  }
   let documents = 0;
   for (const directory of directories) {
     for (const existing of directory.docs) {
@@ -120,14 +140,8 @@ export async function run(mode, target = process.cwd()) {
       const absolute = path.join(directory.absolute, name);
       const relative = slash(path.relative(root, absolute));
       const report = message => errors.push(`${relative}: ${message}`);
-      let text;
-      try {
-        if (!(await fs.lstat(absolute)).isFile()) throw new Error('Doku muss eine reguläre Datei sein.');
-        text = (await fs.readFile(absolute, 'utf8')).replace(/\r\n/g, '\n');
-      } catch (error) {
-        report(error.code === 'ENOENT' ? 'Dokumentation fehlt.' : error.message);
-        continue;
-      }
+      const text = contents.get(absolute);
+      if (text === undefined) continue;
       documents++;
       const [heading, summary] = text.split('\n');
       if (heading !== `# ${name.slice(0, -suffix.length)}`) report('Titel muss dem Gruppen- oder Ordnernamen entsprechen.');
@@ -150,7 +164,7 @@ export async function run(mode, target = process.cwd()) {
         }
       }
       if (name === docName(directory.name)) {
-        const expected = navigation(directory);
+        const expected = navigation(directory, contents);
         if (mode === 'index') {
           const next = marker.block ? text.replace(marker.block, expected) : `${text.trimEnd()}\n\n${expected}\n`;
           if (next !== text) writes.push({ absolute, text: next });

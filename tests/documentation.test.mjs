@@ -46,6 +46,27 @@ test('fehlende und unvollständige Dokus verhindern alle Indexschreibvorgänge',
   assert.match((await run('check', f.root)).errors.join('\n'), /sword.test.ts/);
 });
 
+test('Wegweiser zeigen Zielrollen und erkennen veraltete Kurzbeschreibungen', async t => {
+  const f = await fixture(t, {
+    'sword.ts': '',
+    'sword-documentation.md': '# sword\nBerechnet den Schaden für Schwertangriffe.\n\n`sword.ts` löst Treffer auf.\n\nDetails bleiben nur in dieser Gruppe.\n',
+    'effects/glow.ts': '',
+    'effects/glow-documentation.md': '# glow\nZeichnet Trefferreaktionen.\n\n`glow.ts` zeichnet einen Leuchteffekt.\n',
+    'effects/effects-documentation.md': '# effects\nZeichnet [Trefferreaktionen](glow.ts) aus dem Ereignisvertrag.\n'
+  });
+  assert.deepEqual((await run('index', f.root)).errors, []);
+  const before = await fs.readFile(path.join(f.root, f.folderDoc), 'utf8');
+  assert.match(before, /sword-documentation.md\) — Berechnet den Schaden für Schwertangriffe/);
+  assert.match(before, /effects-documentation.md\) — Zeichnet Trefferreaktionen aus dem Ereignisvertrag/);
+  assert.doesNotMatch(before, /Details bleiben nur/);
+  assert.deepEqual((await run('check', f.root)).errors, []);
+  await f.write('sword-documentation.md', '# sword\nBerechnet Treffer für Vorschau und Spiel.\n\n`sword.ts` löst Treffer auf.\n');
+  assert.match((await run('check', f.root)).errors.join('\n'), /Wegweiser fehlt oder ist veraltet/);
+  assert.equal(await fs.readFile(path.join(f.root, f.folderDoc), 'utf8'), before);
+  assert.deepEqual((await run('index', f.root)).errors, []);
+  assert.deepEqual((await run('check', f.root)).errors, []);
+});
+
 test('Ordnerdoku übernimmt die gleichnamige Gruppe; assets braucht nur Ordnerdokus', async t => {
   const f = await fixture(t, {
     'weapons/weapons.ts': '',

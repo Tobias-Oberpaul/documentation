@@ -1,6 +1,6 @@
 # SKILL
-Definiert den wiederverwendbaren Arbeitsablauf für Dokumentation neben den Ressourcen.
+Definiert Agent-Arbeitswissen, lokale Aufgabenwege und die Qualitätsprüfung ressourcennaher Dokumentation.
 
-`SKILL.md` macht den Skill auffindbar und erklärt Gruppierung, Ordnernavigation, belegbare Entscheidungsgründe, Einführung, Pflege und Audit. Die Anleitung bindet den Abschluss von Änderungen an einen erfolgreichen `docs:check`, damit der nächste Agent aktuelle Wegweiser vorfindet.
+`SKILL.md` macht den Skill auffindbar und steuert Einführung, Pflege und Audit. Es fordert erreichbare Verbraucher, konkrete Änderungsfolgen und belegte Verträge, damit ein Agent Änderungen beurteilen kann. Der Abschluss verlangt Strukturprüfung und eine zum Auftrag passende fachliche Kontrolle.
 
-Die ausführlichen Formatbeispiele liegen in der verlinkten Referenz; ihre Inhalte werden hier nicht dupliziert.
+Bei Änderungen an Schema oder Qualitätsmaßstab die [Formatbeispiele](references/format-documentation.md) und die [Projektanweisungen](../AGENTS-documentation.md) konsistent halten. Änderungen am maschinellen Format betreffen außerdem das [Prüfwerkzeug](scripts/documentation-documentation.md). Eine reine Änderung der Formulierungen erfordert keinen neuen Verhaltenstest.

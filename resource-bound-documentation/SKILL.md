@@ -1,10 +1,10 @@
 ---
 name: resource-bound-documentation
-description: Erstellt und pflegt Dokumentation direkt neben Projektressourcen mit lokalen Gruppen- und Ordnerdokumenten sowie verlinkten Wegweisern für Agents. Nutze den Skill zur Einführung dieses Systems, bei Änderungen in entsprechend dokumentierten Projekten oder für einen Dokumentationsaudit.
+description: Erstellt und pflegt ressourcennahe Dokumentation für Agents mit Aufgabenwegen, Verantwortlichkeiten, Änderungsfolgen und belegten Entscheidungen. Nutze den Skill zur Einführung lokaler Gruppen- und Ordnerdokus, zur Pflege bei Ressourcenänderungen oder für einen Dokumentationsaudit.
 ---
 
 # Resource Bound Documentation
-Dokumentiere Ressourcen dort, wo sie liegen, und führe Agents über lokale Wegweiser zum relevanten Bereich.
+Dokumentiere für nachfolgende Agents: Sie sollen den Änderungsort finden, Abhängigkeiten erkennen und die geltenden Verträge erhalten können. Die Dokumentation liegt bei den Ressourcen.
 
 ## Verbindliches Schema
 
@@ -14,9 +14,9 @@ Dokumentiere Ressourcen dort, wo sie liegen, und führe Agents über lokale Wegw
 - Innerhalb von `assets/` reicht die jeweilige Ordner-Doku. Nenne jedes Rezept bzw. jede Assetdatei dort mit einem erklärenden Satz; erzeuge keine Gruppendokus für einzelne Assets.
 - Jedes Dokument dieses Systems beginnt mit `# name`, gefolgt von einer Kurzbeschreibung direkt in der nächsten Zeile. `name` ist der Gruppen- oder Ordnername, ohne `-documentation.md`.
 - Ausgenommen sind `node_modules`, `out`, `dist`, Dotfiles und Dotordner sowie `package.json`, `tsconfig*.json` und `vite.config.*`. Dateien mit dem Suffix `-documentation.md` sind selbst die Dokumentation und lösen keine neuen Ressourcengruppen aus.
-- Ordner-Dokus erklären ihren eigenen Bereich und verlinken lokale Gruppendokus und direkte Unterordner. Erzeuge keine zentrale Bibliothek und keine Inhaltskopien.
+- Ordner-Dokus erklären ihren eigenen Bereich und verlinken lokale Gruppendokus und direkte Unterordner. Ihre Kurzbeschreibungen werden als Auswahlhilfe im Wegweiser angezeigt. Erzeuge keine zentrale Bibliothek und keine Kopien fachlicher Erklärungen.
 
-Lies [references/format.md](references/format.md) für Beispiele, Navigation und die Integration der Prüfkommandos.
+Lies [references/format.md](references/format.md) beim Einführen oder strukturellen Überarbeiten für Beispiele, lokale Entscheidungen und die Integration der Prüfkommandos.
 
 ## Bestand und Auftrag
 
@@ -26,21 +26,37 @@ Lies zuerst vorhandene `AGENTS.md`, insbesondere „Dokumentation“, und ermitt
 - **Pflegen:** Folge der Ordner-Doku vom Projekteinstieg zum betroffenen Bereich. Lies die geänderten Ressourcen und relevanten Verträge; aktualisiere deren lokale Dokus und betroffene Verweise.
 - **Audit:** Prüfe den angefragten Bereich und berichte Lücken mit Pfaden. Bei einem reinen Prüfauftrag keine Dateien ändern und `docs:index` nicht ausführen, weil es Wegweiser schreibt.
 
-## Erklären statt nacherzählen
+## Qualitätsmaßstab für Agents
 
-Beschreibe für jede Datei **was sie tut** und **warum sie gebraucht wird**. Lies dafür Implementierung, Verbraucher, Tests und vorhandene Entscheidungen. Halte den Kontext fest, den ein nachfolgender Agent für Änderungen braucht: Verantwortung, Verträge, Seiteneffekte, Invarianten und überraschende Einschränkungen. Halte belegte Gründe und Vermutungen auseinander. Wenn der historische Entscheidungsgrund unbekannt ist, sage das und beschreibe die belegbare aktuelle Rolle.
+Schreibe knappes Arbeitswissen. Keine Einführung für Endnutzer, Marketingtexte, nacherzählten Dateinamen oder Listen sämtlicher Funktionen. Ein einfacher Helfer braucht einen präzisen Satz; eine zentrale Ressource braucht ihre entscheidenden Zusammenhänge. Lege keine leeren Standardabschnitte, redundanten Statusfelder oder Zeitstempel zur vermeintlichen Aktualitätsbestätigung an.
 
-Verwende vorhandene Kommentare und Fachdokumente als maßgebliche Detailquellen und verlinke sie aus der lokalen Gruppendoku. Erfinde keine Entscheidungen und kopiere keine komplette API-Referenz. Geheimniswerte und personenbezogene Inhalte gehören nicht in die Doku. Dokumentiere eine Konfiguration über ihre Wirkung, einen Test über den geschützten Vertrag und ein Asset über Verwendung und Herkunft.
+Die lokale Doku beantwortet im relevanten Umfang:
+
+- **Ort und Zuständigkeit:** Welche Verantwortung hat die Gruppe, was gehört in andere Bereiche? Formuliere die Kurzbeschreibung in Zeile 2 so, dass ein Agent damit den passenden Zweig wählen kann.
+- **Dateirollen:** Nenne jede Datei in Backticks mit konkreter Aufgabe und ihrer Rolle im Zusammenspiel. Beschreibe Tests über den geschützten Vertrag, Assets über Verwendung und Herkunft.
+- **Beziehungen:** Verlinke relevante Produzenten, Verbraucher, gemeinsame Datenformate und Tests am tatsächlichen Ort. Dateigruppen sind eine Ablagekonvention; fachliche Abhängigkeiten können andere Gruppen und Ordner verbinden.
+- **Änderungsfolgen:** Benenne konkrete Auslöser und Konsequenzen, etwa „Bei Änderung des Rezeptformats Parser und Validierung anpassen; Kompatibilität mit diesem Test prüfen.“ Nenne einen passenden vorhandenen Test bzw. ein verifiziertes Prüfkommando. Behaupte keine vollständige Auswirkungsliste, wenn der Bestand sie nicht belegt.
+- **Verträge und Gründe:** Erhalte nicht offensichtliche Invarianten, Seiteneffekte, Fehlerverhalten und begründete Trade-offs. Erkläre vor allem Wissen, das sich nicht zuverlässig aus einer einzelnen Datei ablesen lässt.
+
+Lies die Ressource und ihre relevanten Aufrufer, Tests und Entscheidungen, bevor du diese Aussagen festschreibst. Verlinke die konkrete Quelle nahe einer wichtigen Aussage; nutze bevorzugt stabile Dateipfade und benannte Symbole statt schnell veraltender Zeilennummern. Unterscheide beobachtetes Verhalten, geltenden Vertrag und historische Begründung. Markiere eine Vermutung oder eine für Änderungen relevante offene Frage ausdrücklich. Erfinde keine historische Entscheidung und verteile keine inhaltsleeren „Warum unbekannt“-Sätze über alle Dateien.
+
+Verwende vorhandene Kommentare und Fachdokumente als maßgebliche Detailquellen. Kopiere keine API-Referenzen, Funktionssignaturen oder veränderlichen Standardwerte, die ein Agent direkt an der verlinkten Quelle nachlesen kann. Geheimniswerte und personenbezogene Inhalte gehören nicht in die Doku.
+
+## Lokale Entscheidungen und ADRs
+
+Kurze Gründe bleiben in der zuständigen Gruppendoku. Verwende eine eigene ADR nur für eine folgenreiche, nicht offensichtliche Entscheidung mit ernsthaften Alternativen, beispielsweise einen Persistenzvertrag oder eine Kompatibilitätsgrenze. Erhalte vorhandene ADR-Konventionen. Neue ADRs liegen bei dem verantwortlichen Bereich, werden aus betroffenen Gruppendokus verlinkt und enthalten Kontext, Status, Alternativen, Grund und Konsequenzen. Das Namensbeispiel in der Referenz hält sie in derselben Ressourcengruppe. Keine ADR pro Datei und kein separates zentrales Entscheidungsarchiv einführen.
+
+Bei einer abgelösten Entscheidung dokumentiere den Nachfolger und aktualisiere die aktuell geltenden Verträge. Historische Begründungen dürfen nicht als heutiges Verhalten erscheinen.
 
 ## Pflege bei jeder Änderung
 
 Dateianlage, Verhaltensänderung, Umbenennung, Verschiebung und Löschung müssen im selben Arbeitsauftrag die Doku aktuell halten. Entferne veraltete Dateinennungen. Aktualisiere bei Verschiebungen die alte und neue Gruppendoku sowie eingehende Links. Entferne eine nicht mehr benötigte Gruppendoku nur, wenn ihre noch relevanten Erklärungen erhalten sind. Die Ordner-Doku bleibt bestehen, wenn sie als Wegweiser gebraucht wird.
 
-Starte später im lokalen Wurzeldokument und folge nur den relevanten Ordner- und Gruppenlinks. Lies den tatsächlichen Bestand vor einer Änderung; eine Doku kann veraltet sein. Folge bereichsübergreifenden Verträgen gezielt, statt sämtliche Dokus zu laden.
+Starte später im lokalen Wurzeldokument und folge nur den relevanten Ordner- und Gruppenlinks. Ordner-Dokus können außerhalb des generierten Blocks wenige konkrete Aufgabenrouten enthalten, etwa „Rezeptformat ändern → Parsergruppe → verlinkter Verbraucher“. Formuliere das als Aufgabe und verlinke die jeweils nächste zuständige lokale Doku. Lies den tatsächlichen Bestand vor einer Änderung; eine Doku kann veraltet sein. Bei Widersprüchen kläre anhand von Code, Tests und geltenden Entscheidungen, welcher Stand korrekt ist, und repariere den Widerspruch im autorisierten Umfang. Folge bereichsübergreifenden Verträgen gezielt, statt sämtliche Dokus zu laden.
 
 ## Projektintegration und Abschluss
 
-Verlinke die lokale Wurzel-Doku aus dem vorhandenen Projekteinstieg. Ergänze die vorhandene `AGENTS.md` unter „Dokumentation“ um das Schema, die Navigation und die Pflegepflicht. Ohne bestehende Agentanweisungen lege eine entsprechende `AGENTS.md` an. Behaupte keine garantierte Erkennung durch alle Agentprodukte.
+Verlinke die lokale Wurzel-Doku aus dem vorhandenen Projekteinstieg. Ergänze die vorhandene `AGENTS.md` unter „Dokumentation“ um das Schema, die Navigation, den Qualitätsmaßstab für Agents und die Pflegepflicht. Ohne bestehende Agentanweisungen lege eine entsprechende `AGENTS.md` an. Behaupte keine garantierte Erkennung durch alle Agentprodukte.
 
 Richte beim Einführen `docs:index` und `docs:check` nach der Referenz ein; erhalte vorhandene npm-Skripte. `docs:index` aktualisiert ausschließlich die markierten Navigationsabschnitte der lokalen Ordner-Dokus. Es schreibt keine fachlichen Erklärungen und legt fehlende Dokus nicht als inhaltsleere Platzhalter an.
 
@@ -51,4 +67,6 @@ npm run docs:index
 npm run docs:check
 ```
 
-Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Falls Laufzeit oder Projektkommandos fehlen, behebe dies im autorisierten Einführungsumfang; andernfalls melde den konkreten Blocker und behaupte keinen erfolgreichen Abschluss. Der strukturelle Check ersetzt keine fachliche Kontrolle: Prüfe im bearbeiteten Umfang Aussagen, Gründe und Verträge gegen die Ressourcen sowie einen Navigationspfad von der Wurzel zum Änderungsort.
+Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Falls Laufzeit oder Projektkommandos fehlen, behebe dies im autorisierten Einführungsumfang; andernfalls melde den konkreten Blocker und behaupte keinen erfolgreichen Abschluss.
+
+Prüfe zusätzlich die Nutzbarkeit für Agents: Folge für eine konkrete Aufgabe vom Wurzeldokument bis zum Änderungsort. Sind die betroffene Ressource, relevante Verbraucher und eine passende Prüfung erreichbar, ohne den gesamten Baum zu lesen? Verifiziere die wesentlichen Aussagen gegen den Bestand. Beim Einführen wähle repräsentative Aufgaben aus unterschiedlichen Bereichen; bei Pflege genügt die konkrete Änderung. Berichte Strukturprüfung und fachliche Prüfung getrennt und benenne offene Lücken. Ein grüner Checker beweist keine fachliche Aktualität.

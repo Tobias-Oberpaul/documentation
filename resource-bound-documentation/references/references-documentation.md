@@ -7,5 +7,5 @@ Die Referenz ergänzt die knappe Skill-Anleitung um ein ausgefülltes Beispiel u
 ## Wegweiser
 
 - Elternordner [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
-- Gruppe [format](format-documentation.md)
+- Gruppe [format](format-documentation.md) — Zeigt lokale Aufgabenwege, Änderungsfolgen, ADRs und die Integration der Prüfkommandos.
 <!-- resource-bound:index:end -->

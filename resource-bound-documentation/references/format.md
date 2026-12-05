@@ -28,10 +28,15 @@ Erzeugt Schwertangriffe und sichert deren Schadensvertrag ab.
 
 ## Verträge und Entscheidungen
 
-Ein Angriff darf ein Ziel höchstens einmal treffen. Der historische Grund für die aktuelle Reichweitenformel ist unbekannt; ihre Randfälle sind im Test festgehalten.
+Ein Angriff darf ein Ziel höchstens einmal treffen. Die Grenze wird in [sword.test.ts](sword.test.ts) geprüft. Der historische Grund für die aktuelle Reichweitenformel ist unbekannt.
+
+## Änderungsfolgen
+
+- Bei Änderung der Reichweite die Grenzfälle in [sword.test.ts](sword.test.ts) und die Vorschau als Verbraucher der Berechnung prüfen.
+- Wenn sich das Trefferereignis ändert, die [visuellen Verbraucher](effects/effects-documentation.md) mit anpassen.
 ```
 
-Dies ist ein Formatbeispiel. Übernimm dessen fachliche Behauptungen nur, wenn sie im Zielprojekt belegt sind. Optional sind Abschnitte zu Schnittstellen, Invarianten, Herkunft und offenen Fragen; ein kurzer Text genügt für einfache Ressourcen.
+Dies ist ein Formatbeispiel. Übernimm dessen fachliche Behauptungen nur, wenn sie im Zielprojekt belegt sind. Verlinke im tatsächlichen Projekt auch den konkreten Verbraucher der Vorschau. Entscheidend sind erreichbare Quellen und Änderungsfolgen; ein kurzer Text genügt für einfache Ressourcen. Lege keine leeren Rubriken für nicht vorhandene Informationen an.
 
 `weapons-documentation.md`:
 
@@ -39,20 +44,40 @@ Dies ist ein Formatbeispiel. Übernimm dessen fachliche Behauptungen nur, wenn s
 # weapons
 Enthält die Angriffslogik für die ausrüstbaren Waffen.
 
-Für Schadensberechnung wähle die jeweilige Waffengruppe; visuelle Trefferreaktionen liegen im Unterordner effects.
+Aufgaben:
+- Schwertschaden ändern → [Schwertlogik und Grenztests](sword-documentation.md).
+- Trefferreaktion ändern → [visuelle Effekte](effects/effects-documentation.md).
 
 <!-- resource-bound:index:start -->
 ## Wegweiser
 
-- Gruppe [bow](bow-documentation.md)
-- Gruppe [sword](sword-documentation.md)
-- Ordner [effects/](effects/effects-documentation.md)
+- Gruppe [bow](bow-documentation.md) — Berechnet Pfeilflug und Bogentreffer.
+- Gruppe [sword](sword-documentation.md) — Erzeugt Schwertangriffe und sichert deren Schadensvertrag ab.
+- Ordner [effects/](effects/effects-documentation.md) — Zeichnet visuelle Trefferreaktionen.
 <!-- resource-bound:index:end -->
 ```
 
-Die Marker begrenzen den automatisch aktualisierten Teil. Schreibe fachliche Erklärungen außerhalb dieses Blocks. Unterordner erhalten im Block außerdem einen relativen Elternlink. Es werden nur lokale Nachbarn und direkte Unterordner verlinkt; Inhalte bleiben an ihrem ursprünglichen Ort.
+Die Marker begrenzen den automatisch aktualisierten Teil. Schreibe fachliche Erklärungen und die wenigen hilfreichen Aufgabenrouten außerhalb dieses Blocks. Unterordner erhalten im Block außerdem einen relativen Elternlink. Die Auswahlhilfe hinter jedem Gruppen- und Unterordnerlink stammt aus Zeile 2 der Zieldoku. Formuliere diese Kurzbeschreibung konkret genug, dass ein Agent den passenden Zweig wählen kann. Relative Links und Formatierungen aus der Kurzbeschreibung werden beim Übernehmen in den Wegweiser entfernt. Nur diese knappe Auswahlhilfe wird übernommen; die Erklärung selbst bleibt bei der Ressource.
 
 Heißt z. B. eine Datei `weapons.ts` im Ordner `weapons/`, enthält `weapons-documentation.md` zusätzlich deren Dateierklärung außerhalb des Blocks. Es entsteht keine zweite Doku derselben Gruppe.
+
+## Entscheidungen am verantwortlichen Ort
+
+Ein kurzer Grund steht direkt bei der Dateigruppe. Eine eigene ADR lohnt sich, wenn ein Agent andernfalls eine folgenreiche Entscheidung mit ernsthaften Alternativen versehentlich rückgängig machen könnte. Verwende vorhandene Konventionen; ohne solche kann z. B. `sword.decision-single-hit.md` neben `sword.ts` liegen. Sie gehört damit weiterhin zur Gruppe `sword` und wird in deren Doku als Datei erklärt und verlinkt.
+
+Eine solche ADR hält knapp fest:
+
+- **Status:** gilt, vorgeschlagen oder durch eine verlinkte Entscheidung abgelöst. Eine nachträglich rekonstruierte Begründung als solche kennzeichnen.
+- **Kontext:** konkrete Einschränkung oder zu lösendes Problem mit Quelle.
+- **Entscheidung und Alternativen:** welche Option warum gewählt bzw. verworfen wurde; keine plausiblen Gründe nachträglich erfinden.
+- **Konsequenzen:** geltender Vertrag, bewusste Nachteile und Auslöser für eine Neubewertung.
+- **Nachweise:** relevante Implementierung, Tests oder bestehende Entscheidungsquellen verlinken.
+
+Es gibt keinen Zwang zu einer ADR pro Gruppe. Lege kein neues zentrales Archiv an. Bei bereichsübergreifenden Entscheidungen liegt die Erklärung beim verantwortlichen Bereich; andere Gruppen verlinken sie. Die aktuelle Gruppendoku beschreibt den geltenden Stand und verweist für die Historie auf die Entscheidung.
+
+## Fachliche Abschlussprüfung
+
+Wähle eine konkrete Aufgabe und folge den Wegweisern vom Einstieg zur Ressource. Prüfe, ob du ohne Volllektüre den Änderungsort, seine wichtigen Verbraucher und einen passenden vorhandenen Test findest. Kontrolliere die relevanten Aussagen an diesen Quellen. Bei einer Pflegeaufgabe ist das die tatsächliche Änderung, bei Einführung eine Auswahl repräsentativer Aufgaben. Die Strukturprüfung kann diesen Nutzbarkeitstest nicht ersetzen.
 
 ## Assets und Ausnahmen
 
