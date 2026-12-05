@@ -1,0 +1,11 @@
+{
+  "name": "resource-bound-documentation",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "docs:index": "node resource-bound-documentation/scripts/documentation.mjs index",
+    "docs:check": "node resource-bound-documentation/scripts/documentation.mjs check",
+    "test": "node --test tests/documentation.test.mjs"
+  }
+}
