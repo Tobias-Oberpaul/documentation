@@ -53,11 +53,17 @@ New records belong with their owning implementation or design area. The owning d
 
 When a decision is superseded, link its successor and update current contracts and the local discovery summary. Historical rationale must not be presented as current behavior. A prototype direction is not an accepted product requirement, and another branch is not automatically visible to an agent. This workflow needs no second skill installed.
 
+Use a plain decision `Status:` field with `exploring`, `proposed`, `accepted`, `superseded`, or `abandoned`, and show that same value as an inline code badge in its local summary. Evaluate nonaccepted directions; preserve accepted choices within scope; follow successors for current guidance. `Accepted` proves neither its supporting claims nor requirement fulfillment. Keep ordinary resource documents free of automatic verified or up-to-date stamps.
+
+Label material uncertain claims with `Observation:` for actual scoped findings with sources, `Hypothesis:` for unestablished explanations, and `Unknown:` for missing evidence. Do not label every paragraph or add confidence scores. If a target project already uses equivalent lifecycle terms, map meanings once without silently changing authority. No separate decision skill or status-check process is required.
+
 ## Connect central requirements
 
 If the project has central requirements, read relevant ones through local references or the topic index. Link applicable stable IDs outside generated navigation with a short explanation of when they matter. Do not copy requirement definitions into resource documents or maintain an exhaustive file-to-requirement map.
 
 Requirements describe intended behavior; resource documentation explains implementation. Change requirements only for an intentional product change, never to excuse a defect. This introduces no mandatory tests or extra AI round. Both areas share one finish step per prompt. This skill remains usable without a requirements system and does not invent product intent from code.
+
+Requirement statuses describe applicability: `active` is confirmed current intent, `proposed` is unconfirmed, and `retired` is historical. These are not implementation or fulfillment measurements, and an accepted decision does not activate a proposed requirement.
 
 ## Maintain during changes
 

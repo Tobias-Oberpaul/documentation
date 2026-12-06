@@ -1,6 +1,8 @@
 # Skill contracts
 Define the governing product requirements for the assistant and its cooperating capabilities.
 
+Default requirement status: active
+
 These rules come from explicit user requests about requirements, resource documentation, English output, and limited overhead. No automatic fulfilled status or test obligation is implied.
 
 <a id="req-skills-001"></a>
@@ -10,6 +12,10 @@ Develop requirements, resource documentation, and decision-record capabilities t
 <a id="req-context-001"></a>
 ## REQ-CONTEXT-001 — English documentation
 Write all repository content and all documentation created or maintained by the assistant's skills in English, regardless of conversation language. Preserve necessary technical identifiers, paths, and proper names.
+
+<a id="req-context-002"></a>
+## REQ-CONTEXT-002 — Distinct status meanings
+Use consistent lifecycle labels and reading rules to distinguish current, proposed, and historical context. Keep decision acceptance, requirement applicability, and the basis of a claim separate; labels must not imply factual proof or implementation fulfillment. Use lightweight text fields and relevant local summaries without mandatory badges on every document, confidence scores, or an additional review process.
 
 <a id="req-docs-001"></a>
 ## REQ-DOCS-001 — Documentation beside resources

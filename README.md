@@ -24,6 +24,12 @@ A requirement may apply across many files and areas. Its authoritative definitio
 
 Do not read every skill reference or the complete decision history on every task. Local summaries identify the next useful link. Routine edits do not need historical records unless they challenge a relevant constraint. [Agent instructions](AGENTS.md#choose-context-by-question) define this repository's actual entry paths.
 
+## Understand information status
+
+The [shared status convention](context-statuses.md) explains how agents use the information. Decision records move through `exploring`, `proposed`, `accepted`, `superseded`, or `abandoned`. Requirements use `active`, `proposed`, or `retired`. Material claims can use `Observation:`, `Hypothesis:`, or `Unknown:` where uncertainty matters.
+
+For a decision, use a single plain-text status field and show that same value as an inline badge in its local discovery summary. `Accepted` means a choice was established within its scope, not that every claim is proven or every requirement is fulfilled. Proposals invite evaluation; superseded records lead to their successors. No external badge service, numerical confidence score, or status stamp on every document is needed.
+
 ## Working on a task
 
 1. Find the relevant requirements and implementation area through local documentation or the requirements topic index.

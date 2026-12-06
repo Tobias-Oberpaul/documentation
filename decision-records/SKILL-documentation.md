@@ -3,4 +3,6 @@ Define a single workflow from exploration findings to scoped decisions without m
 
 `SKILL.md` controls when to preserve material rationale, how to label status and evidence, and which context an agent reads for a given question. It distinguishes an accepted decision from an exploration direction and keeps summaries local.
 
+Its lifecycle and claim-prefix meanings implement [REQ-CONTEXT-002](../requirements/skill-contracts.md#req-context-002). Keep the core meanings self-contained and aligned with the [shared convention](../context-statuses.md), including exact status display in local summaries and no inference of truth from acceptance.
+
 Keep the [format guidance](references/format-documentation.md) aligned with [REQ-DECISIONS-001](../requirements/skill-contracts.md#req-decisions-001) and [REQ-ROUTING-001](../requirements/skill-contracts.md#req-routing-001). The skill creates no additional finish process or automatic sharing between branches.

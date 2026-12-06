@@ -17,6 +17,14 @@ Keep intended product behavior in one authoritative place so agents can align ch
 
 Read [references/format.md](references/format.md) when introducing or restructuring the system for storage, IDs, sources, examples, and links.
 
+## Requirement status and evidence
+
+Use `active` for confirmed applicable product behavior, `proposed` for unconfirmed intent, and `retired` for a rule that no longer applies. Active means binding intent, not implemented or fulfilled. Keep proposals separate and preserve retired IDs with their notices and replacements. Decision status `accepted` does not activate a proposed requirement.
+
+When a distinction is needed, use a plain `Status: <value>` field in the entry. A confirmed collection can declare `Default requirement status: active` once; explicit exceptions override it and unconfirmed proposals stay visibly separate. Existing clearly binding entries need no repeated field. Do not infer status from arbitrary unlabeled content. Preserve existing equivalent terminology and map meanings once rather than changing approval through a cosmetic rename.
+
+For a material explanatory claim, `Observation:` means an actual scoped finding with a source, `Hypothesis:` an unestablished explanation or expected effect, and `Unknown:` missing evidence. These labels do not establish product intent or factual proof. Use them only when uncertainty matters, without confidence percentages, automatic fulfillment badges, or a new review process.
+
 ## Introduce or inspect the system
 
 Read existing agent instructions and find established requirements, product decisions, and explicit user requests. Preserve an existing authoritative requirements location and ID convention; do not create a competing system. Without one, use `requirements/README.md` as a small topic index with requirements in topic files beneath it. A small project may start with a single requirements file.

@@ -80,6 +80,10 @@ Do not create a record per group, prompt, or edit, and do not introduce a new ce
 
 Parallel explorations may have distinct scoped records and a later synthesis linking them. Do not imply that another agent can see unpushed notes or other branches automatically. Publish or merge only when authorized by the task. This adds no check process or AI review round; preserve material findings during the existing work.
 
+The record owns one plain `Status:` field using `exploring`, `proposed`, `accepted`, `superseded`, or `abandoned`; show the same value as an inline code badge in the local discovery link. Keep it consistent in the same edit. Accepted choices apply within their scope, proposals invite evaluation, and superseded history leads to its successor. Acceptance is not factual verification or requirement fulfillment.
+
+Use `Observation:`, `Hypothesis:`, and `Unknown:` only where a material claim's basis needs clarification. An observation needs actual evidence and scope; a hypothesis remains unestablished. Do not generate external badge images, confidence scores, or verified/up-to-date stamps for ordinary resource documents.
+
 ## Factual verification
 
 Follow a concrete task from the root to its resource. Check that the change location, important consumers, and a useful existing check are discoverable without reading everything. Verify significant claims at their sources. Use representative tasks during introduction and the actual change during maintenance. Structural checking cannot replace this.

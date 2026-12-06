@@ -28,12 +28,15 @@ Define intended behavior when picking up and stacking items.
 
 <a id="req-inventory-003"></a>
 ## REQ-INVENTORY-003 — Stack limit
+Status: active
 Picking up an item must not exceed any stack's defined capacity. Excess items remain at the pickup location.
 
 Basis: an explicit product decision about full stacks.
 ```
 
 This states observable behavior and its important boundary without requiring test code or a fixed metadata schema. Include the basis only when supported; link an actual specification or issue when available. Do not copy the fictional decision into a real project's binding requirements.
+
+The optional status line makes applicability explicit. Use `active` for confirmed applicable intent, `proposed` for unconfirmed intent, and `retired` for a rule that no longer applies. A file containing confirmed requirements can instead declare `Default requirement status: active` once and explicitly mark exceptions. Keep unconfirmed proposals visibly separate. Do not add repeated fields merely to decorate existing clearly binding entries. Active is not an implementation or fulfillment status, and an accepted decision does not activate a proposal.
 
 `REQ-INVENTORY-003` is the stable ID; `req-inventory-003` is its explicit anchor. Keep the anchor through title changes. Follow existing ID conventions. Without one, use `REQ-<TOPIC>-<NUMBER>`, check for collisions, and allocate numbers within the topic prefix. Use uppercase IDs and lowercase anchors. File names and line numbers do not identify a requirement.
 
@@ -48,6 +51,7 @@ For an actually replaced rule, keep a short notice at the old anchor:
 ```markdown
 <a id="req-inventory-003"></a>
 ## REQ-INVENTORY-003 — Stack limit
+Status: retired
 Replaced by [REQ-INVENTORY-008](#req-inventory-008). The new product decision changes how excess items are handled.
 ```
 
@@ -71,6 +75,8 @@ Start behavior questions from affected requirements. Implementation questions fo
 
 An exploration direction is not an accepted requirement. A scoped implementation decision may provide rationale but does not automatically establish product intent. Keep detailed alternatives in the record and intended behavior in the requirement. Add no duplicate narrative or validation process.
 
+For material evidence distinctions, an `Observation:` needs an actual source and scope, a `Hypothesis:` remains unestablished, and `Unknown:` records a gap. These prefixes label the basis of a claim, not approval of a requirement. Avoid numerical confidence and automatic verified or fulfilled badges.
+
 ## Agent instructions
 
 Extend existing `AGENTS.md` using the actual entry path:
@@ -87,6 +93,7 @@ No test obligation or extra AI review round arises merely from having requiremen
 Leave requirements unchanged when their statements remain correct.
 For why questions, follow local decision summaries to relevant records rather than reading all history.
 An exploration proposal or prototype choice is not automatically a binding requirement.
+Requirement statuses are active, proposed, and retired. A confirmed collection may declare an active default once; explicit exceptions override it. Active does not mean implemented, and accepted decision status does not activate a proposal.
 ```
 
 These instructions persist without the skill being loaded, but cannot independently enforce compliance. Do not add tools, npm packages, hooks, or automated tests just to maintain this collection.

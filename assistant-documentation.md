@@ -5,6 +5,6 @@ Own the cross-capability decision about preserving rationale and routing agent c
 
 ## Current decision
 
-- [Context routing and decision records](assistant.decision-context-routing.md) — accepted for this repository; consult when changing capability boundaries, decision lifecycle, or how agents choose what to read.
+- [Context routing and decision records](assistant.decision-context-routing.md) — `accepted` for this repository; consult when changing capability boundaries, lifecycle meanings, or how agents choose what to read.
 
 The record implements [REQ-ROUTING-001](requirements/skill-contracts.md#req-routing-001). Detailed skill mechanics remain with the owning capability.

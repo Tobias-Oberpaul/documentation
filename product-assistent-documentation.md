@@ -8,6 +8,7 @@ Tasks:
 - Preserve exploration findings or investigate a choice → [decision-record capability](decision-records/decision-records-documentation.md).
 - Ask why these capabilities and reading routes were chosen → [current decision summary](assistant-documentation.md), then its linked record if needed.
 - Read governing product rules → [central requirements](requirements/requirements-documentation.md).
+- Interpret a lifecycle badge or uncertain claim → [shared status meanings](context-statuses-documentation.md), only when needed to use that information.
 - Change indexing or checking → follow the documentation capability to its scripts and linked [behavior checks](tests/tests-documentation.md).
 - Read repository instructions → [agent rules](AGENTS-documentation.md).
 
@@ -19,6 +20,7 @@ Choose a route by question; do not open every branch. Authoritative requirements
 - Group [AGENTS](AGENTS-documentation.md) — Route agent context by question and establish the shared requirements, documentation, and decision workflow.
 - Group [README](README-documentation.md) — Introduce assistant capabilities and reading routes for requirements, implementation, and decision rationale.
 - Group [assistant](assistant-documentation.md) — Own the cross-capability decision about preserving rationale and routing agent context.
+- Group [context-statuses](context-statuses-documentation.md) — Own the shared meaning and reading behavior of lifecycle labels and material claim prefixes.
 - Directory [decision-records/](decision-records/decision-records-documentation.md) — Package scoped exploration findings and decision rationale with selective reading routes for agents.
 - Directory [product-requirements/](product-requirements/product-requirements-documentation.md) — Package the independent capability for central requirements and targeted local references.
 - Directory [requirements/](requirements/requirements-documentation.md) — Keep intended product rules central and route agents to their canonical entries.

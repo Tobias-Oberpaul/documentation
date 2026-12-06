@@ -16,17 +16,17 @@ Current conclusion: Try a sequential preview with one pinned reference. This is 
 
 ## Alternatives and findings
 
-- Side by side: the four-variant prototype required horizontal scrolling. This observation concerns that prototype, not every possible grid design.
-- Sequential preview: keeps the reference visible while the candidate changes. Whether subtle differences remain easy to spot is still a hypothesis.
+Observation: The four-variant side-by-side prototype required horizontal scrolling. This concerns that prototype, not every possible grid design.
+Hypothesis: Sequential preview with a pinned reference could reduce comparison effort.
 
 ## Open question
 
-Can people reliably compare small visual differences with this interaction?
+Unknown: Can people reliably compare small visual differences with this interaction?
 ```
 
 In a real record, link the actual prototype or evidence supporting an observation. Do not manufacture evidence, measurements, or accepted decisions to complete a template. Include a relevant requirement link if one exists. Omit empty sections. Most small records need only a few sentences.
 
-When a decision is established, retain the file and question. Change the status and current conclusion, state the supported reason, meaningful rejected alternatives, consequences, and unresolved limitations. Do not require a separate ADR that copies the same content. Architectural choices may use the project's ADR terminology; this format also covers consequential design and product interaction choices.
+When a decision is established, retain the file and question. Change the status and current conclusion, state the supported reason, meaningful rejected alternatives, consequences, and unresolved limitations. Acceptance does not turn a hypothesis into an observation; keep unresolved claims labeled. Do not require a separate ADR that copies the same content. Architectural choices may use the project's ADR terminology; this format also covers consequential design and product interaction choices.
 
 If different contributors explored separate approaches, keep distinct records such as `comparison.decision-grid.md` and `comparison.decision-pinned-reference.md`. A synthesis may link them and record the selected direction. Preserve source distinctions and do not claim a shared conclusion that was never reached.
 
@@ -37,10 +37,12 @@ In the owning `comparison-documentation.md`, describe each actual group file and
 ```markdown
 ## Active exploration
 
-- [Comparing variants](comparison.decision-pinned-reference.md) — exploring; consult when changing comparison layout or asking why the pinned-reference direction is being tried.
+- [Comparing variants](comparison.decision-pinned-reference.md) — `exploring`; consult when changing comparison layout or asking why the pinned-reference direction is being tried.
 ```
 
 After acceptance, move that entry to a current-decisions section and summarize the consequence. Link history through the applicable record instead of putting every old branch on the routine reading path. For a minor reason that needs no record, one sentence in the local document is sufficient.
+
+The inline code label is the badge; it displays the record's `Status:` value rather than a second independent field. Keep both consistent when the lifecycle changes. Use `exploring` and `proposed` as nonbinding context, `accepted` within its actual scope, `superseded` through its successor, and `abandoned` as historical findings. Do not label every local document or paragraph. No external badge images or verification process is needed.
 
 Records are project resources. If resource-bound documentation is in use, the record above belongs to group `comparison`; the owning group document names the actual file and describes its role. The record's first line and immediate summary also follow the English document convention.
 
@@ -70,6 +72,8 @@ Start with the task and the local project entry point. Do not load all requireme
 
 Routine work need not read historical decisions unless it changes a relevant constraint. Stop expanding context when the task can be performed or answered with supported claims; report a material gap instead of reading everything.
 Keep records in English. Capture material findings and supported decision summaries during normal work. Prototypes and hypotheses are not team acceptance.
+Use one decision Status field: exploring, proposed, accepted, superseded, or abandoned. Display its value in the local summary. Acceptance is scoped and does not prove supporting claims or requirement fulfillment.
+Use Observation, Hypothesis, and Unknown prefixes only for material evidence distinctions. Proposed or retired requirements do not become active merely because a decision is accepted.
 Use the existing shared finish once after file changes; add no extra AI round, test obligation, hook, or snapshot process.
 ```
 

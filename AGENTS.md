@@ -18,6 +18,12 @@ Start with the task and choose the matching route. Do not load all requirements,
 
 Use the local summary before opening a full record. Routine work need not read history unless it asks why, compares directions, or changes a relevant constraint. Stop expanding context when the task can be performed or answered with supported claims; identify a material gap rather than reading everything. The [decision capability](decision-records/SKILL.md) contains the detailed workflow and is needed only for recording or investigating material rationale.
 
+## Information status
+
+Use the [shared status convention](context-statuses.md) when a lifecycle or evidence distinction matters. Decision statuses are `exploring`, `proposed`, `accepted`, `superseded`, and `abandoned`; requirement statuses are `active`, `proposed`, and `retired`. Keep these separate from material claim prefixes `Observation:`, `Hypothesis:`, and `Unknown:`.
+
+Use one plain `Status:` field near the top of a decision record and display the same value as an inline code badge in its local summary. Read `accepted` within its actual scope, not as proof or requirement fulfillment. Evaluate proposals; use successors for superseded guidance; read history only when relevant. Requirements may use a declared collection default rather than repeated fields on every entry. Do not infer approval or certainty from an unlabeled document, a badge color, or a passing structure check. Add no confidence scores, mandatory paragraph badges, or extra review process.
+
 ## Product requirements
 
 The authoritative entry point is [requirements/README.md](requirements/README.md). Read affected IDs through local references or the topic index before a change. The [skill contracts](requirements/skill-contracts.md) record the confirmed product goals for this repository.

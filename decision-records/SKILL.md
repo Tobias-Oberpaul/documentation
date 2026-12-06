@@ -37,12 +37,19 @@ Make the question, current status, scope, and present conclusion visible near th
 
 ## Status and source discipline
 
-- **Exploring:** alternatives and findings exist; no conclusion is binding.
-- **Proposed:** a direction is suggested but not accepted for the stated scope.
-- **Accepted:** the choice has actually been established for the stated scope. Identify the user/team decision or clearly delegated authority when relevant. An agent selecting a prototype does not establish team-wide agreement.
-- **Superseded or abandoned:** preserve the important reason and link the successor when one exists. Do not erase a meaningful rejected alternative.
+- `exploring`: alternatives and findings exist; use them for exploration, not as binding guidance.
+- `proposed`: a direction is suggested but not accepted; evaluate it without presenting it as established.
+- `accepted`: the choice is actually established for its stated scope. Preserve the relevant choice unless an authorized change supersedes it. Identify the user/team decision or clearly delegated authority when relevant. A prototype choice does not establish team-wide agreement.
+- `superseded`: follow the successor for current guidance; use this record only when history matters.
+- `abandoned`: the direction was discontinued; relevant findings may inform comparisons but establish neither current guidance nor a universal ban.
 
-Use the project's existing equivalent statuses if present. Separate observations, hypotheses, proposals, and accepted choices. Do not infer human motives, agreement, or historical rationale from final code. If evidence is missing, say what is unknown. A reconstruction must be labeled and supported by available sources; plausibility is not evidence.
+Store one `Status: <value>` field near the top and show the same value as an inline text badge in the local discovery summary. The record owns the value; update the summary in the same edit when it changes. `Accepted` concerns the choice within its scope, not the truth of every supporting claim or requirement fulfillment. A record may be accepted while a supporting hypothesis remains unresolved.
+
+Separate the basis of material claims with `Observation:` for an actual scoped finding with its source, `Hypothesis:` for an unestablished explanation or expected effect, and `Unknown:` for missing evidence or an answer. Use these only where the distinction matters, not on every sentence. A label does not verify a claim. Do not add confidence percentages, automatic verification badges, or a status on every ordinary document.
+
+Use the project's existing equivalent statuses if present and map their meanings once in the existing instructions or legend. Do not infer human motives, agreement, or historical rationale from final code. A reconstruction must be labeled and supported by available sources; plausibility is not evidence.
+
+If a legacy lifecycle is unknown, record that gap with `Unknown:` instead of assigning acceptance merely to fill the field. Do not reconstruct all history just to add labels.
 
 An accepted decision does not silently override a product requirement. If the task clearly authorizes a behavior change, keep the relevant requirement and current local summary aligned. Otherwise surface the specific conflict instead of rewriting product intent.
 
