@@ -23,6 +23,8 @@ Read existing agent instructions and find established requirements, product deci
 
 Record only supported intended behavior. An explicit user request or an accepted product specification may authorize a requirement. Code, observations, and tests can help explain behavior but do not by themselves prove product intent. Mark unsupported deductions as proposals or open questions outside the binding requirements. Do not replace a confirmed contract with a conjecture.
 
+An exploration direction or accepted implementation choice is not automatically a binding product requirement. Use a decision record as evidence of product intent only when its authority and scope support that interpretation. Detailed alternatives and historical reasons stay in their record; the requirement keeps the intended behavior.
+
 Link the central entry point from existing agent instructions. Ordinary Markdown paths and IDs work without another installed skill. Preserve local resource documentation.
 
 ## Before and during a change
@@ -31,6 +33,8 @@ Link the central entry point from existing agent instructions. Ordinary Markdown
 2. Read affected requirements and their relevant dependencies only. Align the change during normal development; do not start an extra AI review round.
 3. For a bug fix or refactor, preserve requirements that remain correct. For an intentional behavior change authorized by the request, update the affected requirement and local references in the same task.
 4. A clear new user request may supersede an older requirement; record the intended new state. If it is unclear whether a conflict is intentional, ask about that specific conflict and continue only with independent work. Do not invent a priority decision.
+
+Follow the project's reading routes. Questions about implementation start with local resource documents; questions about why start with their current-decision summaries and relevant linked records. Routine requirement maintenance need not load the complete history or every capability's reference. Read prior alternatives only when they affect the current question or a constraint being changed.
 
 ## Write and maintain requirements
 
@@ -46,4 +50,4 @@ During the same work, check whether the change respects relevant requirements or
 
 When requirement files change, check affected anchors and references. Before allocating a new ID, search the central collection for collisions. This local check needs no new AI call. Pure questions and unchanged requirements do not need an additional validation loop.
 
-If the project already uses `docs:finish`, both skills share that single finish step after a prompt with changes. It checks documentation structure, not requirement fulfillment. Without an existing finish command, this skill alone installs no npm scripts, hooks, or snapshots. It requires neither a full semantic audit nor a requirement test suite or new automated tests.
+If the project already uses `docs:finish`, all capabilities share that single finish step after a prompt with changes. It checks documentation structure, not requirement fulfillment or the truth of decision rationale. Without an existing finish command, this skill alone installs no npm scripts, hooks, or snapshots. It requires neither a full semantic audit nor a requirement test suite or new automated tests.

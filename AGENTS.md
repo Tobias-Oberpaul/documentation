@@ -1,15 +1,38 @@
 # Agent instructions
-This repository develops the Product Assistant through two independently usable skills for central requirements and documentation beside resources.
+This repository develops the Product Assistant through independently usable capabilities for requirements, resource documentation, and exploration and decision records.
 
 ## Language
 
-Write all repository content and all project documentation created or maintained by either skill in English, regardless of the conversation language. This includes requirements, examples, comments, diagnostics, and agent-facing instructions. Preserve technical identifiers, paths, and proper names when necessary.
+Write all repository content and all project documentation created or maintained by any skill in English, regardless of the conversation language. This includes requirements, examples, comments, diagnostics, and agent-facing instructions. Preserve technical identifiers, paths, and proper names when necessary.
+
+## Choose context by question
+
+Start with the task and choose the matching route. Do not load all requirements, skill references, or decision history.
+
+| Need | Start here | Expand only as needed |
+| --- | --- | --- |
+| Intended assistant behavior | [Requirements entry](requirements/README.md) or an affected local ID link. | Actual requirement dependencies. |
+| Implementation or change location | [Local project navigation](product-assistent-documentation.md). | The owning capability and affected resources or consumers. |
+| Why the assistant is structured this way | [Current decision summary](assistant-documentation.md). | Its linked record, alternatives, and evidence relevant to the question. |
+| A new exploration | Relevant requirements and the owning area's current documentation. | Overlapping active explorations or a prior decision whose constraint is being challenged. |
+
+Use the local summary before opening a full record. Routine work need not read history unless it asks why, compares directions, or changes a relevant constraint. Stop expanding context when the task can be performed or answered with supported claims; identify a material gap rather than reading everything. The [decision capability](decision-records/SKILL.md) contains the detailed workflow and is needed only for recording or investigating material rationale.
 
 ## Product requirements
 
 The authoritative entry point is [requirements/README.md](requirements/README.md). Read affected IDs through local references or the topic index before a change. The [skill contracts](requirements/skill-contracts.md) record the confirmed product goals for this repository.
 
-For an intentional behavior change, update affected requirements and local references in the same task. Never adapt requirements silently to implementation defects or unsupported assumptions. Requirements introduce no mandatory tests, additional AI review round, or cosmetic changes to still-correct statements. Both skills share the same finish step.
+For an intentional behavior change, update affected requirements and local references in the same task. Never adapt requirements silently to implementation defects or unsupported assumptions. Requirements introduce no mandatory tests, additional AI review round, or cosmetic changes to still-correct statements. All capabilities share the same finish step.
+
+## Exploration and decisions
+
+Keep small reasons in existing local documentation. For material alternatives or consequential choices, preserve findings and rationale in one scoped record that can progress from exploring to proposed or accepted. Do not duplicate the same explanation in a mandatory exploration log and ADR. Preserve existing record conventions; otherwise use a stable local `<group>.decision-<topic>.md` and a compact discovery entry in the owning document.
+
+Separate observations, hypotheses, proposals, and accepted decisions. State scope and relevant evidence; do not infer human motives or team acceptance from code or a prototype direction. Retain meaningful rejected alternatives and link successors when decisions are superseded. Current local documentation summarizes the governing conclusion; historical details remain in linked records.
+
+Different explorations may have separate scoped records. Do not require one shared branch or imply that another agent can see unpushed work or unrelated branches automatically. Cite only accessible records and artifacts. Do not publish, merge, or switch branches merely to distribute notes unless the task authorizes it.
+
+Capture material findings during the existing work before context is lost, without recording every edit or copying chat transcripts. Add no new hook, snapshot, test obligation, separate AI review, or extra finish process.
 
 ## Documentation
 

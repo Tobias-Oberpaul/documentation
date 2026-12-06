@@ -66,17 +66,19 @@ The root document normally follows the checkout directory name. If that index is
 
 ## Local decisions
 
-Keep a small reason in the owning group document. Create an ADR when an agent might otherwise reverse a consequential decision with genuine alternatives. Preserve existing conventions. Without one, `sword.decision-single-hit.md` can sit beside `sword.ts`; it remains in the `sword` group and is described and linked there.
+Keep a small reason in the owning group document. For material findings or consequential choices with genuine alternatives, preserve a scoped local decision record. It can start as exploring, become proposed, and mature into an accepted decision or ADR in the same file. A separate duplicate exploration log is not required. Preserve existing conventions. Without one, `sword.decision-single-hit.md` can sit beside `sword.ts`; it remains in the `sword` group and is described and linked there.
 
 Record only relevant decision context:
 
-- **Status:** current, proposed, or superseded by a linked decision. Label a reconstructed rationale as such.
+- **Status and scope:** exploring, proposed, accepted, superseded, or abandoned for a stated area or experiment. Use existing equivalent statuses if present. A hypothesis or prototype choice is not team agreement.
 - **Context:** the actual problem or constraint with evidence.
-- **Decision and alternatives:** the chosen option, meaningful rejected options, and supported reasons.
+- **Findings and alternatives:** separate observed evidence, hypotheses, proposed direction, and any actual decision. Preserve meaningful rejected options and supported reasons. Label reconstructed rationale rather than inventing history.
 - **Consequences:** the governing contract, accepted downsides, and triggers for reconsideration.
 - **Sources:** relevant implementation, existing checks, or decision records.
 
-Do not create an ADR per group or a new central archive. Cross-area consumers link the owning area's decision. Current documentation states the current contract and links history separately.
+Do not create a record per group, prompt, or edit, and do not introduce a new central archive. Cross-area consumers link the owning area's record. Current documentation keeps a compact discovery entry with question, status, relevance, and link; the detailed record owns the rationale. Open it for why questions, comparisons, or a changing constraint, rather than loading history during every task.
+
+Parallel explorations may have distinct scoped records and a later synthesis linking them. Do not imply that another agent can see unpushed notes or other branches automatically. Publish or merge only when authorized by the task. This adds no check process or AI review round; preserve material findings during the existing work.
 
 ## Factual verification
 
@@ -144,4 +146,4 @@ Project instructions trigger this workflow; no independent lifecycle hook enforc
 
 ## Agent instructions
 
-Extend the existing `AGENTS.md` with the skill's structure, English-language rule, and shared `docs:finish` step. Use the actual root document path. A link to the distribution repository is not a replacement for documentation in the target project.
+Extend the existing `AGENTS.md` with the skill's structure, English-language rule, shared `docs:finish` step, and question-based routes. Intended behavior leads to relevant requirements; implementation leads to local directory/group documents; rationale leads from a local current-decision or exploration summary to its record. Expand only when the task needs the next source. Use actual project paths and do not require all history or skill references on every task. A link to the distribution repository is not a replacement for documentation in the target project.

@@ -3,4 +3,6 @@ Explain local document formats, task routes, decisions, requirement references, 
 
 `format.md` illustrates the [skill rules](../SKILL-documentation.md) and integration of the [checker](../scripts/documentation-documentation.md) and [finish wrapper](../scripts/finish-documentation.md). Its fictional examples are not product requirements for a target project.
 
+Its local decision guidance supports exploration and accepted choices in one scoped record. Local discovery summaries and task-based routes keep history off routine reading paths, as required by [REQ-ROUTING-001](../../requirements/skill-contracts.md#req-routing-001).
+
 Keep marker and navigation changes aligned with implementation and existing behavior checks. Requirement references follow [REQ-REQUIREMENTS-003](../../requirements/skill-contracts.md#req-requirements-003); the single shared finish follows [REQ-WORKFLOW-003](../../requirements/skill-contracts.md#req-workflow-003).

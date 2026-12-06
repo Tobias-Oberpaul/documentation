@@ -1,0 +1,10 @@
+# assistant
+Own the cross-capability decision about preserving rationale and routing agent context.
+
+`assistant.decision-context-routing.md` records the scoped choice to preserve exploration findings and accepted decisions in one lifecycle, with task-specific context routes. It captures the actual rationale of this workflow change rather than an invented past decision.
+
+## Current decision
+
+- [Context routing and decision records](assistant.decision-context-routing.md) — accepted for this repository; consult when changing capability boundaries, decision lifecycle, or how agents choose what to read.
+
+The record implements [REQ-ROUTING-001](requirements/skill-contracts.md#req-routing-001). Detailed skill mechanics remain with the owning capability.

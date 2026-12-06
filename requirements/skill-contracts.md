@@ -5,7 +5,7 @@ These rules come from explicit user requests about requirements, resource docume
 
 <a id="req-skills-001"></a>
 ## REQ-SKILLS-001 — Independent capabilities
-Develop requirements and resource documentation capabilities together while keeping each skill independently usable. Connect them through ordinary Markdown links and stable requirement IDs.
+Develop requirements, resource documentation, and decision-record capabilities together while keeping each skill independently usable. Connect them through ordinary Markdown links and stable requirement IDs where applicable.
 
 <a id="req-context-001"></a>
 ## REQ-CONTEXT-001 — English documentation
@@ -37,4 +37,16 @@ Agents read and maintain affected requirements and documentation during normal w
 
 <a id="req-workflow-003"></a>
 ## REQ-WORKFLOW-003 — Shared task finish
-When a project uses the local documentation finish command, run it once for both skills after a prompt with file changes. Additional snapshots, hooks, session markers, and requirement validation processes are unnecessary.
+When a project uses the local documentation finish command, run it once for all capabilities after a prompt with file changes. Additional snapshots, hooks, session markers, and capability-specific validation processes are unnecessary.
+
+<a id="req-decisions-001"></a>
+## REQ-DECISIONS-001 — Preserve material rationale
+Agents preserve meaningful exploration findings, alternatives, supported reasons, and open questions before task context is lost. A scoped record can progress from exploration to an accepted decision without duplicating the same explanation in a mandatory separate log and ADR.
+
+<a id="req-decisions-002"></a>
+## REQ-DECISIONS-002 — Distinguish scope and evidence
+Decision context must distinguish observations, hypotheses, proposals, and accepted choices. Do not invent historical reasons, contributor motives, team agreement, or access to unpublished work. Preserve scope, meaningful rejected alternatives, and relevant evidence when known.
+
+<a id="req-routing-001"></a>
+## REQ-ROUTING-001 — Select context by task
+Agents receive clear reading routes for intended behavior, implementation, rationale, and new exploration. Start with relevant local summaries and open additional requirements, records, or evidence only when the task needs them. Routine work must not require reading every capability or the full decision history.

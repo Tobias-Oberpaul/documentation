@@ -1,21 +1,25 @@
 # product-assistent
-Develop the Product Assistant through independently usable requirements and resource documentation skills.
+Develop the Product Assistant through independent requirements, implementation context, and decision-record capabilities.
 
 Tasks:
 
 - Define intended product behavior or local ID references → [requirements capability](product-requirements/product-requirements-documentation.md).
 - Explain implementation or local navigation → [resource documentation capability](resource-bound-documentation/resource-bound-documentation-documentation.md).
+- Preserve exploration findings or investigate a choice → [decision-record capability](decision-records/decision-records-documentation.md).
+- Ask why these capabilities and reading routes were chosen → [current decision summary](assistant-documentation.md), then its linked record if needed.
 - Read governing product rules → [central requirements](requirements/requirements-documentation.md).
 - Change indexing or checking → follow the documentation capability to its scripts and linked [behavior checks](tests/tests-documentation.md).
 - Read repository instructions → [agent rules](AGENTS-documentation.md).
 
-This directory document routes tasks. Authoritative requirements stay central; implementation details stay beside their resources.
+Choose a route by question; do not open every branch. Authoritative requirements stay central, implementation details stay beside resources, and relevant local summaries lead to decision history. [Agent instructions](AGENTS.md#choose-context-by-question) define when to expand context and when to stop.
 
 <!-- resource-bound:index:start -->
 ## Navigation
 
-- Group [AGENTS](AGENTS-documentation.md) — Establish repository instructions for central requirements, local documentation, and a shared low-overhead finish.
-- Group [README](README-documentation.md) — Introduce the Product Assistant and its requirements and implementation knowledge capabilities.
+- Group [AGENTS](AGENTS-documentation.md) — Route agent context by question and establish the shared requirements, documentation, and decision workflow.
+- Group [README](README-documentation.md) — Introduce assistant capabilities and reading routes for requirements, implementation, and decision rationale.
+- Group [assistant](assistant-documentation.md) — Own the cross-capability decision about preserving rationale and routing agent context.
+- Directory [decision-records/](decision-records/decision-records-documentation.md) — Package scoped exploration findings and decision rationale with selective reading routes for agents.
 - Directory [product-requirements/](product-requirements/product-requirements-documentation.md) — Package the independent capability for central requirements and targeted local references.
 - Directory [requirements/](requirements/requirements-documentation.md) — Keep intended product rules central and route agents to their canonical entries.
 - Directory [resource-bound-documentation/](resource-bound-documentation/resource-bound-documentation-documentation.md) — Package the independent skill for implementation knowledge, local navigation, and documentation checks.

@@ -23,6 +23,8 @@ Read [references/format.md](references/format.md) when introducing or restructur
 
 Read existing `AGENTS.md`, especially its documentation rules, and find the project root. Preserve established terminology and unrelated instructions while writing documentation in English. Inspect conflicting document names before carefully integrating existing content; do not overwrite an unknown purpose.
 
+Follow the project's task-based reading routes. Implementation tasks start at the owning local document; intended behavior comes from relevant requirements. Questions about why follow a local current-decision or active-exploration summary to the relevant record. Do not open all history or every capability's reference for routine work. Stop expanding context when the task and affected contracts are sufficiently understood.
+
 - **Introduce:** inventory relevant resources, create local documents, connect the entry point, and integrate the finish commands.
 - **Maintain:** follow relevant directory navigation, inspect changed resources and contracts, then update affected explanations and incoming references.
 - **Audit:** inspect the requested scope and report gaps by path. A read-only audit must not run `docs:index`, because it writes navigation.
@@ -45,9 +47,11 @@ Use existing comments and specialist documents as authoritative detail sources. 
 
 ## Local decisions and ADRs
 
-Keep short reasons in group documentation. Use a separate ADR for a consequential, non-obvious choice with meaningful alternatives, such as a persistence contract or compatibility boundary. Preserve existing ADR conventions. New ADRs belong with their owning area and are linked from affected groups; record context, status, alternatives, rationale, and consequences. The reference gives a name that preserves the resource group. Do not require one ADR per file or introduce a new central decision archive.
+Keep short reasons in group documentation. For material exploration findings or a consequential choice with meaningful alternatives, use a scoped local decision record. It may start as exploring or proposed and mature into an accepted decision or ADR in the same file. Do not duplicate its explanation in a mandatory separate exploration log and ADR. Preserve existing conventions; the reference gives a name that keeps the resource group.
 
-When a decision is superseded, link its successor and update current contracts. Historical rationale must not be presented as current behavior.
+New records belong with their owning implementation or design area. The owning document keeps a compact link with status, relevance, and the current consequence or open question. Record only meaningful findings, alternatives, supported rationale, consequences, and evidence. Distinguish observation, hypothesis, proposal, and scoped acceptance; do not invent human motives or team agreement. Capture material new findings during the existing work, not after every edit. Routine work opens a record only when it asks why, compares directions, or challenges its constraint.
+
+When a decision is superseded, link its successor and update current contracts and the local discovery summary. Historical rationale must not be presented as current behavior. A prototype direction is not an accepted product requirement, and another branch is not automatically visible to an agent. This workflow needs no second skill installed.
 
 ## Connect central requirements
 

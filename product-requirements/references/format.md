@@ -65,6 +65,12 @@ In `src/inventory/inventory-documentation.md`, outside generated navigation:
 
 Explain when the link matters, without copying the requirement text. Multiple local documents may link the same ID. The requirement needs no complete list of implementing files. Useful existing evidence may be linked but need not be created.
 
+## Route questions without mixing sources
+
+Start behavior questions from affected requirements. Implementation questions follow local directory/group navigation. Why questions follow the owning document's current-decision or active-exploration summary to its record. Read historical alternatives only when they affect the question or a changing constraint; do not make all decision history part of routine requirement maintenance.
+
+An exploration direction is not an accepted requirement. A scoped implementation decision may provide rationale but does not automatically establish product intent. Keep detailed alternatives in the record and intended behavior in the requirement. Add no duplicate narrative or validation process.
+
 ## Agent instructions
 
 Extend existing `AGENTS.md` using the actual entry path:
@@ -79,6 +85,8 @@ Do not adapt requirements silently to implementation defects or unsupported assu
 Write requirements and documentation in English.
 No test obligation or extra AI review round arises merely from having requirements.
 Leave requirements unchanged when their statements remain correct.
+For why questions, follow local decision summaries to relevant records rather than reading all history.
+An exploration proposal or prototype choice is not automatically a binding requirement.
 ```
 
 These instructions persist without the skill being loaded, but cannot independently enforce compliance. Do not add tools, npm packages, hooks, or automated tests just to maintain this collection.
