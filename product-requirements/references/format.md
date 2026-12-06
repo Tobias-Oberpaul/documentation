@@ -79,7 +79,7 @@ For material evidence distinctions, an `Observation:` needs an actual source and
 
 ## Agent instructions
 
-Extend existing `AGENTS.md` using the actual entry path:
+Extend the applicable project instructions using the actual entry path. The following shared AGENTS.md block can be loaded by native discovery or a minimal host-specific import/reference. Preserve existing Claude Code instructions and Kiro steering; do not maintain three copies of the requirements policy:
 
 ```markdown
 ## Product requirements
@@ -96,4 +96,4 @@ An exploration proposal or prototype choice is not automatically a binding requi
 Requirement statuses are active, proposed, and retired. A confirmed collection may declare an active default once; explicit exceptions override it. Active does not mean implemented, and accepted decision status does not activate a proposal.
 ```
 
-These instructions persist without the skill being loaded, but cannot independently enforce compliance. Do not add tools, npm packages, hooks, or automated tests just to maintain this collection.
+Confirm during setup that the host loads the shared entry; a file's presence alone does not establish that. These instructions persist without the skill being loaded, but cannot independently enforce compliance. All hosts use the same Markdown artifacts. Do not add tools, npm packages, hooks, or automated tests just to maintain this collection.

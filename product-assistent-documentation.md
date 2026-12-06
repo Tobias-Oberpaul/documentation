@@ -11,6 +11,7 @@ Tasks:
 - Interpret a lifecycle badge or uncertain claim → [shared status meanings](context-statuses-documentation.md), only when needed to use that information.
 - Change indexing or checking → follow the documentation capability to its scripts and linked [behavior checks](tests/tests-documentation.md).
 - Read repository instructions → [agent rules](AGENTS-documentation.md).
+- Install or update across Codex, Claude Code, or Kiro → [installation guidance](INSTALLATION-documentation.md); open only for setup questions.
 
 Choose a route by question; do not open every branch. Authoritative requirements stay central, implementation details stay beside resources, and relevant local summaries lead to decision history. [Agent instructions](AGENTS.md#choose-context-by-question) define when to expand context and when to stop.
 
@@ -18,6 +19,8 @@ Choose a route by question; do not open every branch. Authoritative requirements
 ## Navigation
 
 - Group [AGENTS](AGENTS-documentation.md) — Route agent context by question and establish the shared requirements, documentation, and decision workflow.
+- Group [CLAUDE](CLAUDE-documentation.md) — Bridge Claude Code's project entry to the shared AGENTS.md policy.
+- Group [INSTALLATION](INSTALLATION-documentation.md) — Own installation, update, and instruction-loading guidance for Codex, Claude Code, and Kiro.
 - Group [README](README-documentation.md) — Introduce assistant capabilities and reading routes for requirements, implementation, and decision rationale.
 - Group [assistant](assistant-documentation.md) — Own the cross-capability decision about preserving rationale and routing agent context.
 - Group [context-statuses](context-statuses-documentation.md) — Own the shared meaning and reading behavior of lifecycle labels and material claim prefixes.

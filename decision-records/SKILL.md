@@ -10,6 +10,8 @@ Preserve the reasons behind meaningful work without turning every edit or conver
 
 Read existing agent instructions and the owning area's local summary first. Identify the question before opening more context:
 
+Use the applicable host entry, including shared AGENTS.md when present. Preserve existing Claude Code instructions and Kiro steering; the workflow and project records are the same in Codex, Claude Code, and Kiro. Optional display metadata and host invocation syntax must not become core dependencies.
+
 | Question | Read first | Read further only when needed |
 | --- | --- | --- |
 | What must the product do? | Relevant requirements or their topic index. | Requirements with a real dependency. |

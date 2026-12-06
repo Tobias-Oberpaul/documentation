@@ -3,6 +3,8 @@ A modular assistant that keeps product requirements, implementation knowledge, a
 
 The Product Assistant helps agents understand what a product should do, how it is built, why a direction was explored or selected, and what a change must preserve. Knowledge stays in the project and is maintained during normal development. Agents read only the context relevant to their task.
 
+The same portable skills are intended for Codex, Claude Code, and Kiro. Shared Markdown instructions, requirements, and decision records define the workflow; host-specific installation paths and entry files do not create different behavior.
+
 ## Assistant capabilities
 
 | Capability | Responsibility | Installable skill |
@@ -47,16 +49,24 @@ An implementation defect must never silently redefine a requirement. Requirement
 
 ## Use the skills in a project
 
-Copy the complete directories of the capabilities you need into your agent's skill directory, such as `~/.codex/skills/` for Codex. The instructions require no GitHub connection or external services. Each skill remains usable without the others installed.
+Install the complete capabilities for the hosts you use. For example, from a target project:
+
+```sh
+npx skills add Tobias-Oberpaul/documentation --agent codex claude-code kiro-cli --skill product-requirements resource-bound-documentation decision-records
+```
+
+This uses the external Skills CLI and its documented host targets. See [cross-agent installation](INSTALLATION.md) for native/manual alternatives, project and user paths, updates, Kiro custom agents, and shared instruction loading. A network connection is needed for remote installation and updates; the skill workflows themselves require no GitHub connection or external service. Each capability remains independently usable.
 
 ```text
-Use $product-requirements to record the confirmed product requirements centrally.
-Use $product-requirements to maintain requirements for this intentional behavior change.
-Use $resource-bound-documentation to document this project beside its resources.
-Use $decision-records to preserve the material alternatives and findings from this exploration.
+Use the product-requirements skill to record the confirmed product requirements centrally.
+Use the product-requirements skill to maintain requirements for this intentional behavior change.
+Use the resource-bound-documentation skill to document this project beside its resources.
+Use the decision-records skill to preserve the material alternatives and findings from this exploration.
 ```
 
 Without an existing convention, the target project's `requirements/README.md` links to requirements by product topic. Local group and directory documentation links only to requirement IDs that matter for changes. Format and integration details live in each skill's reference.
+
+Codex's `$skill-name` and Claude Code/Kiro's `/skill-name` are optional host invocation syntax. The same project policy and once-per-task local finish apply. Optional `agents/openai.yaml` display metadata does not make the core workflows OpenAI-dependent.
 
 ## Keep the overhead small
 

@@ -27,3 +27,7 @@ The new capability supplies statuses, evidence rules, and reusable routing guida
 The governing rules are [REQ-DECISIONS-001](requirements/skill-contracts.md#req-decisions-001), [REQ-DECISIONS-002](requirements/skill-contracts.md#req-decisions-002), and [REQ-ROUTING-001](requirements/skill-contracts.md#req-routing-001).
 
 Status interpretation follows [REQ-CONTEXT-002](requirements/skill-contracts.md#req-context-002) and the [shared convention](context-statuses.md).
+
+## Host portability
+
+The user explicitly requires Codex, Claude Code, and Kiro support. Core workflows therefore remain standard skill instructions with shared project artifacts and one local finish sequence. Host discovery paths and optional interface metadata are setup concerns, documented in [installation guidance](INSTALLATION.md). A small Claude Code import bridges the shared policy; no second workflow or Kiro steering copy is introduced. This preserves [REQ-COMPAT-001](requirements/skill-contracts.md#req-compat-001) without adding per-task installation work.

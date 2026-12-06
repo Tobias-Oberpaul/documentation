@@ -9,4 +9,6 @@ Status badges in local discovery summaries display the record's canonical lifecy
 
 Keep the [format reference](references/format-documentation.md) and [agent instructions](../AGENTS-documentation.md) consistent. Machine-format changes also affect the [checker](scripts/documentation-documentation.md).
 
+Cross-agent integration preserves actual project instruction entries and a single policy rather than generating host-specific workflows. It follows [REQ-COMPAT-001](../requirements/skill-contracts.md#req-compat-001), with setup paths documented in the repository's [installation guide](../INSTALLATION.md).
+
 For requirement links preserve [REQ-REQUIREMENTS-003](../requirements/skill-contracts.md#req-requirements-003). Independent use follows [REQ-SKILLS-001](../requirements/skill-contracts.md#req-skills-001); English output follows [REQ-CONTEXT-001](../requirements/skill-contracts.md#req-context-001).

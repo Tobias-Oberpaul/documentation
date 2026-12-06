@@ -7,4 +7,6 @@ Its local decision guidance supports exploration and accepted choices in one sco
 
 The status guidance preserves the canonical record value in compact local text badges and separates it from claim evidence. Keep those meanings consistent with the [shared convention](../../context-statuses.md); no external image badges or verification process is introduced.
 
+Agent-instruction integration uses the actual host entry or a minimal bridge to shared policy. Codex, Claude Code, and Kiro keep the same local scripts and documents; setup does not introduce a host-specific hook or second workflow.
+
 Keep marker and navigation changes aligned with implementation and existing behavior checks. Requirement references follow [REQ-REQUIREMENTS-003](../../requirements/skill-contracts.md#req-requirements-003); the single shared finish follows [REQ-WORKFLOW-003](../../requirements/skill-contracts.md#req-workflow-003).

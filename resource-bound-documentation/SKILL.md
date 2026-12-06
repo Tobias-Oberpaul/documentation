@@ -21,7 +21,7 @@ Read [references/format.md](references/format.md) when introducing or restructur
 
 ## Establish scope and existing conventions
 
-Read existing `AGENTS.md`, especially its documentation rules, and find the project root. Preserve established terminology and unrelated instructions while writing documentation in English. Inspect conflicting document names before carefully integrating existing content; do not overwrite an unknown purpose.
+Read the applicable project instructions, including shared `AGENTS.md` and any host-native entry such as `CLAUDE.md` or Kiro steering, and find the project root. Preserve established terminology and unrelated rules while writing documentation in English. Inspect conflicting document names before carefully integrating existing content; do not overwrite an unknown purpose.
 
 Follow the project's task-based reading routes. Implementation tasks start at the owning local document; intended behavior comes from relevant requirements. Questions about why follow a local current-decision or active-exploration summary to the relevant record. Do not open all history or every capability's reference for routine work. Stop expanding context when the task and affected contracts are sufficiently understood.
 
@@ -83,7 +83,9 @@ The agent knows whether it changed files. Require no start snapshots, extra Git 
 
 ## Integration and completion
 
-Link the root documentation from the existing project entry point. Extend existing `AGENTS.md` with the structure, English-language rule, navigation, quality criteria, and maintenance obligation. Create it if no agent instructions exist. Do not promise that every agent product automatically detects it.
+Link root documentation from the existing project entry point. Extend the applicable project instructions with the structure, English-language rule, navigation, quality criteria, and maintenance obligation. Prefer one shared AGENTS.md when introducing a policy, and connect only the host-native entry actually needed to load it. Preserve existing Claude Code instructions and Kiro steering; use a minimal import or reference instead of duplicating the full policy. Do not create every host's configuration or assume that installation alone proves instructions are loaded.
+
+Keep the workflow host-neutral: standard skill name/description metadata, ordinary Markdown links, natural-language requests, and local npm commands. OpenAI display metadata is optional; no core step depends on Codex tools, dollar-prefixed invocation, or host-specific hooks. Codex, Claude Code, and Kiro use the same project artifacts and finish step.
 
 Integrate `docs:index`, `docs:check`, and `docs:finish` using the reference, preserving existing npm scripts. Indexing updates only marked navigation and creates no missing explanations or empty placeholders.
 

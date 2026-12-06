@@ -1,6 +1,12 @@
 # Agent instructions
 This repository develops the Product Assistant through independently usable capabilities for requirements, resource documentation, and exploration and decision records.
 
+## Cross-agent portability
+
+Codex, Claude Code, and Kiro share the same skill bodies, project requirements, documentation, decision records, and finish command. Preserve portable `name`/`description` skill frontmatter; keep optional host metadata separate. Do not introduce host-only tools, invocation syntax, or hooks into the core workflow.
+
+Use this AGENTS.md as the shared repository policy. The [Claude entry](CLAUDE.md) imports it rather than duplicating it; Kiro supports AGENTS.md directly. When integrating into another project, preserve existing host instructions and create only a necessary bridge. Check [installation guidance](INSTALLATION.md) only for setup or update questions; do not load it during ordinary project work.
+
 ## Language
 
 Write all repository content and all project documentation created or maintained by any skill in English, regardless of the conversation language. This includes requirements, examples, comments, diagnostics, and agent-facing instructions. Preserve technical identifiers, paths, and proper names when necessary.

@@ -56,7 +56,7 @@ Branch and contributor details help distinguish parallel work when they are actu
 
 ## Route agents in the target project
 
-Extend the existing `AGENTS.md` rather than adding a second instruction hierarchy. Use actual project paths and retain its unrelated rules. A small route table is enough:
+Extend the applicable project instructions rather than adding a second instruction hierarchy. A shared AGENTS.md can hold the policy, with a minimal host-native import or reference when required. Preserve existing Claude Code instructions and Kiro steering; verify actual loading during setup and do not copy all rules into three host-specific versions. Use actual project paths and retain unrelated rules. A small route table is enough:
 
 ```markdown
 ## Choose context by question

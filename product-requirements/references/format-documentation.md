@@ -7,4 +7,6 @@ Examples show active and retired applicability, a lightweight collection default
 
 The reading guidance separates intended behavior from implementation and decision rationale. It prevents exploration findings from silently becoming binding requirements and avoids mandatory history reads.
 
+The shared instruction example must be connected to the entry actually loaded by the target host. It does not prescribe three policy copies or overwrite existing Claude Code instructions and Kiro steering.
+
 For ID or anchor convention changes, review the skill rules and affected local references. No new requirement test run or exhaustive file mapping is introduced.

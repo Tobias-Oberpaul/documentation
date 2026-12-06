@@ -33,7 +33,9 @@ Record only supported intended behavior. An explicit user request or an accepted
 
 An exploration direction or accepted implementation choice is not automatically a binding product requirement. Use a decision record as evidence of product intent only when its authority and scope support that interpretation. Detailed alternatives and historical reasons stay in their record; the requirement keeps the intended behavior.
 
-Link the central entry point from existing agent instructions. Ordinary Markdown paths and IDs work without another installed skill. Preserve local resource documentation.
+Link the central entry point from the applicable project instructions. If using shared AGENTS.md, ensure the actual host loads it through native discovery or a minimal host-entry reference. Preserve existing CLAUDE.md and Kiro steering rather than replacing them or duplicating the full policy. Ordinary Markdown paths and IDs work without another installed skill. Preserve local resource documentation.
+
+Codex, Claude Code, and Kiro use the same requirements and workflow. Keep invocation examples in ordinary language and host-specific display metadata optional. Do not require Codex tools or introduce a host-specific update or review process.
 
 ## Before and during a change
 

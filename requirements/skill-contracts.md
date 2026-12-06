@@ -9,6 +9,10 @@ These rules come from explicit user requests about requirements, resource docume
 ## REQ-SKILLS-001 — Independent capabilities
 Develop requirements, resource documentation, and decision-record capabilities together while keeping each skill independently usable. Connect them through ordinary Markdown links and stable requirement IDs where applicable.
 
+<a id="req-compat-001"></a>
+## REQ-COMPAT-001 — Cross-agent portability
+The same Product Assistant capabilities and project artifacts must be usable with Codex, Claude Code, and Kiro. Keep core instructions and local finish commands host-neutral; isolate discovery paths, optional display metadata, and minimal instruction bridges without duplicating the workflow or adding host-specific review processes.
+
 <a id="req-context-001"></a>
 ## REQ-CONTEXT-001 — English documentation
 Write all repository content and all documentation created or maintained by the assistant's skills in English, regardless of conversation language. Preserve necessary technical identifiers, paths, and proper names.
