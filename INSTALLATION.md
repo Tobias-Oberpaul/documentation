@@ -83,6 +83,22 @@ After setup, verify in the host's available-skills view that the selected names 
 
 Installer updates change managed skill files and their bundled tools. They must not overwrite your project's requirements, local explanations, decision records, or unrelated instructions. Scripts copied into a separate project `scripts/` directory remain snapshots until deliberately updated; do not imply that updating a skill automatically migrates them.
 
-The root package is marked `private: true` and is not published to npm. There is no native registry package or automatic project migration. A future versioned npm package could distribute the same portable skill directories, but `npm update product-assistent` is not the current installation contract.
+The repository prepares `@tobiasoberpaul/product-assistant`; the first registry publication requires maintainer npm authentication. Until that release exists, the manual and Skills CLI routes above remain available.
+
+After the npm release, install it with `npm install -D @tobiasoberpaul/product-assistant`, then run `npm exec -- product-assistant init codex claude kiro`. Select only the hosts in use. Updating uses `npm update @tobiasoberpaul/product-assistant` followed by `npm exec -- product-assistant sync codex claude kiro`. Sync preflights all selected files and refuses to overwrite locally modified or conflicting unmanaged skill content. It does not migrate project-owned requirements, explanations, decisions, or host instructions.
+
+Projects can use the installed checker directly without copying scripts:
+
+```json
+{
+  "scripts": {
+    "docs:index": "product-assistant docs index",
+    "docs:check": "product-assistant docs check",
+    "docs:finish": "product-assistant docs finish"
+  }
+}
+```
+
+Merge these scripts into the target package.json, retaining unrelated commands. An agent still creates meaningful resource documentation and integrates the maintenance policy. Initialization alone is not evidence that the host has loaded the instructions. Performance is not installed or enabled by this command.
 
 All hosts use the same local `docs:finish` sequence if configured. No host-specific hook, additional AI review round, or parallel implementation of the workflow is required.

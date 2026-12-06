@@ -49,7 +49,8 @@ async function inventory(root) {
       const metadata = entries.find(entry => entry.name === 'package.json' && entry.isFile());
       if (metadata) {
         try {
-          const projectName = JSON.parse(await fs.readFile(path.join(absolute, metadata.name), 'utf8')).name;
+          const packageInfo = JSON.parse(await fs.readFile(path.join(absolute, metadata.name), 'utf8'));
+          const projectName = packageInfo.documentationRoot ?? packageInfo.name;
           if (typeof projectName === 'string' && /^[a-zA-Z0-9_-]+$/.test(projectName) &&
               entries.some(entry => entry.name === docName(projectName) && entry.isFile())) name = projectName;
         } catch (error) { if (!(error instanceof SyntaxError)) throw error; }

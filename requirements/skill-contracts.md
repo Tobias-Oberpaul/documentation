@@ -60,3 +60,11 @@ Decision context must distinguish observations, hypotheses, proposals, and accep
 <a id="req-routing-001"></a>
 ## REQ-ROUTING-001 — Select context by task
 Agents receive clear reading routes for intended behavior, implementation, rationale, and new exploration. Start with relevant local summaries and open additional requirements, records, or evidence only when the task needs them. Routine work must not require reading every capability or the full decision history.
+
+<a id="req-distribution-001"></a>
+## REQ-DISTRIBUTION-001 — Versioned npm distribution
+Distribute the portable Documentation skills through a versioned npm package with explicit host installation and synchronization. Preserve project-owned artifacts and protect locally modified skill copies. Installation does not itself generate factual project documentation or prove that host instructions are loaded.
+
+<a id="req-performance-001"></a>
+## REQ-PERFORMANCE-001 — Optional measurement
+Documentation must work without Performance, telemetry tickets, estimates or additional model calls. Do not install or activate Performance through the Documentation installer. A deeper Performance integration remains an open product decision.

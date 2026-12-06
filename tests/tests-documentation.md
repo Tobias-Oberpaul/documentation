@@ -9,4 +9,5 @@ Temporary fixture projects are created and removed by their owning tests. The ch
 - Parent directory [product-assistent/](../product-assistent-documentation.md)
 - Group [documentation](documentation-documentation.md) — Protect grouping, local navigation, structural diagnostics, and stable root discovery.
 - Group [finish](finish-documentation.md) — Protect the single local finish sequence and compact agent-visible output.
+- Group [installer](installer-documentation.md) — Exercises cross-host installation, repeatable synchronization and protection of locally modified skill files.
 <!-- resource-bound:index:end -->

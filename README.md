@@ -7,6 +7,21 @@ The same portable skills are intended for Codex, Claude Code, and Kiro. Shared M
 
 ## Assistant capabilities
 
+These capabilities form **Product Assistant – Documentation**. They work without telemetry or tickets. Performance remains a separate experiment; see the [optional Performance assessment](PERFORMANCE.md).
+
+## Install with npm
+
+This repository prepares `@tobiasoberpaul/product-assistant`. Once its first npm release is published:
+
+```sh
+npm install -D @tobiasoberpaul/product-assistant
+npm exec -- product-assistant init codex claude kiro
+```
+
+Select only the hosts you use. Then ask your agent to apply the installed skills and integrate the shared project policy. Installing skills preserves existing instructions and does not invent requirements or resource explanations. See [installation and updates](INSTALLATION.md).
+
+## Documentation capabilities
+
 | Capability | Responsibility | Installable skill |
 | --- | --- | --- |
 | Central Requirements Documentation | Maintain intended product behavior centrally, organized by product topic with stable IDs. | [product-requirements](product-requirements/SKILL.md) |

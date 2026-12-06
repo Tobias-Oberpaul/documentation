@@ -21,12 +21,17 @@ Choose a route by question; do not open every branch. Authoritative requirements
 - Group [AGENTS](AGENTS-documentation.md) — Route agent context by question and establish the shared requirements, documentation, and decision workflow.
 - Group [CLAUDE](CLAUDE-documentation.md) — Bridge Claude Code's project entry to the shared AGENTS.md policy.
 - Group [INSTALLATION](INSTALLATION-documentation.md) — Own installation, update, and instruction-loading guidance for Codex, Claude Code, and Kiro.
+- Group [LICENSE](LICENSE-documentation.md) — Declares the license under which this project can be reused.
+- Group [PERFORMANCE](PERFORMANCE-documentation.md) — Assess the proposed measurement integration and its practical limits.
 - Group [README](README-documentation.md) — Introduce assistant capabilities and reading routes for requirements, implementation, and decision rationale.
 - Group [assistant](assistant-documentation.md) — Own the cross-capability decision about preserving rationale and routing agent context.
 - Group [context-statuses](context-statuses-documentation.md) — Own the shared meaning and reading behavior of lifecycle labels and material claim prefixes.
+- Group [package-lock](package-lock-documentation.md) — Pin the dependency graph used to build the public website reproducibly.
+- Directory [cli/](cli/cli-documentation.md) — Portable npm command entry points and protected host-skill synchronization.
 - Directory [decision-records/](decision-records/decision-records-documentation.md) — Package scoped exploration findings and decision rationale with selective reading routes for agents.
 - Directory [product-requirements/](product-requirements/product-requirements-documentation.md) — Package the independent capability for central requirements and targeted local references.
 - Directory [requirements/](requirements/requirements-documentation.md) — Keep intended product rules central and route agents to their canonical entries.
 - Directory [resource-bound-documentation/](resource-bound-documentation/resource-bound-documentation-documentation.md) — Package the independent skill for implementation knowledge, local navigation, and documentation checks.
 - Directory [tests/](tests/tests-documentation.md) — Provide isolated behavior checks for local navigation, structural validation, and the finish command.
+- Directory [website/](website/website-documentation.md) — Public site source and build integration using the shared product design system.
 <!-- resource-bound:index:end -->

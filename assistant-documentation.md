@@ -8,5 +8,6 @@ The portability rationale extends that same workflow to Codex, Claude Code, and 
 ## Current decision
 
 - [Context routing and decision records](assistant.decision-context-routing.md) — `accepted` for this repository; consult when changing capability boundaries, lifecycle meanings, or how agents choose what to read.
+- [Package boundaries and shared design](assistant.decision-package-boundaries.md) — `accepted` for Documentation distribution and shared website foundations; the Performance integration remains proposed. `assistant.decision-package-boundaries.md` records the scope, rejected alternatives and temporary delivery constraint.
 
 The record implements [REQ-ROUTING-001](requirements/skill-contracts.md#req-routing-001). Detailed skill mechanics remain with the owning capability.

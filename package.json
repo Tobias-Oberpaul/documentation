@@ -1,12 +1,44 @@
 {
-  "name": "product-assistent",
-  "version": "0.1.0",
-  "private": true,
-  "engines": { "node": ">=18" },
+  "name": "@tobiasoberpaul/product-assistant",
+  "version": "0.2.0",
+  "private": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "docs:index": "node resource-bound-documentation/scripts/documentation.mjs index",
     "docs:check": "node resource-bound-documentation/scripts/documentation.mjs check",
     "docs:finish": "node resource-bound-documentation/scripts/finish.mjs",
-    "test": "node --test tests/documentation.test.mjs tests/finish.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "build:site": "node website/build.mjs"
+  },
+  "documentationRoot": "product-assistent",
+  "type": "module",
+  "description": "Portable Product Assistant skills for requirements, resource documentation and decisions, with optional performance tracking.",
+  "license": "MIT",
+  "bin": {
+    "product-assistant": "./cli/assistant.mjs"
+  },
+  "files": [
+    "cli",
+    "resource-bound-documentation",
+    "product-requirements",
+    "decision-records",
+    "context-statuses.md",
+    "README.md",
+    "INSTALLATION.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tobias-Oberpaul/product-assistant.git"
+  },
+  "homepage": "https://tobias-oberpaul.github.io/product-assistant/",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#6beb3930211c4f541d78e393d4c7cf0de8797d91",
+    "marked": "15.0.12"
   }
 }

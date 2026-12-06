@@ -50,6 +50,15 @@ test('finds a stable root index in a differently named checkout', async t => {
   assert.match(child, /\.\.\/product-assistent-documentation.md/);
 });
 
+test('a scoped npm distribution retains its root document in a renamed checkout', async t => {
+  const f = await fixture(t);
+  await fs.rename(path.join(f.root, f.folderDoc), path.join(f.root, 'stable-documentation.md'));
+  await f.write('stable-documentation.md', '# stable\nDescribe the distribution project.\n');
+  await f.write('package.json', JSON.stringify({name:'@example/assistant', documentationRoot:'stable'}));
+  assert.deepEqual((await run('index', f.root)).errors, []);
+  assert.deepEqual((await run('check', f.root)).errors, []);
+});
+
 test('missing or incomplete documents prevent every index write', async t => {
   const f = await fixture(t, { 'sword.ts': '', 'sword.test.ts': '' });
   const before = await fs.readFile(path.join(f.root, f.folderDoc), 'utf8');
