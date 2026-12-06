@@ -1,81 +1,88 @@
 ---
 name: resource-bound-documentation
-description: Erstellt und pflegt ressourcennahe Dokumentation für Agents mit Aufgabenwegen, Verantwortlichkeiten, Änderungsfolgen und belegten Entscheidungen. Nutze den Skill zur Einführung lokaler Gruppen- und Ordnerdokus, zur Pflege bei Ressourcenänderungen oder für einen Dokumentationsaudit.
+description: Create and maintain resource-bound documentation for agents with local task routes, responsibilities, change implications, and supported decisions. Use to introduce group and directory documents, maintain them alongside resource changes, or audit project documentation.
 ---
 
 # Resource Bound Documentation
-Dokumentiere für nachfolgende Agents: Sie sollen den Änderungsort finden, Abhängigkeiten erkennen und die geltenden Verträge erhalten können. Die Dokumentation liegt bei den Ressourcen.
+Give subsequent agents the context to find a change location, understand dependencies, and preserve governing contracts. Keep implementation documentation beside its resources.
 
-## Verbindliches Schema
+## Core structure
 
-- Gruppiere Dateien im selben Ordner nach ihrem Namen bis zum ersten Punkt: `sword.ts` und `sword.test.ts` gehören zu `sword`.
-- Jede Gruppe erhält im selben Ordner `<gruppe>-documentation.md`. Nenne darin jede Datei der Gruppe in Backticks und beschreibe kurz ihre konkrete Aufgabe.
-- Ordner mit mehreren Dateien erhalten `<ordnername>-documentation.md`. Für durchgehende Navigation verwende auch in übrigen berücksichtigten Ordnern eine lokale Ordner-Doku. Wenn eine Gruppe wie der Ordner heißt, übernimmt diese eine Datei beide Rollen.
-- Innerhalb von `assets/` reicht die jeweilige Ordner-Doku. Nenne jedes Rezept bzw. jede Assetdatei dort mit einem erklärenden Satz; erzeuge keine Gruppendokus für einzelne Assets.
-- Jedes Dokument dieses Systems beginnt mit `# name`, gefolgt von einer Kurzbeschreibung direkt in der nächsten Zeile. `name` ist der Gruppen- oder Ordnername, ohne `-documentation.md`.
-- Ausgenommen sind `node_modules`, `out`, `dist`, Dotfiles und Dotordner sowie `package.json`, `tsconfig*.json` und `vite.config.*`. Dateien mit dem Suffix `-documentation.md` sind selbst die Dokumentation und lösen keine neuen Ressourcengruppen aus.
-- Ordner-Dokus erklären ihren eigenen Bereich und verlinken lokale Gruppendokus und direkte Unterordner. Ihre Kurzbeschreibungen werden als Auswahlhilfe im Wegweiser angezeigt. Erzeuge keine zentrale Bibliothek und keine Kopien fachlicher Erklärungen.
+- Write all documentation, indexes, examples, agent instructions, and additions maintained by this skill in English, regardless of conversation language. Preserve necessary technical identifiers and proper names.
+- Group files in the same directory by the name before the first dot: `sword.ts` and `sword.test.ts` belong to `sword`.
+- Each group has a sibling `<group>-documentation.md`. Name every group file in backticks and briefly explain its concrete role.
+- Directories with multiple files have `<directory>-documentation.md`. Use directory documents elsewhere too for continuous navigation. A group matching its directory shares that document.
+- Within an `assets` subtree, local directory documentation is enough. Name every direct recipe or asset and explain it in a sentence; do not generate separate groups for individual assets.
+- Each document in this system starts with `# name`, followed immediately by a short description on line 2. Use the group or directory name without the documentation suffix.
+- Exclude `node_modules`, `out`, `dist`, dotfiles, dot directories, `package.json`, `tsconfig*.json`, and `vite.config.*`. Documents ending in `-documentation.md` do not create recursive resource groups.
+- Directory documents explain their own area and link local groups and direct subdirectories. Target summaries become navigation selection hints. Do not create a central implementation library or copy detailed explanations.
 
-Lies [references/format.md](references/format.md) beim Einführen oder strukturellen Überarbeiten für Beispiele, lokale Entscheidungen und die Integration der Prüfkommandos.
+Read [references/format.md](references/format.md) when introducing or restructuring the system for examples, local decisions, and command integration.
 
-## Bestand und Auftrag
+## Establish scope and existing conventions
 
-Lies zuerst vorhandene `AGENTS.md`, insbesondere „Dokumentation“, und ermittle die Projektwurzel. Erhalte vorhandene Anweisungen und die Sprache des Projekts. Bei einer Namenskollision mit einer bestehenden Doku integriere die Inhalte sorgfältig; überschreibe keine unbekannte Bedeutung.
+Read existing `AGENTS.md`, especially its documentation rules, and find the project root. Preserve established terminology and unrelated instructions while writing documentation in English. Inspect conflicting document names before carefully integrating existing content; do not overwrite an unknown purpose.
 
-- **Einführen:** Erfasse die berücksichtigten Ressourcen, erstelle lokale Gruppen- und Ordner-Dokus, verankere den Einstieg und richte die Prüfkommandos ein.
-- **Pflegen:** Folge der Ordner-Doku vom Projekteinstieg zum betroffenen Bereich. Lies die geänderten Ressourcen und relevanten Verträge; aktualisiere deren lokale Dokus und betroffene Verweise.
-- **Audit:** Prüfe den angefragten Bereich und berichte Lücken mit Pfaden. Bei einem reinen Prüfauftrag keine Dateien ändern und `docs:index` nicht ausführen, weil es Wegweiser schreibt.
+- **Introduce:** inventory relevant resources, create local documents, connect the entry point, and integrate the finish commands.
+- **Maintain:** follow relevant directory navigation, inspect changed resources and contracts, then update affected explanations and incoming references.
+- **Audit:** inspect the requested scope and report gaps by path. A read-only audit must not run `docs:index`, because it writes navigation.
 
-## Qualitätsmaßstab für Agents
+## Quality for agents
 
-Schreibe knappes Arbeitswissen. Keine Einführung für Endnutzer, Marketingtexte, nacherzählten Dateinamen oder Listen sämtlicher Funktionen. Ein einfacher Helfer braucht einen präzisen Satz; eine zentrale Ressource braucht ihre entscheidenden Zusammenhänge. Lege keine leeren Standardabschnitte, redundanten Statusfelder oder Zeitstempel zur vermeintlichen Aktualitätsbestätigung an.
+Write concise working knowledge. Avoid end-user tutorials, marketing, repeated file names without explanation, exhaustive function lists, empty standard sections, and timestamps pretending to prove freshness. A simple helper may need one precise sentence; a central resource needs its important change context.
 
-Die lokale Doku beantwortet im relevanten Umfang:
+As relevant, local documentation answers:
 
-- **Ort und Zuständigkeit:** Welche Verantwortung hat die Gruppe, was gehört in andere Bereiche? Formuliere die Kurzbeschreibung in Zeile 2 so, dass ein Agent damit den passenden Zweig wählen kann.
-- **Dateirollen:** Nenne jede Datei in Backticks mit konkreter Aufgabe und ihrer Rolle im Zusammenspiel. Beschreibe Tests über den geschützten Vertrag, Assets über Verwendung und Herkunft.
-- **Beziehungen:** Verlinke relevante Produzenten, Verbraucher, gemeinsame Datenformate und Tests am tatsächlichen Ort. Dateigruppen sind eine Ablagekonvention; fachliche Abhängigkeiten können andere Gruppen und Ordner verbinden.
-- **Änderungsfolgen:** Benenne konkrete Auslöser und Konsequenzen, etwa „Bei Änderung des Rezeptformats Parser und Validierung anpassen; Kompatibilität mit diesem Test prüfen.“ Nenne einen passenden vorhandenen Test bzw. ein verifiziertes Prüfkommando. Behaupte keine vollständige Auswirkungsliste, wenn der Bestand sie nicht belegt.
-- **Verträge und Gründe:** Erhalte nicht offensichtliche Invarianten, Seiteneffekte, Fehlerverhalten und begründete Trade-offs. Erkläre vor allem Wissen, das sich nicht zuverlässig aus einer einzelnen Datei ablesen lässt.
+- **Location and ownership:** what the group owns and what belongs elsewhere. Make the line-2 summary useful for choosing a navigation branch.
+- **File roles:** each file's concrete role in the collaboration. Describe a test through its protected contract and an asset through usage and origin.
+- **Relationships:** link relevant producers, consumers, shared formats, and useful existing checks. Naming groups do not limit cross-group dependencies.
+- **Change implications:** state concrete triggers and consequences, such as updating the parser and validator when a recipe format changes. Link a suitable existing check when available; do not imply a complete impact list without evidence or create test code merely for documentation.
+- **Contracts and reasons:** preserve non-obvious invariants, side effects, failure behavior, and supported trade-offs that a single file cannot reliably explain.
 
-Lies die Ressource und ihre relevanten Aufrufer, Tests und Entscheidungen, bevor du diese Aussagen festschreibst. Verlinke die konkrete Quelle nahe einer wichtigen Aussage; nutze bevorzugt stabile Dateipfade und benannte Symbole statt schnell veraltender Zeilennummern. Unterscheide beobachtetes Verhalten, geltenden Vertrag und historische Begründung. Markiere eine Vermutung oder eine für Änderungen relevante offene Frage ausdrücklich. Erfinde keine historische Entscheidung und verteile keine inhaltsleeren „Warum unbekannt“-Sätze über alle Dateien.
+Read the resource, relevant callers, tests, and existing decisions before making claims. Link concrete evidence near important statements, preferring stable paths and named symbols over volatile line numbers. Distinguish observed behavior, governing contracts, and historical rationale. Clearly label material uncertainty. Do not invent historical reasons or fill every entry with empty “reason unknown” statements.
 
-Verwende vorhandene Kommentare und Fachdokumente als maßgebliche Detailquellen. Kopiere keine API-Referenzen, Funktionssignaturen oder veränderlichen Standardwerte, die ein Agent direkt an der verlinkten Quelle nachlesen kann. Geheimniswerte und personenbezogene Inhalte gehören nicht in die Doku.
+Use existing comments and specialist documents as authoritative detail sources. Do not duplicate API references, function signatures, or ordinary changing defaults that an agent can read at the linked source. Never document secret values or personal data samples.
 
-## Lokale Entscheidungen und ADRs
+## Local decisions and ADRs
 
-Kurze Gründe bleiben in der zuständigen Gruppendoku. Verwende eine eigene ADR nur für eine folgenreiche, nicht offensichtliche Entscheidung mit ernsthaften Alternativen, beispielsweise einen Persistenzvertrag oder eine Kompatibilitätsgrenze. Erhalte vorhandene ADR-Konventionen. Neue ADRs liegen bei dem verantwortlichen Bereich, werden aus betroffenen Gruppendokus verlinkt und enthalten Kontext, Status, Alternativen, Grund und Konsequenzen. Das Namensbeispiel in der Referenz hält sie in derselben Ressourcengruppe. Keine ADR pro Datei und kein separates zentrales Entscheidungsarchiv einführen.
+Keep short reasons in group documentation. Use a separate ADR for a consequential, non-obvious choice with meaningful alternatives, such as a persistence contract or compatibility boundary. Preserve existing ADR conventions. New ADRs belong with their owning area and are linked from affected groups; record context, status, alternatives, rationale, and consequences. The reference gives a name that preserves the resource group. Do not require one ADR per file or introduce a new central decision archive.
 
-Bei einer abgelösten Entscheidung dokumentiere den Nachfolger und aktualisiere die aktuell geltenden Verträge. Historische Begründungen dürfen nicht als heutiges Verhalten erscheinen.
+When a decision is superseded, link its successor and update current contracts. Historical rationale must not be presented as current behavior.
 
-## Pflege bei jeder Änderung
+## Connect central requirements
 
-Dateianlage, Verhaltensänderung, Umbenennung, Verschiebung und Löschung müssen im selben Arbeitsauftrag die Doku aktuell halten. Entferne veraltete Dateinennungen. Aktualisiere bei Verschiebungen die alte und neue Gruppendoku sowie eingehende Links. Entferne eine nicht mehr benötigte Gruppendoku nur, wenn ihre noch relevanten Erklärungen erhalten sind. Die Ordner-Doku bleibt bestehen, wenn sie als Wegweiser gebraucht wird.
+If the project has central requirements, read relevant ones through local references or the topic index. Link applicable stable IDs outside generated navigation with a short explanation of when they matter. Do not copy requirement definitions into resource documents or maintain an exhaustive file-to-requirement map.
 
-## Sparsamer Abschluss pro Prompt
+Requirements describe intended behavior; resource documentation explains implementation. Change requirements only for an intentional product change, never to excuse a defect. This introduces no mandatory tests or extra AI round. Both areas share one finish step per prompt. This skill remains usable without a requirements system and does not invent product intent from code.
 
-- Lies nur die Dokus entlang des Aufgabenwegs und die betroffenen Verträge. Führe für normale Änderungen keinen vollständigen Dokumentationsaudit aus.
-- Prüfe fachliche Aktualität während der ohnehin nötigen Änderungsarbeit. Bleiben die dokumentierten Aussagen wahr, ändere die Doku nicht künstlich. Keine Zeitstempel, Prüfbestätigungen oder neuen ADRs allein zum Nachweis einer Pflege hinzufügen.
-- Prüfe einmal am Ende eines Prompts mit Dateiänderungen, bevor die Aufgabe als abgeschlossen gilt. Nicht nach jedem einzelnen Edit. Bei reinen Fragen ohne Änderungen entfällt die Prüfung.
-- Der Abschluss besteht aus lokalen Skripten ohne Modellaufruf. Starte keine zusätzliche AI-Runde zur Dokuprüfung. Die normale Erfolgsausgabe bleibt kurz; nur Fehler erhalten konkrete Pfade und Hinweise. Wiederhole die Prüfung erst nach weiteren Änderungen oder zur Fehlerkorrektur.
-- Nutze `npm run --silent docs:finish` für den einmaligen lokalen Abschluss. Das Kommando bündelt Indexierung und Prüfung, hält erfolgreiche Einzelausgaben zurück und erzeugt keine automatischen Korrekturschleifen. Nach einem Fehler behebt der arbeitende Agent die konkrete Ursache und prüft erneut; bei einem unverändert wiederholten Fehler ohne sichere Korrekturmöglichkeit meldet er den Blocker, statt endlos weiterzuarbeiten.
+## Maintain during changes
 
-Der Agent weiß aus seiner Arbeit, ob er Dateien geändert hat. Verlange deshalb keine Anfangssnapshots, zusätzliche Git-Scans, Sitzungsmarker oder Aktivierung von Lifecycle-Hooks allein zur Änderungserkennung. Die Abschlussregel gilt für alle Agents, die die Projektanweisungen befolgen; das Skript erzwingt nicht von selbst, dass es aufgerufen wird.
+Creation, behavior changes, renames, moves, and deletion must keep affected documentation current in the same task. Remove stale file mentions and update old and new locations plus incoming links. Remove obsolete group documents only after preserving still-relevant knowledge. Keep directory documents that still provide navigation.
 
-Starte später im lokalen Wurzeldokument und folge nur den relevanten Ordner- und Gruppenlinks. Ordner-Dokus können außerhalb des generierten Blocks wenige konkrete Aufgabenrouten enthalten, etwa „Rezeptformat ändern → Parsergruppe → verlinkter Verbraucher“. Formuliere das als Aufgabe und verlinke die jeweils nächste zuständige lokale Doku. Lies den tatsächlichen Bestand vor einer Änderung; eine Doku kann veraltet sein. Bei Widersprüchen kläre anhand von Code, Tests und geltenden Entscheidungen, welcher Stand korrekt ist, und repariere den Widerspruch im autorisierten Umfang. Folge bereichsübergreifenden Verträgen gezielt, statt sämtliche Dokus zu laden.
+Start later tasks at the root document and follow only relevant branches. A few task routes outside generated blocks can point to the next responsible local document. Verify actual resources before changing them. Resolve contradictions using implementation, checks, and governing decisions within the authorized scope, without loading every document.
 
-## Projektintegration und Abschluss
+## Low-overhead finish per prompt
 
-Verlinke die lokale Wurzel-Doku aus dem vorhandenen Projekteinstieg. Ergänze die vorhandene `AGENTS.md` unter „Dokumentation“ um das Schema, die Navigation, den Qualitätsmaßstab für Agents und die Pflegepflicht. Ohne bestehende Agentanweisungen lege eine entsprechende `AGENTS.md` an. Behaupte keine garantierte Erkennung durch alle Agentprodukte.
+- Read only the task route, affected documentation, and relevant contracts; do not audit the entire project for an ordinary change.
+- Maintain factual accuracy during the work already needed. If statements remain true, leave them unchanged. Do not add cosmetic edits, timestamps, review receipts, or ADRs merely to prove maintenance.
+- Run the local finish once after a prompt with file changes, not after every edit. Questions without changes need no run.
+- The finish scripts make no model calls. Do not add a separate AI review round. Keep success output short and errors specific. Repeat only after further changes or correction.
+- Use `npm run --silent docs:finish` to combine indexing and checking. Do not also repeat its individual steps. An unchanged repeated error without a safe fix should be reported as a blocker rather than triggering a loop.
 
-Richte beim Einführen `docs:index`, `docs:check` und den gebündelten Aufruf `docs:finish` nach der Referenz ein; erhalte vorhandene npm-Skripte. `docs:index` aktualisiert ausschließlich die markierten Navigationsabschnitte der lokalen Ordner-Dokus. Es schreibt keine fachlichen Erklärungen und legt fehlende Dokus nicht als inhaltsleere Platzhalter an.
+The agent knows whether it changed files. Require no start snapshots, extra Git scans, session markers, or lifecycle hooks merely to detect that. The workflow applies to agents following project instructions; the script cannot independently force invocation.
 
-Am Ende eines Prompts mit Dateiänderungen führt der Agent einmal aus:
+## Integration and completion
+
+Link the root documentation from the existing project entry point. Extend existing `AGENTS.md` with the structure, English-language rule, navigation, quality criteria, and maintenance obligation. Create it if no agent instructions exist. Do not promise that every agent product automatically detects it.
+
+Integrate `docs:index`, `docs:check`, and `docs:finish` using the reference, preserving existing npm scripts. Indexing updates only marked navigation and creates no missing explanations or empty placeholders.
+
+After a prompt with changes, run once:
 
 ```sh
 npm run --silent docs:finish
 ```
 
-Dieses Kommando führt `docs:index` und `docs:check` in dieser Reihenfolge aus. Nicht zusätzlich beide Einzelschritte starten. In einem bestehenden Projekt ohne Wrapper ist dieselbe Folge aus den beiden Einzelkommandos zulässig. Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Falls Laufzeit oder Projektkommandos fehlen, behebe dies im autorisierten Einführungsumfang; andernfalls melde den konkreten Blocker und behaupte keinen erfolgreichen Abschluss.
+It runs `docs:index` and then `docs:check`. Existing projects without the wrapper may use the same individual sequence. A change task is complete only when checking succeeds. Resolve missing runtime or commands within the authorized introduction scope; otherwise report the concrete blocker.
 
-Prüfe zusätzlich die Nutzbarkeit für Agents: Folge für eine konkrete Aufgabe vom Wurzeldokument bis zum Änderungsort. Sind die betroffene Ressource, relevante Verbraucher und eine passende Prüfung erreichbar, ohne den gesamten Baum zu lesen? Verifiziere die wesentlichen Aussagen gegen den Bestand. Beim Einführen wähle repräsentative Aufgaben aus unterschiedlichen Bereichen; bei Pflege genügt die konkrete Änderung. Berichte Strukturprüfung und fachliche Prüfung getrennt und benenne offene Lücken. Ein grüner Checker beweist keine fachliche Aktualität.
+Also verify usability during the work: follow a relevant task route to the resource, its important consumers, and a suitable existing check if available. Verify key statements against the actual project. During introduction, choose representative tasks; during maintenance, use the actual change. Distinguish structural checks from factual verification and disclose remaining gaps.

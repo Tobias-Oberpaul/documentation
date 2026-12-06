@@ -35,17 +35,28 @@ function markers(text) {
   const starts = text.split(start).length - 1;
   const ends = text.split(end).length - 1;
   if (!starts && !ends) return { block: null };
-  if (starts !== 1 || ends !== 1 || text.indexOf(start) > text.indexOf(end)) return { error: 'Ungültige oder mehrfache Indexmarker.' };
+  if (starts !== 1 || ends !== 1 || text.indexOf(start) > text.indexOf(end)) return { error: 'Invalid or duplicate index markers.' };
   return { block: text.slice(text.indexOf(start), text.indexOf(end) + end.length) };
 }
 
 async function inventory(root) {
   const directories = [];
   async function walk(absolute, parent, inAssets) {
-    const name = path.basename(absolute);
+    let name = path.basename(absolute);
+    const entries = (await fs.readdir(absolute, { withFileTypes: true })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    // Preserve a stable project index when a repository or checkout is renamed.
+    if (!parent && !entries.some(entry => entry.name === docName(name))) {
+      const metadata = entries.find(entry => entry.name === 'package.json' && entry.isFile());
+      if (metadata) {
+        try {
+          const projectName = JSON.parse(await fs.readFile(path.join(absolute, metadata.name), 'utf8')).name;
+          if (typeof projectName === 'string' && /^[a-zA-Z0-9_-]+$/.test(projectName) &&
+              entries.some(entry => entry.name === docName(projectName) && entry.isFile())) name = projectName;
+        } catch (error) { if (!(error instanceof SyntaxError)) throw error; }
+      }
+    }
     const current = { absolute, name, parent, inAssets: inAssets || name === 'assets', files: [], children: [], docs: [], expected: new Map() };
     directories.push(current);
-    const entries = (await fs.readdir(absolute, { withFileTypes: true })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     for (const entry of entries) {
       if (ignored(entry.name, entry.isDirectory())) continue;
       if (entry.isDirectory()) current.children.push(await walk(path.join(absolute, entry.name), current, current.inAssets));
@@ -72,13 +83,13 @@ function navigation(directory, contents) {
     const plain = summary.replace(/!?\[([^\]]*)\]\((?:<[^>]*>|[^)]*)\)/g, '$1').replace(/[`*_[\]<>\\]/g, '');
     return plain ? ` — ${plain}` : '';
   };
-  const lines = [start, '## Wegweiser', ''];
-  if (directory.parent) lines.push(`- Elternordner [${label(directory.parent.name)}/](../${encode(docName(directory.parent.name))})`);
+  const lines = [start, '## Navigation', ''];
+  if (directory.parent) lines.push(`- Parent directory [${label(directory.parent.name)}/](../${encode(docName(directory.parent.name))})`);
   for (const name of [...directory.expected.keys()].sort()) {
-    if (name !== docName(directory.name)) lines.push(`- Gruppe [${label(name.slice(0, -suffix.length))}](${encode(name)})${description(path.join(directory.absolute, name))}`);
+    if (name !== docName(directory.name)) lines.push(`- Group [${label(name.slice(0, -suffix.length))}](${encode(name)})${description(path.join(directory.absolute, name))}`);
   }
-  for (const child of directory.children) lines.push(`- Ordner [${label(child.name)}/](${encode(child.name)}/${encode(docName(child.name))})${description(path.join(child.absolute, docName(child.name)))}`);
-  if (lines.length === 3) lines.push('Keine weiteren lokalen Gruppen oder Unterordner.');
+  for (const child of directory.children) lines.push(`- Directory [${label(child.name)}/](${encode(child.name)}/${encode(docName(child.name))})${description(path.join(child.absolute, docName(child.name)))}`);
+  if (lines.length === 3) lines.push('No other local groups or subdirectories.');
   lines.push(end);
   return lines.join('\n');
 }
@@ -95,7 +106,7 @@ async function checkLinks(text, absolute, root, report) {
       const resolved = path.resolve(path.dirname(absolute), target);
       const relative = path.relative(root, resolved);
       if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
-        report(`Link verlässt das Projekt: ${href}`);
+        report(`Link leaves the project: ${href}`);
         continue;
       }
       // Check each component with lstat so a link cannot traverse an external symlink.
@@ -104,16 +115,16 @@ async function checkLinks(text, absolute, root, report) {
       for (let i = 0; i < segments.length; i++) {
         part = path.join(part, segments[i]);
         const stat = await fs.lstat(part);
-        if (stat.isSymbolicLink() && i < segments.length - 1) throw new Error('Symlink im Linkpfad');
+        if (stat.isSymbolicLink() && i < segments.length - 1) throw new Error('Symlink in link path');
       }
     } catch (error) {
-      report(`Ungültiger lokaler Dateilink ${href}: ${error.code ?? error.message}`);
+      report(`Invalid local file link ${href}: ${error.code ?? error.message}`);
     }
   }
 }
 
 export async function run(mode, target = process.cwd()) {
-  if (!['index', 'check'].includes(mode)) throw new Error('Aufruf: node documentation.mjs <index|check> [projektpfad]');
+  if (!['index', 'check'].includes(mode)) throw new Error('Usage: node documentation.mjs <index|check> [project-path]');
   const root = await fs.realpath(path.resolve(target));
   const directories = await inventory(root);
   const errors = [];
@@ -124,17 +135,17 @@ export async function run(mode, target = process.cwd()) {
     for (const name of directory.expected.keys()) {
       const absolute = path.join(directory.absolute, name);
       try {
-        if (!(await fs.lstat(absolute)).isFile()) throw new Error('Doku muss eine reguläre Datei sein.');
+        if (!(await fs.lstat(absolute)).isFile()) throw new Error('Documentation must be a regular file.');
         contents.set(absolute, (await fs.readFile(absolute, 'utf8')).replace(/\r\n/g, '\n'));
       } catch (error) {
-        errors.push(`${slash(path.relative(root, absolute))}: ${error.code === 'ENOENT' ? 'Dokumentation fehlt.' : error.message}`);
+        errors.push(`${slash(path.relative(root, absolute))}: ${error.code === 'ENOENT' ? 'Documentation is missing.' : error.message}`);
       }
     }
   }
   let documents = 0;
   for (const directory of directories) {
     for (const existing of directory.docs) {
-      if (!directory.expected.has(existing)) errors.push(`${slash(path.relative(root, path.join(directory.absolute, existing)))}: Verwaiste Gruppendoku; Ressource entfernt oder umbenannt.`);
+      if (!directory.expected.has(existing)) errors.push(`${slash(path.relative(root, path.join(directory.absolute, existing)))}: Orphaned group documentation; resource removed or renamed.`);
     }
     for (const [name, files] of directory.expected) {
       const absolute = path.join(directory.absolute, name);
@@ -144,15 +155,15 @@ export async function run(mode, target = process.cwd()) {
       if (text === undefined) continue;
       documents++;
       const [heading, summary] = text.split('\n');
-      if (heading !== `# ${name.slice(0, -suffix.length)}`) report('Titel muss dem Gruppen- oder Ordnernamen entsprechen.');
-      if (!summary?.trim() || /^(?:#|<!--|```|\|)/.test(summary.trim())) report('Kurzbeschreibung muss direkt in Zeile 2 stehen.');
+      if (heading !== `# ${name.slice(0, -suffix.length)}`) report('Title must match the group or directory name.');
+      if (!summary?.trim() || /^(?:#|<!--|```|\|)/.test(summary.trim())) report('Short description must be on line 2.');
       const marker = markers(text);
       if (marker.error) { report(marker.error); continue; }
       const explanation = prose(marker.block ? text.replace(marker.block, '') : text);
       for (const file of files) {
         const token = `\`${file}\``;
         const line = explanation.split('\n').find(value => value.includes(token) && /[\p{L}\p{N}]{2}/u.test(value.replaceAll(token, '').replace(/^[\s*|+-]+/, '')));
-        if (!line) report(`Datei ${token} mit kurzer Erklärung fehlt.`);
+        if (!line) report(`File ${token} needs a short explanation.`);
       }
       // Canonical resource declarations start a paragraph or list item. Other
       // inline code can legitimately discuss contracts and is not an inventory.
@@ -160,7 +171,7 @@ export async function run(mode, target = process.cwd()) {
         const declared = match[1];
         if (declared.includes('.') && !/[\\/]/.test(declared) && !ignored(declared, false) &&
             !declared.endsWith(suffix) && !directory.files.includes(declared)) {
-          report(`Veralteter Dateieintrag ${match[0].trim()}: lokale Ressource fehlt.`);
+          report(`Stale file entry ${match[0].trim()}: local resource is missing.`);
         }
       }
       if (name === docName(directory.name)) {
@@ -168,7 +179,7 @@ export async function run(mode, target = process.cwd()) {
         if (mode === 'index') {
           const next = marker.block ? text.replace(marker.block, expected) : `${text.trimEnd()}\n\n${expected}\n`;
           if (next !== text) writes.push({ absolute, text: next });
-        } else if (marker.block !== expected) report('Wegweiser fehlt oder ist veraltet; docs:index ausführen.');
+        } else if (marker.block !== expected) report('Navigation is missing or outdated; run docs:index.');
       }
       // index may repair stale generated links; check validates the final output.
       if (mode === 'check') await checkLinks(text, absolute, root, report);
@@ -186,7 +197,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const result = await run(process.argv[2], process.argv[3]);
     for (const error of result.errors) console.error(error);
     if (result.errors.length) process.exitCode = 1;
-    else console.log(`Dokumentation OK: ${result.directories} Ordner, ${result.documents} Dokus${process.argv[2] === 'index' ? `, ${result.updated} Wegweiser aktualisiert` : ''}.`);
+    else console.log(`Documentation OK: ${result.directories} directories, ${result.documents} documents${process.argv[2] === 'index' ? `, ${result.updated} navigation sections updated` : ''}.`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

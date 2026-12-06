@@ -1,11 +1,11 @@
 # agents
-Enthält die Metadaten für die Darstellung des Skills in der Agentoberfläche.
+Provide display metadata and a suggested invocation for the documentation skill.
 
-Die eigentlichen Arbeitsregeln liegen eine Ebene höher in der Skill-Anleitung. Dieser Ordner ergänzt deren Auffindbarkeit und den vorgeschlagenen Startauftrag.
+Working instructions live in the parent skill. These metadata improve discovery without introducing service dependencies or another agent process.
 
 <!-- resource-bound:index:start -->
-## Wegweiser
+## Navigation
 
-- Elternordner [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
-- Gruppe [openai](openai-documentation.md) — Beschreibt die Anzeige und den vorgeschlagenen Aufruf des Skills.
+- Parent directory [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
+- Group [openai](openai-documentation.md) — Configure the documentation skill's display name, summary, and suggested prompt.
 <!-- resource-bound:index:end -->

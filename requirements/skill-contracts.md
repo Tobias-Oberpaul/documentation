@@ -1,0 +1,40 @@
+# Skill contracts
+Define the governing product requirements for the assistant and its cooperating capabilities.
+
+These rules come from explicit user requests about requirements, resource documentation, English output, and limited overhead. No automatic fulfilled status or test obligation is implied.
+
+<a id="req-skills-001"></a>
+## REQ-SKILLS-001 — Independent capabilities
+Develop requirements and resource documentation capabilities together while keeping each skill independently usable. Connect them through ordinary Markdown links and stable requirement IDs.
+
+<a id="req-context-001"></a>
+## REQ-CONTEXT-001 — English documentation
+Write all repository content and all documentation created or maintained by the assistant's skills in English, regardless of conversation language. Preserve necessary technical identifiers, paths, and proper names.
+
+<a id="req-docs-001"></a>
+## REQ-DOCS-001 — Documentation beside resources
+Keep implementation explanations beside the relevant resources. Local directory navigation must let agents reach a relevant area without loading the complete documentation collection.
+
+<a id="req-requirements-001"></a>
+## REQ-REQUIREMENTS-001 — Central source
+Keep product requirements centrally by product topic with stable, unique IDs. One requirement may apply across many resources and areas; do not duplicate its definition in their documentation.
+
+<a id="req-requirements-002"></a>
+## REQ-REQUIREMENTS-002 — Intended behavior
+Agents must consider relevant requirements during changes and maintain them in the same task when product behavior intentionally changes. They must not silently adapt requirements to implementation defects or unsupported assumptions.
+
+<a id="req-requirements-003"></a>
+## REQ-REQUIREMENTS-003 — Local references
+Local resource documents link requirements relevant to changes and explain when those IDs matter. A complete inventory of all implementing files is not required.
+
+<a id="req-workflow-001"></a>
+## REQ-WORKFLOW-001 — No requirement test obligation
+Recording a product requirement must not make an automated acceptance test or other test code mandatory. The requirement and its relevant references are useful on their own.
+
+<a id="req-workflow-002"></a>
+## REQ-WORKFLOW-002 — Limited overhead
+Agents read and maintain affected requirements and documentation during normal work. Do not require an additional AI review round, complete collection reads, or cosmetic changes to still-correct statements.
+
+<a id="req-workflow-003"></a>
+## REQ-WORKFLOW-003 — Shared task finish
+When a project uses the local documentation finish command, run it once for both skills after a prompt with file changes. Additional snapshots, hooks, session markers, and requirement validation processes are unnecessary.

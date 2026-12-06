@@ -1,0 +1,6 @@
+# format
+Illustrate central topics, stable ID anchors, source discipline, and local links without a test obligation.
+
+`format.md` expands the [skill rules](../SKILL-documentation.md) with a minimal requirement, unconfirmed and retired rules, and persistent agent instructions. All examples are in English and their fictional behavior must not be copied as confirmed target-project intent.
+
+For ID or anchor convention changes, review the skill rules and affected local references. No new requirement test run or exhaustive file mapping is introduced.

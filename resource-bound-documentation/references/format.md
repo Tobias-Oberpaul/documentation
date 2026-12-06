@@ -1,7 +1,7 @@
-# Format und Integration
-Diese Referenz erklärt lokale Dokus, ihre Wegweiser und die wiederverwendbaren Prüfkommandos.
+# Format and integration
+Define local implementation documents, useful navigation, decisions, requirement references, and a shared local finish command.
 
-## Beispiel direkt bei den Ressourcen
+## Documents beside resources
 
 ```text
 weapons/
@@ -17,81 +17,84 @@ weapons/
     glow-documentation.md
 ```
 
-`sword-documentation.md`:
+Example `sword-documentation.md`:
 
 ```markdown
 # sword
-Erzeugt Schwertangriffe und sichert deren Schadensvertrag ab.
+Resolve sword attacks and preserve their damage contract.
 
-- `sword.ts` berechnet Reichweite und Schaden eines Schwertangriffs. Die gemeinsame Berechnung hält Trefferanzeige und Spielzustand konsistent.
-- `sword.test.ts` prüft Reichweitengrenzen und verhindert doppelte Schadensvergabe pro Angriff.
+- `sword.ts` calculates attack reach and damage. Shared calculation keeps the preview and game state consistent.
+- `sword.test.ts` checks reach boundaries and prevents duplicate damage per attack.
 
-## Verträge und Entscheidungen
+## Contracts and decisions
 
-Ein Angriff darf ein Ziel höchstens einmal treffen. Die Grenze wird in [sword.test.ts](sword.test.ts) geprüft. Der historische Grund für die aktuelle Reichweitenformel ist unbekannt.
+One attack may hit a target at most once. This boundary is covered in [sword.test.ts](sword.test.ts). The historical rationale for the current reach formula is unknown.
 
-## Änderungsfolgen
+## Change implications
 
-- Bei Änderung der Reichweite die Grenzfälle in [sword.test.ts](sword.test.ts) und die Vorschau als Verbraucher der Berechnung prüfen.
-- Wenn sich das Trefferereignis ändert, die [visuellen Verbraucher](effects/effects-documentation.md) mit anpassen.
+- When changing reach, inspect the boundary cases in [sword.test.ts](sword.test.ts) and the preview consuming the calculation.
+- When changing the hit event, update the [visual consumers](effects/effects-documentation.md).
 ```
 
-Dies ist ein Formatbeispiel. Übernimm dessen fachliche Behauptungen nur, wenn sie im Zielprojekt belegt sind. Verlinke im tatsächlichen Projekt auch den konkreten Verbraucher der Vorschau. Entscheidend sind erreichbare Quellen und Änderungsfolgen; ein kurzer Text genügt für einfache Ressourcen. Lege keine leeren Rubriken für nicht vorhandene Informationen an.
+These are hypothetical examples. Copy claims only when supported in the target project, and link its actual preview consumer. A simple resource can use a short explanation; add no empty sections. Write all documents in English.
 
-`weapons-documentation.md`:
+Example `weapons-documentation.md`:
 
 ```markdown
 # weapons
-Enthält die Angriffslogik für die ausrüstbaren Waffen.
+Own the attack logic for equippable weapons.
 
-Aufgaben:
-- Schwertschaden ändern → [Schwertlogik und Grenztests](sword-documentation.md).
-- Trefferreaktion ändern → [visuelle Effekte](effects/effects-documentation.md).
+Tasks:
+
+- Change sword damage → [sword logic and boundary checks](sword-documentation.md).
+- Change hit feedback → [visual effects](effects/effects-documentation.md).
 
 <!-- resource-bound:index:start -->
-## Wegweiser
+## Navigation
 
-- Gruppe [bow](bow-documentation.md) — Berechnet Pfeilflug und Bogentreffer.
-- Gruppe [sword](sword-documentation.md) — Erzeugt Schwertangriffe und sichert deren Schadensvertrag ab.
-- Ordner [effects/](effects/effects-documentation.md) — Zeichnet visuelle Trefferreaktionen.
+- Group [bow](bow-documentation.md) — Calculate arrow flight and bow hits.
+- Group [sword](sword-documentation.md) — Resolve sword attacks and preserve their damage contract.
+- Directory [effects/](effects/effects-documentation.md) — Render visual hit feedback.
 <!-- resource-bound:index:end -->
 ```
 
-Die Marker begrenzen den automatisch aktualisierten Teil. Schreibe fachliche Erklärungen und die wenigen hilfreichen Aufgabenrouten außerhalb dieses Blocks. Unterordner erhalten im Block außerdem einen relativen Elternlink. Die Auswahlhilfe hinter jedem Gruppen- und Unterordnerlink stammt aus Zeile 2 der Zieldoku. Formuliere diese Kurzbeschreibung konkret genug, dass ein Agent den passenden Zweig wählen kann. Relative Links und Formatierungen aus der Kurzbeschreibung werden beim Übernehmen in den Wegweiser entfernt. Nur diese knappe Auswahlhilfe wird übernommen; die Erklärung selbst bleibt bei der Ressource.
+Markers delimit the generated portion. Keep explanations and useful task routes outside it. Subdirectories also link back to their parent. Selection hints come from line 2 of each target document, with relative Markdown links and formatting removed. Only that short selection hint is repeated; detailed explanations stay at their source.
 
-Heißt z. B. eine Datei `weapons.ts` im Ordner `weapons/`, enthält `weapons-documentation.md` zusätzlich deren Dateierklärung außerhalb des Blocks. Es entsteht keine zweite Doku derselben Gruppe.
+If `weapons.ts` belongs to the `weapons` directory, its file explanation also belongs in `weapons-documentation.md` outside the generated block. One document serves both roles.
 
-## Entscheidungen am verantwortlichen Ort
+The root document normally follows the checkout directory name. If that index is absent, the checker can use an existing index named after a simple `package.json` name consisting of letters, digits, hyphens, or underscores. This allows a repository or checkout to be renamed without losing its stable root document. Existing directory-named indexes take precedence.
 
-Ein kurzer Grund steht direkt bei der Dateigruppe. Eine eigene ADR lohnt sich, wenn ein Agent andernfalls eine folgenreiche Entscheidung mit ernsthaften Alternativen versehentlich rückgängig machen könnte. Verwende vorhandene Konventionen; ohne solche kann z. B. `sword.decision-single-hit.md` neben `sword.ts` liegen. Sie gehört damit weiterhin zur Gruppe `sword` und wird in deren Doku als Datei erklärt und verlinkt.
+## Local decisions
 
-Eine solche ADR hält knapp fest:
+Keep a small reason in the owning group document. Create an ADR when an agent might otherwise reverse a consequential decision with genuine alternatives. Preserve existing conventions. Without one, `sword.decision-single-hit.md` can sit beside `sword.ts`; it remains in the `sword` group and is described and linked there.
 
-- **Status:** gilt, vorgeschlagen oder durch eine verlinkte Entscheidung abgelöst. Eine nachträglich rekonstruierte Begründung als solche kennzeichnen.
-- **Kontext:** konkrete Einschränkung oder zu lösendes Problem mit Quelle.
-- **Entscheidung und Alternativen:** welche Option warum gewählt bzw. verworfen wurde; keine plausiblen Gründe nachträglich erfinden.
-- **Konsequenzen:** geltender Vertrag, bewusste Nachteile und Auslöser für eine Neubewertung.
-- **Nachweise:** relevante Implementierung, Tests oder bestehende Entscheidungsquellen verlinken.
+Record only relevant decision context:
 
-Es gibt keinen Zwang zu einer ADR pro Gruppe. Lege kein neues zentrales Archiv an. Bei bereichsübergreifenden Entscheidungen liegt die Erklärung beim verantwortlichen Bereich; andere Gruppen verlinken sie. Die aktuelle Gruppendoku beschreibt den geltenden Stand und verweist für die Historie auf die Entscheidung.
+- **Status:** current, proposed, or superseded by a linked decision. Label a reconstructed rationale as such.
+- **Context:** the actual problem or constraint with evidence.
+- **Decision and alternatives:** the chosen option, meaningful rejected options, and supported reasons.
+- **Consequences:** the governing contract, accepted downsides, and triggers for reconsideration.
+- **Sources:** relevant implementation, existing checks, or decision records.
 
-## Fachliche Abschlussprüfung
+Do not create an ADR per group or a new central archive. Cross-area consumers link the owning area's decision. Current documentation states the current contract and links history separately.
 
-Wähle eine konkrete Aufgabe und folge den Wegweisern vom Einstieg zur Ressource. Prüfe, ob du ohne Volllektüre den Änderungsort, seine wichtigen Verbraucher und einen passenden vorhandenen Test findest. Kontrolliere die relevanten Aussagen an diesen Quellen. Bei einer Pflegeaufgabe ist das die tatsächliche Änderung, bei Einführung eine Auswahl repräsentativer Aufgaben. Die Strukturprüfung kann diesen Nutzbarkeitstest nicht ersetzen.
+## Factual verification
 
-## Assets und Ausnahmen
+Follow a concrete task from the root to its resource. Check that the change location, important consumers, and a useful existing check are discoverable without reading everything. Verify significant claims at their sources. Use representative tasks during introduction and the actual change during maintenance. Structural checking cannot replace this.
 
-Im gesamten Unterbaum eines Ordners namens `assets` reichen lokale Ordner-Dokus. Jede nennt die direkten Assetdateien bzw. Rezeptdateien in Backticks und erklärt sie mit jeweils einem Satz. Unterordner haben eigene Ordner-Dokus und bleiben verlinkt.
+## Assets and exclusions
 
-Die Ausnahmen aus dem Skill gelten auf jeder Ordnerebene. Andere Ressourcen, z. B. Tests und Lockdateien, werden regulär gruppiert. Leere berücksichtigte Ordner erhalten für die Navigation ebenfalls eine Ordner-Doku. Symlinks werden als lokale Ressourcen dokumentiert; das Werkzeug folgt ihnen nicht in fremde Verzeichnisbäume.
+Inside an `assets` subtree, local directory documents are sufficient. Each lists direct recipes or assets in backticks and explains them in a sentence. Subdirectories keep their own documents and links.
 
-Dokumentationsdateien enden exakt auf `-documentation.md` und lösen keine neue Gruppendoku aus. Ihr Name ist für dieses System reserviert. Verwaiste Gruppendokus werden beim Check gemeldet. Die Doku beginnt ohne Leerzeile mit `# gruppenname` bzw. `# ordnername` und einer Beschreibung in Zeile 2.
+Apply the skill's exclusions at each level. Tests and lockfiles remain ordinary resources. Even an empty included directory keeps a navigation document. Treat symlinks as local resources and do not traverse their targets.
 
-## Kommandos im Zielprojekt einrichten
+The `-documentation.md` suffix is reserved for these documents and creates no new groups. Orphaned group documents are reported. Start each document with the exact group or directory title on line 1 and a short description on line 2.
 
-Die mitgelieferten `scripts/documentation.mjs` und `scripts/finish.mjs` arbeiten ohne externe Pakete mit Node.js ab Version 18. Kopiere sie bei der Einführung beispielsweise nach `scripts/resource-bound-docs.mjs` und `scripts/resource-bound-finish.mjs` im Zielprojekt und dokumentiere sie dort nach dem Gruppenschema. Der Skill muss später nicht installiert sein, um die Projektprüfung auszuführen.
+## Integrate project commands
 
-Ergänze die bestehende `package.json`, ohne andere Skripte oder Metadaten zu überschreiben:
+The bundled `scripts/documentation.mjs` and `scripts/finish.mjs` require Node.js 18 or later and no external packages. Copy them, for example, to `scripts/resource-bound-docs.mjs` and `scripts/resource-bound-finish.mjs`, then document these resources locally. The installed skill is not required for later project checks.
+
+Extend existing `package.json` without replacing unrelated metadata or scripts:
 
 ```json
 {
@@ -103,30 +106,42 @@ Ergänze die bestehende `package.json`, ohne andere Skripte oder Metadaten zu ü
 }
 ```
 
-Ohne `package.json` lege für die angeforderten npm-Kommandos eine minimale private Datei mit diesen Skripten an. Keine Abhängigkeiten installieren. Bei einem vorhandenen gleichnamigen Prüfkommando integriere die lokale Prüfung nach Prüfung seines Zwecks, statt es blind zu ersetzen. Ein vorhandenes `docs:finish` darf nicht sich selbst aufrufen. Der Projektpfad ist standardmäßig das Arbeitsverzeichnis; ein expliziter Pfad ist als drittes Argument möglich:
+Without `package.json`, create a minimal private file for these requested commands; install no dependencies. Inspect existing commands before integrating them. Do not make `docs:finish` call itself. The project root defaults to the working directory; the checker also accepts an explicit path:
 
 ```sh
-node /pfad/zum/documentation.mjs check /pfad/zum/projekt
+node /path/to/documentation.mjs check /path/to/project
 ```
 
-`index` prüft vor dem Schreiben, ob alle erwarteten Dokus vorhanden sind und die Marker gültig sind. Fehlende Erklärungen erzeugt es nicht automatisch. Danach ersetzt bzw. ergänzt es nur die Navigationsblöcke der Ordner-Dokus. `check` arbeitet lesend und meldet fehlende oder verwaiste Dokus, falsche Titel, fehlende Kurzbeschreibungen, fehlende Dateinennungen mit Erklärung, veraltete Wegweiser und kaputte lokale Dateilinks in diesen Dokus. Dateieinträge für entfernte Dateien werden erkannt, wenn sie wie im Beispiel als Absatz oder Listenpunkt mit dem Dateinamen in Backticks beginnen. Anker, externe URLs und fachliche Richtigkeit werden nicht automatisch geprüft. Links in Codeblöcken sind Beispiele und werden ignoriert. Verwendet werden Inline-Links mit relativen Pfaden; kodiere Leerzeichen und Klammern im Linkziel.
+`index` validates expected documents and markers before writing. It creates no missing explanations and updates only local directory navigation. `check` is read-only and reports missing or orphaned documents, incorrect titles, missing summaries or file explanations, outdated navigation, and invalid local inline file links. Canonical file entries starting a paragraph or list item are also checked for deleted resources. Anchors, external URLs, reference-style links, and factual truth are not automatically verified. Fenced examples are ignored. Encode spaces and parentheses in relative link targets.
 
-## Sparsamer Abschluss
+## Connect product requirements
 
-Am Ende eines Prompts mit Dateiänderungen ruft der arbeitende Agent genau einmal auf:
+If central requirements exist, link relevant IDs outside generated navigation. For a document in `src/inventory/`:
+
+```markdown
+## Relevant product requirements
+
+- [REQ-INVENTORY-003](../../requirements/inventory.md#req-inventory-003): consider when changing item pickup or stack handling.
+```
+
+The central definition owns intended behavior; local documentation owns implementation context. Do not duplicate the requirement or require a new automated test for its ID. Without established requirements, invent neither links nor product rules from code.
+
+## Low-overhead finish
+
+Once at the end of a prompt with file changes:
 
 ```sh
 npm run --silent docs:finish
 ```
 
-Das führt `docs:index` und danach `docs:check` aus; kein zusätzlicher Aufruf der Einzelkommandos nötig. Erfolgreiche Einzelausgaben werden zurückgehalten und durch eine kurze Erfolgszeile ersetzt. Bei einem Fehler endet die Kette mit Exitcode 1; die Diagnose ist auf zwölf Zeilen und 2.000 Zeichen begrenzt. Jeder Kindprozess hat ein Zeitlimit von 30 Sekunden. Bei Bedarf das fehlgeschlagene Einzelkommando gezielt für die volle Diagnose ausführen.
+This runs indexing followed by checking; do not repeat the individual commands. Successful subprocess output is replaced with one short success line. Failure stops the sequence with exit code 1 and a diagnostic limited to twelve lines and 2,000 characters. Each subprocess has a 30-second limit. Run the failing individual command if full diagnostics are needed.
 
-Der Agent kennt seine Änderungen aus der Arbeit; das System braucht dafür keinen Start-Hook, keine Git-Abfragen, keine Snapshots und keinen Sitzungszustand. Bei reinen Fragen ohne Änderungen entfällt der Aufruf. Es gibt keine zusätzliche AI-Prüfrunde bei Erfolg und keine automatische Korrekturschleife. Nach einer Korrektur oder weiteren Änderungen wird erneut geprüft. Bei unverändert wiederholtem Fehler ohne sichere Korrekturmöglichkeit meldet der Agent einen Blocker.
+The agent already knows what it changed. No start hook, Git scan, snapshot, or session state is needed. Questions without changes skip the command. No extra AI review runs on success and there is no automatic correction loop. After further changes or correction, check again. Report a repeated unchanged blocker without a safe fix.
 
-Die fachliche Pflege erfolgt während der normalen Änderungsarbeit: nur betroffene Dokus und relevante Verträge lesen. Unverändert richtige Aussagen werden nicht künstlich umgeschrieben. Die Skripte haben keinen Modellaufruf; die im Agent-Kontext sichtbaren Aufrufe, Erfolgsmeldungen und Fehlertexte können trotzdem Tokens kosten. Der Checker arbeitet weiterhin über den ganzen berücksichtigten Baum; dessen Laufzeit hängt von der Projektgröße ab. Keine pauschale Einsparung versprechen.
+Maintain factual accuracy during normal work by reading affected documents and relevant contracts only. Do not rewrite still-correct statements. The scripts call no model; visible agent invocations and outputs may still consume context tokens. Checking still scans the included tree, so runtime depends on project size. Promise no universal cost or time saving.
 
-Der Abschluss wird durch die Projektanweisung ausgelöst, nicht durch einen unabhängig kontrollierenden Lifecycle-Hook. Das Befolgen der Regel kann dieser Wrapper nicht selbst erzwingen.
+Project instructions trigger this workflow; no independent lifecycle hook enforces invocation.
 
-## Agentanweisungen
+## Agent instructions
 
-Verankere im Zielprojekt unter `AGENTS.md`, Abschnitt „Dokumentation“, das vollständige Schema aus dem Skill und den sparsamen Abschluss über `docs:finish`. Nenne dort den tatsächlichen Dateinamen der lokalen Wurzel-Doku. Verwende keine Links auf das Distributionsrepo als Ersatz für die ressourcennahe Projektdokumentation.
+Extend the existing `AGENTS.md` with the skill's structure, English-language rule, and shared `docs:finish` step. Use the actual root document path. A link to the distribution repository is not a replacement for documentation in the target project.

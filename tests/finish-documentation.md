@@ -1,6 +1,6 @@
 # finish
-Sichert den einmaligen lokalen Dokumentationsabschluss ohne zusätzliche Erfolgsausgaben ab.
+Protect the single local finish sequence and compact agent-visible output.
 
-`finish.test.mjs` erzeugt temporäre Projekte mit echten npm-Kommandos und prüft deren Reihenfolge, den Abbruch bei einem Indexfehler, begrenzte Diagnosen, den CLI-Exitcode bei Checkfehlern und die knappe Erfolgsausgabe. Die Tests sichern die Verträge der [Abschlussroutine](../resource-bound-documentation/scripts/finish-documentation.md) unabhängig von einer Agentoberfläche ab.
+`finish.test.mjs` creates temporary projects with real npm scripts and checks command ordering, early exit on index failure, bounded English diagnostics, check-failure process exits, and compact success output. It tests the [finish wrapper](../resource-bound-documentation/scripts/finish-documentation.md) independently of an agent interface.
 
-Bei Änderungen des Wrappers mit `npm test` die betroffenen Verträge prüfen. Diese Tests beweisen nicht, dass ein Agent die verbindliche Abschlussregel befolgt; das Auslösen bleibt Teil seiner Arbeitsanweisungen.
+Use `npm test` for changes to the wrapper. These checks do not prove that an agent follows the invocation rule; project instructions establish that obligation.

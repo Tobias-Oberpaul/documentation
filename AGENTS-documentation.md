@@ -1,4 +1,6 @@
 # AGENTS
-Verankert die verbindliche Dokumentationspflege für Änderungen an diesem Repository.
+Establish repository instructions for central requirements, local documentation, and a shared low-overhead finish.
 
-`AGENTS.md` enthält im Abschnitt „Dokumentation“ das Gruppenschema, die Ausnahmen, die lokale Navigation, den Qualitätsmaßstab für Agents und die Abschlusskommandos. Es verankert außerdem den sparsamen Abschluss pro Prompt ohne doppelte Prüfaufrufe oder zusätzliche Anfangssnapshots. Die Regeln liegen im Repository, damit Agents sie unabhängig von der Installation des Skills lesen können. Bei einer Änderung des Schemas mit den [Skillregeln](resource-bound-documentation/SKILL-documentation.md) abgleichen.
+`AGENTS.md` records the English-language rule, requirements entry point, documentation naming conventions, exclusions, evidence standards, and finish command. Agents can read these rules without an installed skill.
+
+For behavior changes preserve [REQ-REQUIREMENTS-002](requirements/skill-contracts.md#req-requirements-002); for workflow changes preserve the shared finish in [REQ-WORKFLOW-003](requirements/skill-contracts.md#req-workflow-003).

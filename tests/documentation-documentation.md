@@ -1,8 +1,6 @@
 # documentation
-Sichert das beobachtbare Verhalten der Gruppierung, Ordnernavigation und Prüfmeldungen ab.
+Protect grouping, local navigation, structural diagnostics, and stable root discovery.
 
-`documentation.test.mjs` prüft gemeinsame Gruppen, die Vereinigung mit der Ordnerdoku, Assets, Ausnahmen, fehlende Dateierklärungen, gelöschte Dateien in bestehenden Gruppen, verwaiste Dokus, falsche Titel und Marker, lokale Links sowie die Wiederholbarkeit der Indexierung. Außerdem sichert es Auswahlhilfen aus den Zielbeschreibungen, ihre Aktualisierung und den Erhalt des Linkkontexts ab. Das verhindert, dass die Prüfung unvollständige Dokumentation stillschweigend akzeptiert oder Fachtext überschreibt.
+`documentation.test.mjs` checks shared groups, combined directory/group documents, assets, exclusions, missing explanations, removed resources, orphaned documents, titles, markers, links, and idempotence. It also checks summary selection hints, their updates, and relative link context. A renamed-checkout case protects stable root discovery.
 
-Die Testprojekte entstehen im temporären Verzeichnis des Betriebssystems und werden nach jedem Test entfernt. Der Indexer wird über seine exportierte Funktion ausgeführt; die Projektkommandos prüfen ergänzend den echten Repositorybestand.
-
-Bei Änderung des [Prüfwerkzeugs](../resource-bound-documentation/scripts/documentation-documentation.md) die tatsächlich veränderten Verträge mit `npm test` prüfen. Die fachliche Qualität erzeugter Texte wird durch diese Strukturtests nicht bewiesen.
+Fixtures live in the operating system's temporary directory and are removed after each test. The tests import the [checker](../resource-bound-documentation/scripts/documentation-documentation.md); the project finish command additionally exercises the actual repository. Run `npm test` for checker changes. Structural tests do not prove factual documentation quality.

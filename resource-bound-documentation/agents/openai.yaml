@@ -1,4 +1,4 @@
 interface:
   display_name: "Resource Bound Documentation"
-  short_description: "Projekte ressourcennah dokumentieren und navigieren"
-  default_prompt: "Nutze $resource-bound-documentation, um dieses Projekt mit lokalen Ordnerindizes und belegten Dateizwecken zu dokumentieren."
+  short_description: "Document project resources and navigate local context"
+  default_prompt: "Use $resource-bound-documentation to document this project in English with local navigation and supported resource context."

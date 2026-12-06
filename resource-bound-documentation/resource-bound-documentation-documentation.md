@@ -1,19 +1,18 @@
 # resource-bound-documentation
-Enthält den vollständig kopierbaren Skill mit Anleitung, Formatwissen, Metadaten und Prüfwerkzeug.
+Package the independent skill for implementation knowledge, local navigation, and documentation checks.
 
-Aufgaben:
+- Change working rules or quality criteria → [skill instructions](SKILL-documentation.md); keep [format guidance](references/references-documentation.md) consistent.
+- Change navigation or checking → [scripts](scripts/scripts-documentation.md) and their linked behavior checks.
+- Change discovery or the suggested prompt → [agent metadata](agents/agents-documentation.md).
 
-- Dokumentationsqualität oder Arbeitsablauf ändern → [Skillregeln](SKILL-documentation.md); Beispiele im [Referenzbereich](references/references-documentation.md) konsistent halten.
-- Navigationsformat oder Prüfung ändern → [Werkzeugbereich](scripts/scripts-documentation.md); die dort verlinkten Tests und Integrationsregeln mitprüfen.
-- Sparsamen Aufgabenabschluss im Zielprojekt einrichten → [Format und Integration](references/format-documentation.md); das ausführbare Skript liegt im [Werkzeugbereich](scripts/scripts-documentation.md).
-- Auffindbarkeit und vorgeschlagenen Startauftrag ändern → [Agentmetadaten](agents/agents-documentation.md).
+The skill can link central requirements without depending on an installed requirements skill. Documents it creates or maintains must be in English.
 
 <!-- resource-bound:index:start -->
-## Wegweiser
+## Navigation
 
-- Elternordner [documentation/](../documentation-documentation.md)
-- Gruppe [SKILL](SKILL-documentation.md) — Definiert Agent-Arbeitswissen, lokale Aufgabenwege und die Qualitätsprüfung ressourcennaher Dokumentation.
-- Ordner [agents/](agents/agents-documentation.md) — Enthält die Metadaten für die Darstellung des Skills in der Agentoberfläche.
-- Ordner [references/](references/references-documentation.md) — Enthält das bei Bedarf gelesene Formatwissen für die Einführung der lokalen Dokumentation.
-- Ordner [scripts/](scripts/scripts-documentation.md) — Enthält das ohne Zusatzpakete ausführbare Werkzeug für lokale Wegweiser und Dokumentationsprüfungen.
+- Parent directory [product-assistent/](../product-assistent-documentation.md)
+- Group [SKILL](SKILL-documentation.md) — Define the agent workflow for implementation context, local task routes, and documentation quality.
+- Directory [agents/](agents/agents-documentation.md) — Provide display metadata and a suggested invocation for the documentation skill.
+- Directory [references/](references/references-documentation.md) — Provide format knowledge needed when introducing or restructuring local documentation.
+- Directory [scripts/](scripts/scripts-documentation.md) — Provide dependency-free tools for local documentation navigation, structural checking, and task completion.
 <!-- resource-bound:index:end -->

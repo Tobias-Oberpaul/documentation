@@ -1,5 +1,5 @@
 {
-  "name": "resource-bound-documentation",
+  "name": "product-assistent",
   "version": "0.1.0",
   "private": true,
   "engines": { "node": ">=18" },

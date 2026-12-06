@@ -1,12 +1,12 @@
 # scripts
-Enthält das ohne Zusatzpakete ausführbare Werkzeug für lokale Wegweiser und Dokumentationsprüfungen.
+Provide dependency-free tools for local documentation navigation, structural checking, and task completion.
 
-Die Implementierung kann in Zielprojekte kopiert werden. Sie verändert beim Indexieren ausschließlich markierte Navigationsabschnitte; fachliche Erklärungen müssen vorab geschrieben werden.
+Copy the tools into target projects when integrating the documentation workflow. Indexing changes only marked navigation sections; the working agent maintains factual explanations. The shared finish wrapper makes one compact result visible to the agent.
 
 <!-- resource-bound:index:start -->
-## Wegweiser
+## Navigation
 
-- Elternordner [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
-- Gruppe [documentation](documentation-documentation.md) — Implementiert die lokale Navigation und die strukturelle Prüfung des Dokumentationsschemas.
-- Gruppe [finish](finish-documentation.md) — Führt die beiden lokalen Dokumentationsprüfungen am Aufgabenende mit knapper Ausgabe aus.
+- Parent directory [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
+- Group [documentation](documentation-documentation.md) — Implement local navigation and structural checks for resource-bound documentation.
+- Group [finish](finish-documentation.md) — Run both local documentation steps at task completion with compact output.
 <!-- resource-bound:index:end -->

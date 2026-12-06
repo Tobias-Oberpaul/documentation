@@ -17,7 +17,7 @@ async function fixture(t, failing = '') {
   await fs.writeFile(path.join(root, 'record.cjs'), `
     require('node:fs').appendFileSync('calls.txt', process.argv[2] + '\\n');
     if (process.argv[2] === ${JSON.stringify(failing)}) {
-      console.error('missing-documentation.md: Dokumentation fehlt.');
+      console.error('missing-documentation.md: Documentation is missing.');
       for (let i = 0; i < 50; i++) console.error('additional diagnostic '.repeat(20));
       process.exit(1);
     }
@@ -29,36 +29,36 @@ async function fixture(t, failing = '') {
   return { root, calls: () => fs.readFile(path.join(root, 'calls.txt'), 'utf8') };
 }
 
-test('führt beide echten npm-Kommandos in Reihenfolge aus und gibt nur das Ergebnis zurück', async t => {
+test('runs both real npm commands in order and returns only the outcome', async t => {
   const f = await fixture(t);
   assert.deepEqual(await finish(f.root), { ok: true });
   assert.equal(await f.calls(), 'index\ncheck\n');
 });
 
-test('beendet bei Indexfehlern vor dem Check und begrenzt die Diagnose', async t => {
+test('stops before checking on index failure and bounds diagnostics', async t => {
   const f = await fixture(t, 'index');
   const result = await finish(f.root);
   assert.equal(result.ok, false);
-  assert.match(result.error, /docs:index fehlgeschlagen/);
+  assert.match(result.error, /docs:index failed/);
   assert.match(result.error, /missing-documentation.md/);
   assert.ok(result.error.length <= 2040);
   assert.equal(await f.calls(), 'index\n');
 });
 
-test('meldet einen Checkfehler über den CLI-Exitcode', async t => {
+test('reports checking failure through the CLI exit code', async t => {
   const f = await fixture(t, 'check');
   await assert.rejects(exec(process.execPath, [cli, f.root], { windowsHide: true }), error => {
     assert.equal(error.code, 1);
-    assert.match(error.stderr, /docs:check fehlgeschlagen/);
+    assert.match(error.stderr, /docs:check failed/);
     assert.equal(error.stdout, '');
     return true;
   });
   assert.equal(await f.calls(), 'index\ncheck\n');
 });
 
-test('CLI-Erfolg enthält keine Ausgaben der einzelnen Prüfschritte', async t => {
+test('CLI success omits individual check output', async t => {
   const f = await fixture(t);
   const result = await exec(process.execPath, [cli, f.root], { windowsHide: true });
-  assert.equal(result.stdout.trim(), 'Dokumentation OK.');
+  assert.equal(result.stdout.trim(), 'Documentation OK.');
   assert.equal(result.stderr, '');
 });

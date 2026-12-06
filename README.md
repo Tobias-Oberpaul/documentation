@@ -1,48 +1,59 @@
-# Resource Bound Documentation
-Ein wiederverwendbarer Skill für Agent-Dokumentation direkt bei den Ressourcen eines Projekts.
+# Product Assistant
+A modular assistant that keeps product requirements and implementation knowledge useful for development agents.
 
-Dateien mit gleichem Namen bis zum ersten Punkt teilen sich eine lokale `<gruppe>-documentation.md`. Die Ordner-Doku erklärt ihren eigenen Bereich und verlinkt Gruppen und direkte Unterordner. Agents folgen diesen Wegweisern bis zum relevanten Ort, ohne vorher die gesamte Projektdokumentation zu lesen.
+The Product Assistant helps agents understand what a product should do, how it is built, and what a change must preserve. Knowledge stays in the project and is maintained during normal development. Agents read only the context relevant to their task.
 
-Erklärungen bleiben neben Code, Tests, Konfiguration, Rezepten und Assets. Sie halten fest, was eine Ressource macht, warum sie gebraucht wird und welche Verträge bei Änderungen zählen. Unbekannte Entscheidungsgründe werden als offen markiert. Es entsteht keine separate Dokumentationsbibliothek.
+## Assistant capabilities
 
-Die erzeugte Projektdokumentation richtet sich ausschließlich an Agents. Sie liefert knappen Änderungskontext: Zuständigkeit, relevante Produzenten und Verbraucher, nicht offensichtliche Verträge und konkrete Prüfwege. Die Wegweiser zeigen die Kurzbeschreibung jedes Ziels, damit ein Agent den passenden Bereich vor dem Öffnen auswählen kann. Kleine Gründe stehen in der lokalen Gruppendoku; folgenreiche Entscheidungen können eine dort verlinkte lokale ADR bekommen.
+| Capability | Responsibility | Installable skill |
+| --- | --- | --- |
+| Central Requirements Documentation | Maintain intended product behavior centrally, organized by product topic with stable IDs. | [product-requirements](product-requirements/SKILL.md) |
+| Decentralized Resource Bound Documentation | Explain implementation, dependencies, and change implications beside the resources, connected through local navigation. | [resource-bound-documentation](resource-bound-documentation/SKILL.md) |
 
-## Einstieg
+A requirement may apply across many files and areas. Its authoritative definition stays central. Local resource documentation links to the relevant ID and explains the implementation without duplicating that definition. The capabilities can be used together or independently; further capabilities can be added as separate skills.
 
-- [Lokaler Projektwegweiser](documentation-documentation.md)
-- [Installierbarer Skill](resource-bound-documentation/SKILL.md)
-- [Formatbeispiele und Integration](resource-bound-documentation/references/format.md)
-- [Verbindliche Projektregel](AGENTS.md#dokumentation)
+## Working on a task
 
-## Installation
+1. Find the relevant requirements and implementation area through local documentation or the requirements topic index.
+2. Keep the implementation aligned with the intended behavior during the work.
+3. For an intentional product change, update the affected requirement and local references in the same task. Leave still-correct statements unchanged.
+4. If configured, run the shared local documentation finish command once at the end of a prompt that changed files.
 
-Kopiere den vollständigen Ordner `resource-bound-documentation/` in das Skill-Verzeichnis deines Agents, für Codex beispielsweise `~/.codex/skills/resource-bound-documentation/`. Das Repository ist das Distributionsprojekt; der Unterordner ist der installierbare Skill. Er benötigt keine GitHub-Verbindung und keine projektspezifischen Abhängigkeiten.
+An implementation defect must never silently redefine a requirement. Requirements describe intended behavior; resource documentation explains the implementation and its relationships. All project documentation produced or maintained by these skills is written in English.
 
-Beispielaufträge:
+## Entry points
+
+- [Project navigation](product-assistent-documentation.md)
+- [This repository's product requirements](requirements/README.md)
+- [Agent instructions](AGENTS.md)
+
+## Use the skills in a project
+
+Copy either complete skill directory, or both, into your agent's skill directory, such as `~/.codex/skills/` for Codex. The skill instructions do not require a GitHub connection or external services. Each skill remains usable without the other installed.
 
 ```text
-Nutze $resource-bound-documentation, um dieses Projekt erstmals zu dokumentieren.
-Pflege mit $resource-bound-documentation die Doku zu meinen Dateiänderungen.
-Prüfe mit $resource-bound-documentation die bestehende Projektdokumentation.
+Use $product-requirements to record the confirmed product requirements centrally.
+Use $product-requirements to maintain requirements for this intentional behavior change.
+Use $resource-bound-documentation to document this project beside its resources.
 ```
 
-Bei der Einführung richtet der Skill lokale Dokus, den Verweis in den Projektanweisungen und die npm-Kommandos ein. Andere Agents nutzen die lokale `AGENTS.md` und die Markdown-Dokus; die automatische Erkennung ihrer Anweisungsdateien hängt vom Agent ab.
+Without an existing convention, the target project's `requirements/README.md` links to requirements by product topic. Local group and directory documentation links only to requirement IDs that matter for changes. Format and integration details live in each skill's reference.
 
-## Sparsamer Abschluss pro Prompt
+## Keep the overhead small
 
-Der Agent führt nach einem Prompt mit Dateiänderungen einmal `npm run --silent docs:finish` aus. Die [lokale Abschlussroutine](resource-bound-documentation/scripts/finish-documentation.md) ruft `docs:index` und `docs:check` nacheinander auf. Erfolgreiche Einzelausgaben bleiben beim Skript; zurück kommt nur eine kurze Erfolgszeile. Es gibt keinen Modellaufruf im Skript und keine zusätzliche AI-Prüfrunde bei Erfolg. Reine Fragen lösen keinen Dokumentationslauf aus.
+- Record desired behavior from user requests or confirmed product sources. Do not infer binding requirements merely from existing code.
+- No mandatory test per requirement, exhaustive file mapping, or additional AI review round. Useful existing evidence may be linked.
+- Read and maintain affected requirements and documentation only. Do not create cosmetic updates to statements that remain correct.
+- If a project uses `docs:finish`, both capabilities share that single finish step after a prompt with file changes. Questions without changes need no run. The requirements skill alone installs no npm scripts, hooks, or snapshots.
 
-Der Agent liest und pflegt nur die betroffenen lokalen Dokus. Wenn deren Aussagen korrekt bleiben, ist keine Dokuänderung nötig. Die fachliche Aktualität bleibt Teil der normalen Änderungsarbeit.
+See [documentation integration](resource-bound-documentation/references/format.md) and [requirements integration](product-requirements/references/format.md). Agent instructions establish the workflow; no independent lifecycle monitor enforces that agents follow it.
 
-Da der Agent seine Dateiänderungen kennt, braucht der Abschluss keinen Start-Hook, keine Git-Snapshots und keinen Sitzungszustand. Die [Formatreferenz](resource-bound-documentation/references/format.md) beschreibt die Einrichtung der drei npm-Kommandos in weiteren Projekten. Das Auslösen bleibt eine verbindliche Agentregel; eine unabhängig erkennende Lifecycle-Überwachung ist nicht eingerichtet.
+## Check this repository
 
-## Prüfung dieses Repos
-
-Voraussetzung ist Node.js ab Version 18 mit npm. Keine Installation von Paketen nötig.
+Node.js 18 or later with npm is sufficient; no package installation is needed:
 
 ```sh
 npm run --silent docs:finish
-npm test
 ```
 
-`docs:index` aktualisiert nur Navigationsblöcke in lokalen Ordner-Dokus. `docs:check` prüft Struktur und Dateiverweise. Zweck, Entscheidungsgründe und fachliche Verträge müssen zusätzlich gegen den tatsächlichen Bestand geprüft werden.
+This updates local navigation and checks documentation structure. It does not prove factual correctness or requirement fulfillment. Run `npm test` when changing the documentation tooling; its behavior tests do not create a test obligation for product requirements.

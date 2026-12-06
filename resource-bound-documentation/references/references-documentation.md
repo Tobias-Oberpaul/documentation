@@ -1,11 +1,11 @@
 # references
-Enthält das bei Bedarf gelesene Formatwissen für die Einführung der lokalen Dokumentation.
+Provide format knowledge needed when introducing or restructuring local documentation.
 
-Die Referenz ergänzt die knappe Skill-Anleitung um ein ausgefülltes Beispiel und die konkrete Projektintegration. Hier liegt keine gesammelte Dokumentation anderer Projekte.
+The reference expands the main skill with examples, decisions, requirement links, and project command integration. Normal maintenance reads the affected target-project documents rather than this entire reference collection.
 
 <!-- resource-bound:index:start -->
-## Wegweiser
+## Navigation
 
-- Elternordner [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
-- Gruppe [format](format-documentation.md) — Zeigt lokale Aufgabenwege, Änderungsfolgen, ADRs und die Integration der Prüfkommandos.
+- Parent directory [resource-bound-documentation/](../resource-bound-documentation-documentation.md)
+- Group [format](format-documentation.md) — Explain local document formats, task routes, decisions, requirement references, and shared finish commands.
 <!-- resource-bound:index:end -->

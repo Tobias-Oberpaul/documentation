@@ -1,4 +1,4 @@
 # openai
-Beschreibt die Anzeige und den vorgeschlagenen Aufruf des Skills.
+Configure the documentation skill's display name, summary, and suggested prompt.
 
-`openai.yaml` definiert Anzeigename, kurze Beschreibung und einen Startprompt mit dem Skillnamen. Es ergänzt die Oberfläche, ohne zusätzliche Dienste oder Werkzeuge vorauszusetzen.
+`openai.yaml` describes the skill in the agent interface and suggests an English invocation using its identifier. It enables no external service or additional checks.

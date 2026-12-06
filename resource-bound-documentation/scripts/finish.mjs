@@ -19,7 +19,7 @@ export async function finish(root = process.cwd()) {
         await exec(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `npm.cmd run --silent ${script}`], options);
       } else await exec('npm', ['run', '--silent', script], options);
     } catch (error) {
-      return { ok: false, error: `${script} fehlgeschlagen:\n${brief(error.stderr || error.stdout || error.message)}` };
+      return { ok: false, error: `${script} failed:\n${brief(error.stderr || error.stdout || error.message)}` };
     }
   }
   return { ok: true };
@@ -27,6 +27,6 @@ export async function finish(root = process.cwd()) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const result = await finish(process.argv[2]);
-  if (result.ok) console.log('Dokumentation OK.');
+  if (result.ok) console.log('Documentation OK.');
   else { console.error(result.error); process.exitCode = 1; }
 }

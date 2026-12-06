@@ -1,39 +1,45 @@
-# Agentanweisungen
-Dieses Repository entwickelt den wiederverwendbaren Skill Resource Bound Documentation und wendet dessen Regeln selbst an.
+# Agent instructions
+This repository develops the Product Assistant through two independently usable skills for central requirements and documentation beside resources.
 
-## Dokumentation
+## Language
 
-Jede Änderung an Dateien muss die Projekt-Doku aktuell halten. Beginne bei [documentation-documentation.md](documentation-documentation.md) und folge den lokalen Wegweisern zum relevanten Bereich. Dokumentation liegt bei den Ressourcen; erzeuge keine separate gesammelte Bibliothek.
+Write all repository content and all project documentation created or maintained by either skill in English, regardless of the conversation language. This includes requirements, examples, comments, diagnostics, and agent-facing instructions. Preserve technical identifiers, paths, and proper names when necessary.
 
-- Gruppiere Dateien über den Namen bis zum ersten Punkt: `sword.ts` und `sword.test.ts` gehören zu `sword`.
-- Jede Gruppe hat eine `<gruppe>-documentation.md` im selben Ordner. Sie nennt jede Datei der Gruppe in Backticks und beschreibt kurz ihre Aufgabe und den belegbaren Grund für ihre Existenz.
-- Ordner mit mehreren Dateien haben eine `<ordnername>-documentation.md`. Für die durchgehende Navigation besitzen auch andere berücksichtigte Ordner eine solche Doku. Heißt eine Gruppe wie ihr Ordner, deckt die Ordner-Doku sie mit ab.
-- Im Unterbaum von `assets/` reicht die jeweilige Ordner-Doku. Sie nennt jedes direkte Rezept bzw. Asset mit einem erklärenden Satz; Unterordner werden auf ihre eigene Doku verlinkt.
-- Jede Doku dieses Systems beginnt mit `# name` und einer Kurzbeschreibung direkt in der nächsten Zeile.
-- Ausgenommen sind `node_modules`, `out`, `dist`, Dotfiles und Dotordner sowie `package.json`, `tsconfig*.json` und `vite.config.*`. Dateien mit dem Suffix `-documentation.md` sind die Dokumentation selbst und werden nicht erneut gruppiert.
-- Ordner-Dokus erklären ihren eigenen Bereich und verlinken lokale Gruppendokus, direkte Unterordner sowie den Elternordner. Automatisch erzeugte Wegweiser stehen innerhalb der Marker `resource-bound:index:start` und `resource-bound:index:end`; fachliche Erklärungen stehen außerhalb.
-- Bei Änderungen, Umbenennungen, Verschiebungen und Löschungen die lokalen Erklärungen und eingehenden Links mitpflegen. Gründe nicht erfinden; unbekannte historische Entscheidungen ausdrücklich als unbekannt kennzeichnen.
+## Product requirements
 
-### Qualität für Agents
+The authoritative entry point is [requirements/README.md](requirements/README.md). Read affected IDs through local references or the topic index before a change. The [skill contracts](requirements/skill-contracts.md) record the confirmed product goals for this repository.
 
-Die Dokus sind Arbeitswissen für Agents. Beschreibe konkrete Verantwortlichkeiten, relevante Abhängigkeiten, nicht offensichtliche Verträge und Änderungsfolgen. Verlinke Produzenten, Verbraucher und passende Tests direkt an ihren lokalen Orten. Eine Dateigruppe muss fachliche Beziehungen zu anderen Gruppen sichtbar machen, wenn sie für Änderungen wichtig sind.
+For an intentional behavior change, update affected requirements and local references in the same task. Never adapt requirements silently to implementation defects or unsupported assumptions. Requirements introduce no mandatory tests, additional AI review round, or cosmetic changes to still-correct statements. Both skills share the same finish step.
 
-Kurzbeschreibungen in Zeile 2 dienen im generierten Wegweiser als Auswahlhilfe. Ergänze bei Bedarf wenige Aufgabenrouten außerhalb des Blocks: Aufgabe → zuständige lokale Gruppe → betroffene Schnittstelle oder Prüfung. Einfache Ressourcen brauchen einen präzisen Satz; komplexe Bereiche brauchen zusätzlich ihren Änderungskontext. Keine Endnutzeranleitung, leeren Standardabschnitte oder vollständigen Inhaltskopien anlegen.
+## Documentation
 
-Belege wichtige Aussagen an Code, Tests oder bestehenden Entscheidungen. Trenne aktuelle Rolle, geltenden Vertrag und historische Begründung. Relevante Unsicherheit explizit markieren. Kleine Gründe bleiben lokal in der Gruppendoku; folgenreiche Entscheidungen mit Alternativen können eine lokale ADR erhalten. Bestehende ADR-Konventionen erhalten, kein zentrales Archiv einführen.
+Every file change must keep project documentation current. Start at [product-assistent-documentation.md](product-assistent-documentation.md) and follow local navigation. Implementation documentation belongs beside resources; do not create a separate collected implementation library.
 
-Prüfe nach Änderungen außerdem einen konkreten Aufgabenweg von der Wurzel zur Ressource und kontrolliere die wichtigen Aussagen am Bestand. Ein erfolgreicher Strukturcheck allein belegt keine fachliche Qualität.
+- Group files in the same directory by the name before their first dot: `sword.ts` and `sword.test.ts` belong to `sword`.
+- Each group has a sibling `<group>-documentation.md`. Name every group file in backticks and explain its concrete role and supported reason for existing.
+- Directories with multiple files have `<directory>-documentation.md`. Use the same local directory document elsewhere for continuous navigation. A group matching its directory shares that document.
+- Within an `assets` subtree, directory documentation is sufficient. Name each direct recipe or asset and describe it in a sentence; link subdirectories to their own documents.
+- Each document in this system starts with `# name`, followed immediately by a short description on line 2.
+- Exclude `node_modules`, `out`, `dist`, dotfiles, dot directories, `package.json`, `tsconfig*.json`, and `vite.config.*`. Files ending in `-documentation.md` are the documentation itself and do not create recursive groups.
+- Directory documents explain their own area and link local groups, direct subdirectories, and the parent. Generated navigation lives inside `resource-bound:index:start` and `resource-bound:index:end` markers. Keep explanations outside those blocks.
+- Maintain entries and incoming links when resources change, move, or disappear. Distinguish current behavior, governing contracts, and historical rationale. Do not invent decisions.
 
-### Sparsamer Aufgabenabschluss
+### Quality for agents
 
-Nur die betroffenen lokalen Dokus und Verträge lesen. Ihre fachliche Aktualität während der Änderungsarbeit prüfen. Bleiben die Aussagen korrekt, keine künstliche Dokuänderung, Zeitstempel oder zusätzliche ADR erzeugen. Kein vollständiger Doku-Audit und keine zusätzliche AI-Prüfrunde bei normalen Änderungen.
+Document responsibilities, relevant producers and consumers, non-obvious contracts, and concrete change implications. Link authoritative sources and useful existing checks. Cross-group dependencies remain visible even when the file naming convention separates their documentation.
 
-Der Agent weiß aus seiner Arbeit, ob Dateien geändert wurden. Keine Anfangssnapshots, zusätzlichen Git-Scans oder Sitzungsmarker zur Änderungserkennung erzeugen. Reine Fragen ohne Änderungen lösen keine Prüfung aus. Nach Änderungen startet der Agent die [lokale Abschlussroutine](resource-bound-documentation/scripts/finish-documentation.md) einmal selbst. Sie führt beide Skripte nacheinander aus und hält erfolgreiche Einzelausgaben zurück. Eine automatische Lifecycle-Überwachung ist dafür nicht eingerichtet.
+The line-2 descriptions appear as selection hints in navigation. Add a few useful task routes outside generated blocks when needed. A simple resource may need one sentence; a complex one needs its important change context. Avoid end-user tutorials, empty standard sections, exhaustive content copies, and unnecessary metadata.
 
-Am Ende eines Prompts mit Dateiänderungen ausführen, nicht nach jedem Edit:
+Small reasons stay in group documentation. Significant decisions with real alternatives may use a local ADR; preserve existing ADR conventions. Verify important statements against the actual resources and follow a relevant task route before finishing. A structural check alone cannot establish factual quality.
+
+### Low-overhead finish
+
+Read only affected documentation and relevant contracts. Maintain their meaning during normal development. If statements remain true, do not manufacture documentation edits, timestamps, or ADRs. Do not run a full documentation audit or a separate AI review round for an ordinary change.
+
+The agent knows whether it changed files. Do not add start snapshots, Git scans, or session markers just to detect that. Questions without changes need no check. After changes, run the [local finish command](resource-bound-documentation/scripts/finish-documentation.md) once at the end of the prompt:
 
 ```sh
 npm run --silent docs:finish
 ```
 
-Der Wrapper führt `docs:index` und danach `docs:check` aus; nicht zusätzlich die Einzelkommandos wiederholen. Nach weiteren Dateiänderungen oder einer Fehlerkorrektur erneut prüfen. Eine Änderungsaufgabe ist erst fertig, wenn `docs:check` ohne Fehler durchläuft. Bei Änderungen am Prüfwerkzeug zusätzlich `npm test` ausführen. Bei unverändert wiederholtem Fehler ohne sichere Korrekturmöglichkeit den Blocker melden, keine automatische Schleife starten. Ein grüner Strukturcheck beweist nicht die fachliche Richtigkeit der Erklärungen.
+The wrapper runs `docs:index` and then `docs:check`, withholding successful subprocess output. Do not also repeat the individual commands. Run again only after further changes or a correction. A change task is complete only when `docs:check` succeeds. Run `npm test` for tooling changes. If an unchanged error repeats without a safe fix, report the blocker instead of looping. No independent lifecycle monitor is configured.

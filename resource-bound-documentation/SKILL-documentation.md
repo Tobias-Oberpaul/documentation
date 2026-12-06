@@ -1,8 +1,8 @@
 # SKILL
-Definiert Agent-Arbeitswissen, lokale Aufgabenwege und die Qualitätsprüfung ressourcennaher Dokumentation.
+Define the agent workflow for implementation context, local task routes, and documentation quality.
 
-`SKILL.md` macht den Skill auffindbar und steuert Einführung, Pflege und Audit. Es fordert erreichbare Verbraucher, konkrete Änderungsfolgen und belegte Verträge, damit ein Agent Änderungen beurteilen kann. Der Abschluss verlangt Strukturprüfung und eine zum Auftrag passende fachliche Kontrolle. Die Prüfung erfolgt mit `docs:finish` einmal pro Prompt mit Änderungen. Unverändert korrekte Dokus brauchen keine künstlichen Änderungen.
+`SKILL.md` controls introduction, maintenance, and audits. It requires English documentation, supported contracts, relevant relationships, and useful change implications. Still-correct documents remain unchanged; one shared finish checks structure after a prompt with changes.
 
-Die [Integrationsreferenz](references/format-documentation.md) erklärt die lokalen Kommandos. Der normale Pflegeauftrag liest die betroffenen lokalen Dokus, ohne eine zusätzliche AI-Runde oder einen vollständigen Dokumentationsaudit auszulösen. Anfangssnapshots und zusätzliche Änderungserkennung sind nicht erforderlich; der Agent stößt den Abschluss anhand seiner eigenen Arbeit an.
+Keep the [format reference](references/format-documentation.md) and [agent instructions](../AGENTS-documentation.md) consistent. Machine-format changes also affect the [checker](scripts/documentation-documentation.md).
 
-Bei Änderungen an Schema oder Qualitätsmaßstab die [Formatbeispiele](references/format-documentation.md) und die [Projektanweisungen](../AGENTS-documentation.md) konsistent halten. Änderungen am maschinellen Format betreffen außerdem das [Prüfwerkzeug](scripts/documentation-documentation.md). Eine reine Änderung der Formulierungen erfordert keinen neuen Verhaltenstest.
+For requirement links preserve [REQ-REQUIREMENTS-003](../requirements/skill-contracts.md#req-requirements-003). Independent use follows [REQ-SKILLS-001](../requirements/skill-contracts.md#req-skills-001); English output follows [REQ-CONTEXT-001](../requirements/skill-contracts.md#req-context-001).

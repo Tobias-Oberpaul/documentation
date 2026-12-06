@@ -1,12 +1,10 @@
 # finish
-Führt die beiden lokalen Dokumentationsprüfungen am Aufgabenende mit knapper Ausgabe aus.
+Run both local documentation steps at task completion with compact output.
 
-`finish.mjs` ruft nacheinander `docs:index` und `docs:check` über npm auf. Erfolgsausgaben der Unterprozesse bleiben lokal; der Abschluss liefert nur eine kurze Erfolgszeile. Bei einem Fehler endet die Kette mit Exitcode 1 und einem begrenzten Fehlertext. Das bündelt den Abschluss in einem Agent-Toolaufruf ohne eigenen Modellaufruf.
+`finish.mjs` invokes `docs:index` and then `docs:check`. Successful subprocess output stays local; the wrapper prints one short success line. A failure stops the sequence with exit code 1 and a bounded English diagnostic. The wrapper makes no model call.
 
-Der Agent startet `docs:finish` einmal am Ende eines Prompts mit Dateiänderungen. Das Skript hat keine Änderungserkennung, keinen Anfangssnapshot, keinen Sitzungszustand und keine automatischen Korrekturschleifen. Es erzeugt keine fachlichen Erklärungen und committet keine Dateien. Eine bereits korrekte Doku muss nicht künstlich geändert werden.
+The agent invokes `docs:finish` once after a prompt with changes. The script has no change detector, start snapshot, session state, automatic correction loop, source edits, or commits. Still-correct documentation needs no cosmetic edit.
 
-## Verbraucher und Änderungsfolgen
+The [npm scripts](../../package.json) invoke the CLI. The [finish behavior checks](../../tests/finish-documentation.md) exercise `finish(root)` and process exits. The [integration reference](../references/format-documentation.md) explains copying it into another project. Keep command names, instructions, and consumers aligned.
 
-Die [npm-Kommandos](../../package.json) starten die CLI; die [Verhaltenstests](../../tests/finish-documentation.md) prüfen die exportierte Funktion `finish(root)` und den Prozessausgang. Die [Formatreferenz](../references/format-documentation.md) erklärt das Kopieren in Zielprojekte. Bei Änderung der Kommandonamen beide Verbraucher sowie die Referenz und die Agentanweisungen aktualisieren.
-
-Jeder Kindprozess hat ein Zeitlimit von 30 Sekunden. Fehlerausgaben werden auf zwölf Zeilen und 2.000 Zeichen begrenzt; längere Diagnosen erfordern einen gezielten erneuten Aufruf des fehlgeschlagenen Einzelkommandos. `npm test` prüft die Reihenfolge, den Fehlerabbruch, knappe Ausgaben und Exitcodes.
+Each subprocess has a 30-second limit. Diagnostics are limited to twelve lines and 2,000 characters; invoke the failing individual command if full output is needed. Use `npm test` when changing the sequence, error handling, or CLI behavior.

@@ -1,12 +1,12 @@
 # tests
-Enthält isolierte Verhaltenstests für die Dokumentationsprüfung und die lokale Navigation.
+Provide isolated behavior checks for local navigation, structural validation, and the finish command.
 
-Die Tests legen temporäre Projekte an und entfernen nur ihre jeweils eigens erstellten Testverzeichnisse. Sie benötigen keine Installation von Testbibliotheken und ändern keine Produktressourcen.
+Temporary fixture projects are created and removed by their owning tests. The checks use Node's built-in test runner without extra packages and change no product resources. These tooling tests do not create an obligation to write tests for every product requirement.
 
 <!-- resource-bound:index:start -->
-## Wegweiser
+## Navigation
 
-- Elternordner [documentation/](../documentation-documentation.md)
-- Gruppe [documentation](documentation-documentation.md) — Sichert das beobachtbare Verhalten der Gruppierung, Ordnernavigation und Prüfmeldungen ab.
-- Gruppe [finish](finish-documentation.md) — Sichert den einmaligen lokalen Dokumentationsabschluss ohne zusätzliche Erfolgsausgaben ab.
+- Parent directory [product-assistent/](../product-assistent-documentation.md)
+- Group [documentation](documentation-documentation.md) — Protect grouping, local navigation, structural diagnostics, and stable root discovery.
+- Group [finish](finish-documentation.md) — Protect the single local finish sequence and compact agent-visible output.
 <!-- resource-bound:index:end -->
