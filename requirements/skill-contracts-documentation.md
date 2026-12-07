@@ -10,3 +10,5 @@ The collection declares an active applicability default once. The status require
 The decision-record and context-routing rules preserve material rationale without requiring transcripts, duplicate logs, or full-history reading. Their actual workflow rationale is linked from the [assistant decision summary](../assistant-documentation.md).
 
 See the [requirements capability](../product-requirements/SKILL-documentation.md) for ID and maintenance rules. This file is neither a complete implementation inventory nor a test mandate.
+
+[REQ-REQUIREMENTS-004](skill-contracts.md#req-requirements-004) establishes supported product purpose and user value as reusable context for downstream consumers. Changes affect the requirements skill, its format guidance, and the public usage guide.

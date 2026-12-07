@@ -10,6 +10,8 @@ Keep intended product behavior in one authoritative place so agents can align ch
 
 - Write all requirements, indexes, examples, local documentation additions, and agent instructions in English, regardless of the conversation or existing documentation language. Preserve necessary technical identifiers and domain names.
 - Requirements describe what the product should do. Local resource documentation explains the implementation. Existing code alone does not establish a product requirement.
+- Preserve the supported product or feature purpose: the problem or opportunity, intended audience, and expected user benefit. Reuse authoritative context through links at the appropriate product or topic level; do not require repeated fields on every requirement.
+- Keep expected benefits distinct from demonstrated outcomes. If material purpose or value context is missing, record the gap and clarify it in the product documentation from supported sources or user input. Do not invent it from code or ask users to restate context already available.
 - Give each requirement a stable, project-wide unique ID, a short title, and a clear behavioral statement. Organize topics by product capability, independently of implementation files and directories.
 - Keep each requirement's definition in exactly one authoritative place. Local documentation links relevant IDs with a short explanation of when they matter; do not duplicate the requirement text. Many areas may implement the same requirement.
 - Change requirements only for intentional product behavior changes. Never silently redefine them to match a defect, incidental implementation, or unsupported assumption.
@@ -30,6 +32,8 @@ For a material explanatory claim, `Observation:` means an actual scoped finding 
 Read existing agent instructions and find established requirements, product decisions, and explicit user requests. Preserve an existing authoritative requirements location and ID convention; do not create a competing system. Without one, use `requirements/README.md` as a small topic index with requirements in topic files beneath it. A small project may start with a single requirements file.
 
 Record only supported intended behavior. An explicit user request or an accepted product specification may authorize a requirement. Code, observations, and tests can help explain behavior but do not by themselves prove product intent. Mark unsupported deductions as proposals or open questions outside the binding requirements. Do not replace a confirmed contract with a conjecture.
+
+Read relevant purpose and user-value context before requesting additional explanation. Keep it accessible to downstream consumers such as release storytelling tools through the relevant requirements and ordinary Markdown links. A consumer's missing context should lead back to a documentation gap, not an independently invented product promise.
 
 An exploration direction or accepted implementation choice is not automatically a binding product requirement. Use a decision record as evidence of product intent only when its authority and scope support that interpretation. Detailed alternatives and historical reasons stay in their record; the requirement keeps the intended behavior.
 

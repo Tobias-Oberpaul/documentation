@@ -37,6 +37,10 @@ Agents must consider relevant requirements during changes and maintain them in t
 ## REQ-REQUIREMENTS-003 — Local references
 Local resource documents link requirements relevant to changes and explain when those IDs matter. A complete inventory of all implementing files is not required.
 
+<a id="req-requirements-004"></a>
+## REQ-REQUIREMENTS-004 — Product purpose and user value
+Preserve the supported problem or opportunity, intended audience, and expected user benefit alongside the relevant product or feature requirements. Reuse existing authoritative context through links rather than repeating it for every requirement. Downstream consumers, including release storytelling tools, must be able to trace product claims to that context and distinguish expected benefits from demonstrated outcomes. If material purpose or value context is missing, record the gap and clarify it in the product documentation; do not invent it from implementation details or require users to restate context already documented.
+
 <a id="req-workflow-001"></a>
 ## REQ-WORKFLOW-001 — No requirement test obligation
 Recording a product requirement must not make an automated acceptance test or other test code mandatory. The requirement and its relevant references are useful on their own.

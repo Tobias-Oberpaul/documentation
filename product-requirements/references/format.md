@@ -20,6 +20,8 @@ The entry point may state a few supported rules that apply to every change. Othe
 
 ## Minimal requirement
 
+At the product or topic level, preserve the supported problem or opportunity, intended audience, and expected benefit, or link to their authoritative source. For example, an inventory topic may explain who struggles with repeated item handling and what improvement the feature is intended to provide. Such an example is illustrative, not confirmed product intent. Individual requirements can share this context without repeating a fixed set of fields. Keep expected effects distinct from observed results and link evidence for demonstrated claims. Record material gaps explicitly and clarify them in the product documentation instead of inventing benefits from code.
+
 In `requirements/inventory.md`:
 
 ```markdown
@@ -87,6 +89,7 @@ Extend the applicable project instructions using the actual entry path. The foll
 The authoritative source starts at [requirements/README.md](requirements/README.md).
 Read relevant requirements through local documentation links or the topic index before changing behavior.
 Maintain requirements and affected local references in the same task when product behavior intentionally changes.
+Preserve supported product purpose, intended audience, and expected user value at the relevant product or topic level, reusing authoritative links. Read existing context before asking users to explain it again; clarify material gaps in the documentation and distinguish expected benefits from demonstrated results.
 Do not adapt requirements silently to implementation defects or unsupported assumptions.
 Write requirements and documentation in English.
 No test obligation or extra AI review round arises merely from having requirements.

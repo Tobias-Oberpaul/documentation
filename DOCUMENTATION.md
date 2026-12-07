@@ -24,6 +24,14 @@ A requirement may apply across many files and areas. Its authoritative definitio
 
 Do not read every skill reference or the complete decision history on every task. Local summaries identify the next useful link. Routine edits do not need historical records unless they challenge a relevant constraint. [Agent instructions](AGENTS.md#choose-context-by-question) define this repository's actual entry paths.
 
+## Preserve the product's why
+
+Product and feature context includes the problem or opportunity, intended audience, and expected user benefit alongside intended behavior. Keep this explanation at the relevant product or topic level, or link to its authoritative source; individual requirements do not need repeated fields.
+
+For downstream work such as a release video, start with this maintained context, follow the relevant requirements, and use resource documentation and implementation evidence to establish what was actually delivered. The consumer turns the documented purpose and supported behavior into a story. Users should not have to explain the same why again.
+
+If the problem, audience, or benefit is materially missing, record and clarify that gap in the product documentation using supported sources or user input. Do not infer a product promise from a code diff. Expected benefits remain expectations until evidence supports an outcome; numerical improvement claims need relevant evidence. Documentation makes context available through explicit links, not automatic access to every project or unpublished artifact.
+
 ## Understand information status
 
 The [shared status convention](context-statuses.md) explains how agents use the information. Decision records move through `exploring`, `proposed`, `accepted`, `superseded`, or `abandoned`. Requirements use `active`, `proposed`, or `retired`. Material claims can use `Observation:`, `Hypothesis:`, or `Unknown:` where uncertainty matters.
