@@ -74,3 +74,5 @@ Documentation must work without Performance, telemetry tickets, estimates or add
 The public website uses React component trees, with prerendering and hydration for interactive pages. Shared design-system components use ordinary CSS without a Tailwind requirement. Documentation skills remain independently installable without the website runtime.
 
 Shared website headers use one DS geometry and styling contract: dimensions, font metrics and border rendering must match other consumers at the same viewport and theme. Product content and navigation labels may differ; local header styling must not create visual drift.
+
+Documentation contents navigation uses the shared DS DocumentationToc, including active markers, tooltips, scroll tracking and responsive rail behavior. Consumers provide content and navigation targets instead of maintaining separate TOC implementations.

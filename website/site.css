@@ -1,4 +1,9 @@
-/* Product reading layout; palette, controls and navigation come from the design system. */
-.product-reader{display:grid;grid-template-columns:12rem minmax(0,52rem);gap:3rem;max-width:72rem;margin:3rem auto;padding:0 var(--page-gutter)}.product-reader aside{display:flex;flex-direction:column;gap:.75rem;align-self:start;position:sticky;top:2rem;font-size:.875rem}.product-reader aside a{text-decoration:none;color:hsl(var(--muted-foreground))}.product-reader article{min-width:0}.product-reader h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}.product-reader h2{margin:2.5rem 0 1rem;scroll-margin-top:2rem}.product-reader h3{margin:1.75rem 0 .75rem}.product-reader p,.product-reader ul,.product-reader ol,.product-reader table{margin-block:1rem}.product-reader p{color:inherit}.product-reader li{margin-block:.5rem}pre{position:relative;overflow:auto;background:hsl(var(--secondary));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:3rem 1rem 1rem;font-size:.875rem}code{overflow-wrap:anywhere}pre button{position:absolute;right:.5rem;top:.5rem}.product-reader table{display:block;overflow:auto;border-collapse:collapse;font-size:.875rem}th,td{text-align:left;padding:.75rem;border-bottom:1px solid hsl(var(--border));vertical-align:top}@media(max-width:900px){.product-reader{display:block;margin-block:2rem}.product-reader aside{position:static;flex-direction:row;flex-wrap:wrap;margin-bottom:2rem;gap:.5rem 1rem}}
-
-.product-reader{width:100%;min-width:0}.product-reader article{width:100%;max-width:100%}.product-reader pre,.product-reader table{max-width:100%}
+/* Product content only; reader geometry and TOC belong to the design system. */
+.assistant-article h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
+.assistant-article h2{margin:2.5rem 0 1rem}.assistant-article h3{margin:1.75rem 0 .75rem}
+.assistant-article p,.assistant-article ul,.assistant-article ol,.assistant-article table{margin-block:1rem}
+.assistant-article p{color:inherit}.assistant-article li{margin-block:.5rem}
+.assistant-article pre{position:relative;overflow:auto;background:hsl(var(--secondary));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:3rem 1rem 1rem;font-size:.875rem;max-width:100%}
+.assistant-article code{overflow-wrap:anywhere}.assistant-article pre button{position:absolute;right:.5rem;top:.5rem}
+.assistant-article table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:.875rem}
+.assistant-article th,.assistant-article td{text-align:left;padding:.75rem;border-bottom:1px solid hsl(var(--border));vertical-align:top}

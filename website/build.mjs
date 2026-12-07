@@ -17,7 +17,7 @@ await build({entryPoints:['website/client.jsx'],outfile:'dist/assets/react-site.
 for(const [file,out,title] of [['README.md','index.html','Overview'],['INSTALLATION.md','setup.html','Setup'],['PERFORMANCE.md','performance.html','Performance']]){
  let html=marked.parse(await readFile(file,'utf8'));
  html=html.replace(/href="(?!https?:|#|mailto:)([^"]+)"/g,(_,href)=>'href="'+source+'/blob/main/'+href+'"');
- const sections=[];html=html.replace(/<h2>(.*?)<\/h2>/g,(_,label)=>{const id='section-'+(sections.length+1);sections.push({id,label});return '<h2 id="'+id+'">'+label+'</h2>';});
+ const sections=[];html=html.replace(/<h2>(.*?)<\/h2>/g,(_,label)=>{const end=sections.length?'</section>':'';const id='section-'+(sections.length+1);sections.push({id,label});return end+'<section id="'+id+'"><h2>'+label+'</h2>';});if(sections.length)html+='</section>';
  const data={html,sections,title,source};const state=JSON.stringify(data).replace(/</g,'\\u003c');
  const markup=renderToString(React.createElement(App,data));
  await writeFile('dist/'+out,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Product Assistant keeps requirements, implementation knowledge and decisions useful for agents."><title>Product Assistant — '+title+'</title><link rel="stylesheet" href="assets/design-system/website.css"><link rel="stylesheet" href="assets/site.css"></head><body><div id="root" class="ds-site-root">'+markup+'</div><script type="application/json" id="site-data">'+state+'</script><script type="module" src="assets/react-site.js"></script></body></html>');
