@@ -66,8 +66,8 @@ Agents receive clear reading routes for intended behavior, implementation, ratio
 Distribute the portable Documentation skills through a versioned npm package with explicit host installation and synchronization. Preserve project-owned artifacts and protect locally modified skill copies. Installation does not itself generate factual project documentation or prove that host instructions are loaded.
 
 <a id="req-performance-001"></a>
-## REQ-PERFORMANCE-001 — Optional measurement
-Documentation must work without Performance, telemetry tickets, estimates or additional model calls. Do not install or activate Performance through the Documentation installer. A deeper Performance integration remains an open product decision.
+## REQ-PERFORMANCE-001 — Measurement integration excluded
+Performance is on hold and is not a Product Assistant capability or add-on. Do not distribute, install, activate, or advertise it through Product Assistant or consuming projects. The workflow introduces no telemetry, tracking tickets or effort estimates. Reopening the standalone experiment requires a new explicit user decision.
 
 <a id="req-website-001"></a>
 ## REQ-WEBSITE-001 — React website

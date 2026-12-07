@@ -40,6 +40,6 @@ try{
  else if(command==='docs'&&['index','check'].includes(args[0])&&args.length===1){const {run}=await import('../resource-bound-documentation/scripts/documentation.mjs');const result=await run(args[0],project);if(result.errors.length){console.error(result.errors.join('\n'));process.exitCode=1;}else console.log('Documentation OK.');}
  else if(command==='docs'&&args[0]==='finish'&&args.length===1){const result=spawnSync(process.execPath,[join(source,'resource-bound-documentation/scripts/finish.mjs')],{cwd:project,stdio:'inherit'});if(result.error)throw result.error;process.exitCode=result.status??1;}
  else if(command==='--version')console.log(JSON.parse(await readFile(join(source,'package.json'),'utf8')).version);
- else if(!command||command==='--help')console.log('Product Assistant\n  product-assistant init [codex claude kiro]\n  product-assistant sync [codex claude kiro]\n  product-assistant docs index|check|finish\n\nPerformance is a separate experiment and is not installed or enabled by Documentation.');
+ else if(!command||command==='--help')console.log('Product Assistant\n  product-assistant init [codex claude kiro]\n  product-assistant sync [codex claude kiro]\n  product-assistant docs index|check|finish');
  else throw new Error('Unknown command. Run product-assistant --help.');
 }catch(error){console.error(error.message);process.exitCode=1;}

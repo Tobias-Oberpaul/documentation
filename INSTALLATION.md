@@ -99,6 +99,6 @@ Projects can use the installed checker directly without copying scripts:
 }
 ```
 
-Merge these scripts into the target package.json, retaining unrelated commands. An agent still creates meaningful resource documentation and integrates the maintenance policy. Initialization alone is not evidence that the host has loaded the instructions. Performance is not installed or enabled by this command.
+Merge these scripts into the target package.json, retaining unrelated commands. An agent still creates meaningful resource documentation and integrates the maintenance policy. Initialization alone is not evidence that the host has loaded the instructions.
 
 All hosts use the same local `docs:finish` sequence if configured. No host-specific hook, additional AI review round, or parallel implementation of the workflow is required.

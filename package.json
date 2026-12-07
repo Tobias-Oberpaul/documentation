@@ -14,7 +14,7 @@
   },
   "documentationRoot": "product-assistent",
   "type": "module",
-  "description": "Portable Product Assistant skills for requirements, resource documentation and decisions, with optional performance tracking.",
+  "description": "Portable Product Assistant skills for requirements, resource documentation and decisions.",
   "license": "MIT",
   "bin": {
     "product-assistant": "./cli/assistant.mjs"

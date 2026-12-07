@@ -8,6 +8,7 @@ import {renderToString} from 'react-dom/server';
 const require=createRequire(import.meta.url);
 const source='https://github.com/Tobias-Oberpaul/product-assistant';
 await mkdir('dist/assets',{recursive:true});
+await rm('dist/performance.html',{force:true});
 await cp(require.resolve('@tobiasoberpaul/mdk/motion.css'),'dist/assets/motion.css');
 await rm('dist/assets/copy.js',{force:true});
 await cp(join(dirname(require.resolve('@tobiasoberpaul/design-system/package.json')),'styles'),'dist/assets/design-system',{recursive:true});
@@ -15,7 +16,7 @@ const compiled=await build({entryPoints:['website/app.jsx'],bundle:true,platform
 const module={exports:{}};new Function('module','exports','require',compiled.outputFiles[0].text)(module,module.exports,require);
 const {App}=module.exports;
 await build({entryPoints:['website/client.jsx'],outfile:'dist/assets/react-site.js',bundle:true,format:'esm',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
-for(const [file,out,title] of [['README.md','index.html','Overview'],['INSTALLATION.md','setup.html','Setup'],['PERFORMANCE.md','performance.html','Performance']]){
+for(const [file,out,title] of [['README.md','index.html','Overview'],['INSTALLATION.md','setup.html','Setup']]){
  let html=marked.parse(await readFile(file,'utf8'));
  html=html.replace(/href="(?!https?:|#|mailto:)([^"]+)"/g,(_,href)=>'href="'+source+'/blob/main/'+href+'"');
  const sections=[];html=html.replace(/<h2>(.*?)<\/h2>/g,(_,label)=>{const end=sections.length?'</section>':'';const id='section-'+(sections.length+1);sections.push({id,label});return end+'<section id="'+id+'"><h2>'+label+'</h2>';});if(sections.length)html+='</section>';

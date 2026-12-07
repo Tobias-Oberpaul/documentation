@@ -6,3 +6,5 @@ Prerender and bundle the React website from maintained Markdown sources.
 Each h2 and its following content form one section with a stable ID. Titles and IDs supply the shared DS TOC, preserving deep-link URLs while making scroll tracking independent of heading height.
 
 The build resolves `@tobiasoberpaul/mdk/motion.css` from the installed peer, copies it to assets/motion.css and links it in generated pages. It supplies the required transition tokens for the shared TOC; never reproduce those values in local CSS.
+
+Only Overview and Setup are published. The build removes the retired performance.html output so an incremental build cannot retain the former page.

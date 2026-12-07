@@ -22,7 +22,6 @@ Choose a route by question; do not open every branch. Authoritative requirements
 - Group [CLAUDE](CLAUDE-documentation.md) — Bridge Claude Code's project entry to the shared AGENTS.md policy.
 - Group [INSTALLATION](INSTALLATION-documentation.md) — Own installation, update, and instruction-loading guidance for Codex, Claude Code, and Kiro.
 - Group [LICENSE](LICENSE-documentation.md) — Declares the license under which this project can be reused.
-- Group [PERFORMANCE](PERFORMANCE-documentation.md) — Assess the proposed measurement integration and its practical limits.
 - Group [README](README-documentation.md) — Introduce assistant capabilities and reading routes for requirements, implementation, and decision rationale.
 - Group [assistant](assistant-documentation.md) — Own the cross-capability decision about preserving rationale and routing agent context.
 - Group [context-statuses](context-statuses-documentation.md) — Own the shared meaning and reading behavior of lifecycle labels and material claim prefixes.

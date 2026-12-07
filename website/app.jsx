@@ -10,7 +10,7 @@ function MarkdownContent({html,article}){
 export function App({html,sections,title,source}){
  const root=useRef(null),article=useRef(null),header=useRef(null);
  const tocSections=useMemo(()=>sections.map(({id,label})=>({id,title:label})),[sections]);
- const navigation=[['Overview','./'],['Setup','./setup.html'],['Performance','./performance.html']];
+ const navigation=[['Overview','./'],['Setup','./setup.html']];
  return <><a className="skip" href="#main">Skip to content</a>
   <ProductHeader headerRef={header} overlay className="top ds-website-header" navigationLabel="Product Assistant pages" brand={<a className="brand" href="./">Product Assistant</a>}
    navigation={navigation.map(([label,href])=><a key={label} href={href} aria-current={label===title?'page':undefined}>{label}</a>)} actions={<a className="source-link" href={source}>GitHub</a>}/>

@@ -1,7 +1,7 @@
 # React Product Assistant website
 Prerender and hydrate the public pages from maintained Markdown sources.
 
-The build uses app.jsx for React server rendering and client.jsx to hydrate the same component in the browser. README.md, INSTALLATION.md and PERFORMANCE.md remain the single sources of product copy. The application uses the shared design-system ProductHeader and Button components with ordinary CSS. React portals add copy controls to Markdown code blocks after hydration. Generated output belongs in dist/ and is deployed through GitHub Pages.
+The build uses app.jsx for React server rendering and client.jsx to hydrate the same component in the browser. README.md and INSTALLATION.md remain the single sources of product copy. The application uses the shared design-system ProductHeader and Button components with ordinary CSS. React portals add copy controls to Markdown code blocks after hydration. Generated output belongs in dist/ and is deployed through GitHub Pages.
 
 Contents navigation and the responsive reading surface come from the DS DocumentationToc and its stylesheet. The build groups each Markdown heading and its following content in a stable section so active tracking works between headings. There is no separate link-list sidebar or local TOC implementation.
 
