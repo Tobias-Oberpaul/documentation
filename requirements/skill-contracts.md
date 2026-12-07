@@ -80,3 +80,5 @@ Documentation contents navigation uses the shared DS DocumentationToc, including
 Shared content elements also use canonical DS recipes: article typography, tables, code panels, copying feedback, controls and responsive spacing must match equivalent elements in other consumers. Product-specific content and demonstrated third-party components keep their own purpose.
 
 Overview is a distinct product landing page with an introduction on the left and a concrete visualization of requirements, resource knowledge and decision rationale on the right. Documentation explains usage and concepts; Setup owns installation and updates. All three are explicit navigation destinations. Example visualizations must be labeled and must not imply live repository access or autonomous execution.
+
+Every public page includes the shared header color-theme toggle. Explicit light/dark choices persist across pages and reloads; the system preference applies before an explicit choice. Initialize the theme before paint and preserve keyboard access and consistent switch geometry.

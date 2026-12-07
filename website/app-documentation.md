@@ -10,3 +10,5 @@ Documentation pages render the shared DocumentationToc inside a data-ds-reader s
 Shared content uses ds-prose and useCodeBlocks from the DS. React mounts the same CopyButton in stable portal hosts; there is no independent copying implementation or article typography.
 
 Overview renders Home without the documentation reader or TOC. Documentation and Setup use the shared reader and code-copy integration. The same three navigation destinations are rendered on every page, with the current page identified semantically.
+
+ProductHeader automatically includes the shared theme control. The page application must not render a second switch. Theme classes and persistence are owned by the design system.

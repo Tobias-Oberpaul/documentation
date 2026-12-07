@@ -39,7 +39,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#22044954fce6cdfb0f62cc20815a810315f78bbd",
+    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#c58ead788bfd1035dfda29227420b698af18b046",
     "marked": "15.0.12",
     "react": "19.2.0",
     "react-dom": "19.2.0",
