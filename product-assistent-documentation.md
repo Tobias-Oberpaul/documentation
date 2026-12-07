@@ -20,6 +20,7 @@ Choose a route by question; do not open every branch. Authoritative requirements
 
 - Group [AGENTS](AGENTS-documentation.md) — Route agent context by question and establish the shared requirements, documentation, and decision workflow.
 - Group [CLAUDE](CLAUDE-documentation.md) — Bridge Claude Code's project entry to the shared AGENTS.md policy.
+- Group [DOCUMENTATION](DOCUMENTATION-documentation.md) — Own the public usage guide for the three Product Assistant capabilities.
 - Group [INSTALLATION](INSTALLATION-documentation.md) — Own installation, update, and instruction-loading guidance for Codex, Claude Code, and Kiro.
 - Group [LICENSE](LICENSE-documentation.md) — Declares the license under which this project can be reused.
 - Group [README](README-documentation.md) — Introduce assistant capabilities and reading routes for requirements, implementation, and decision rationale.

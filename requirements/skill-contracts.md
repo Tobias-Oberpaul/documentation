@@ -78,3 +78,5 @@ Shared website headers use one DS geometry and styling contract: dimensions, fon
 Documentation contents navigation uses the shared DS DocumentationToc, including active markers, tooltips, scroll tracking and responsive rail behavior. Consumers provide content and navigation targets instead of maintaining separate TOC implementations.
 
 Shared content elements also use canonical DS recipes: article typography, tables, code panels, copying feedback, controls and responsive spacing must match equivalent elements in other consumers. Product-specific content and demonstrated third-party components keep their own purpose.
+
+Overview is a distinct product landing page with an introduction on the left and a concrete visualization of requirements, resource knowledge and decision rationale on the right. Documentation explains usage and concepts; Setup owns installation and updates. All three are explicit navigation destinations. Example visualizations must be labeled and must not imply live repository access or autonomous execution.

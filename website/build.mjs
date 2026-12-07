@@ -16,9 +16,9 @@ const compiled=await build({entryPoints:['website/app.jsx'],bundle:true,platform
 const module={exports:{}};new Function('module','exports','require',compiled.outputFiles[0].text)(module,module.exports,require);
 const {App}=module.exports;
 await build({entryPoints:['website/client.jsx'],outfile:'dist/assets/react-site.js',bundle:true,format:'esm',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
-for(const [file,out,title] of [['README.md','index.html','Overview'],['INSTALLATION.md','setup.html','Setup']]){
- let html=marked.parse(await readFile(file,'utf8'));
- html=html.replace(/href="(?!https?:|#|mailto:)([^"]+)"/g,(_,href)=>'href="'+source+'/blob/main/'+href+'"');
+for(const [file,out,title] of [[null,'index.html','Overview'],['DOCUMENTATION.md','documentation.html','Documentation'],['INSTALLATION.md','setup.html','Setup']]){
+ let html=file?marked.parse(await readFile(file,'utf8')):'';
+ html=html.replace(/href="(?!https?:|#|mailto:)([^"]+)"/g,(_,href)=>'href="'+({'INSTALLATION.md':'./setup.html','DOCUMENTATION.md':'./documentation.html'}[href]??source+'/blob/main/'+href)+'"');
  const sections=[];html=html.replace(/<h2>(.*?)<\/h2>/g,(_,label)=>{const end=sections.length?'</section>':'';const id='section-'+(sections.length+1);sections.push({id,label});return end+'<section id="'+id+'"><h2>'+label+'</h2>';});if(sections.length)html+='</section>';
  const data={html,sections,title,source};const state=JSON.stringify(data).replace(/</g,'\\u003c');
  const markup=renderToString(React.createElement(App,data));

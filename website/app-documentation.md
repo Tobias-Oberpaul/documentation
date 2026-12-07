@@ -8,3 +8,5 @@ Keep the raw Markdown HTML prop memoized: updating portal state must not replace
 Documentation pages render the shared DocumentationToc inside a data-ds-reader scrolling surface. IDs belong to complete content sections. The shared component owns marker motion, active-section tracking and the compact rail; the application supplies only content and stable DOM refs.
 
 Shared content uses ds-prose and useCodeBlocks from the DS. React mounts the same CopyButton in stable portal hosts; there is no independent copying implementation or article typography.
+
+Overview renders Home without the documentation reader or TOC. Documentation and Setup use the shared reader and code-copy integration. The same three navigation destinations are rendered on every page, with the current page identified semantically.

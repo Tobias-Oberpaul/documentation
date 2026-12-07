@@ -18,14 +18,14 @@ These are local project/user locations, not a claim that every hosted surface re
 The third-party Skills CLI supports `codex`, `claude-code`, and `kiro-cli` targets. From the target project, install the same selected capabilities for the hosts you use:
 
 ```sh
-npx skills add Tobias-Oberpaul/documentation --agent codex claude-code kiro-cli --skill product-requirements resource-bound-documentation decision-records
+npx skills add Tobias-Oberpaul/product-assistant --agent codex claude-code kiro-cli --skill product-requirements resource-bound-documentation decision-records
 ```
 
 Remove unneeded agent names or skills. The installer uses `.kiro/skills/` for its `kiro-cli` target, the directory Kiro documents for workspace skills. Add `-g` for a user-wide installation. If symlinks are unavailable, use the installer's `--copy` option.
 
 ```sh
 npx skills check
-npx skills update -p --source Tobias-Oberpaul/documentation
+npx skills update -p --source Tobias-Oberpaul/product-assistant
 ```
 
 Commit the project skill lockfile and relevant managed skill files/links according to your team's workflow. Restore a locked installation with `npx skills install`. Update deliberately, not on every prompt. The CLI currently requires Node.js 22.20+; the bundled documentation scripts need Node.js 18+. These commands use the external installer, not an npm release of this repository. See its [agent targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and [command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
@@ -37,7 +37,7 @@ Copy any complete capability directory to the appropriate path above. Plain copi
 Kiro's skill import accepts a skill-folder URL, not this repository's root. For example:
 
 ```text
-https://github.com/Tobias-Oberpaul/documentation/tree/main/decision-records
+https://github.com/Tobias-Oberpaul/product-assistant/tree/main/decision-records
 ```
 
 Use the corresponding `product-requirements` or `resource-bound-documentation` URL for the other capabilities. Imported copies do not imply that future repository changes are automatically synchronized. See [Kiro skill import](https://kiro.dev/docs/skills/#importing-skills).

@@ -1,8 +1,4 @@
 # site
-Controls the Product Assistant reading layout while shared tokens, navigation and controls come from the design system.
+Compose the product landing page and its interactive context illustration using shared DS foundations.
 
-`site.css` — Controls the Product Assistant reading layout while shared tokens, navigation and controls come from the design system.
-
-Only article formatting and copy-button placement belong here. Reader geometry and contents navigation are defined by the DS; do not reintroduce a product-specific sidebar or TOC selectors.
-
-site.css intentionally contains no product-specific content styling. Reader geometry, typography, tables and code panels come from the DS.
+`site.css` owns the split landing-page layout, layered example documents, file paths and responsive visual composition. Shared hero typography, buttons, cards, badges, prose, code panels, header and reader geometry remain in the design system. Do not introduce local overrides for those common recipes or a separate TOC.
