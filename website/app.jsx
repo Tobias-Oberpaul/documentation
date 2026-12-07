@@ -1,23 +1,11 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {createPortal} from 'react-dom';
+import React,{useMemo,useRef} from 'react';
+import {useCodeBlocks} from '@tobiasoberpaul/design-system/code-block';
 import {ProductHeader} from '@tobiasoberpaul/design-system/product-header';
-import {Button} from '@tobiasoberpaul/design-system/ui/button';
 import {DocumentationToc} from '@tobiasoberpaul/design-system/documentation-toc';
 
-function CopyButton({text}){
- const [label,setLabel]=useState('Copy');const timer=useRef();
- useEffect(()=>()=>clearTimeout(timer.current),[]);
- async function copy(){try{await navigator.clipboard.writeText(text);setLabel('Copied');}catch{setLabel('Select and copy the command');}clearTimeout(timer.current);timer.current=setTimeout(()=>setLabel('Copy'),2000);}
- return <Button type="button" variant="outline" size="sm" onClick={copy}>{label}</Button>;
-}
 function MarkdownContent({html,article}){
- const [hosts,setHosts]=useState([]);
- const content=useMemo(()=>({__html:html}),[html]);
- useEffect(()=>{
-  const targets=[...article.current.querySelectorAll('pre code')].map(code=>{const host=document.createElement('span');host.className='copy-control';code.parentElement.prepend(host);return {host,text:code.textContent};});
-  setHosts(targets);return()=>targets.forEach(({host})=>host.remove());
- },[html]);
- return <><article className="assistant-article" ref={article} dangerouslySetInnerHTML={content}/>{hosts.map(({host,text},index)=>createPortal(<CopyButton text={text}/>,host,String(index)))}</>;
+ const {content,controls}=useCodeBlocks(article,html);
+ return <><article className="ds-prose" ref={article} dangerouslySetInnerHTML={content}/>{controls}</>;
 }
 export function App({html,sections,title,source}){
  const root=useRef(null),article=useRef(null),header=useRef(null);

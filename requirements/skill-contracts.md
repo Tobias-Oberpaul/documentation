@@ -76,3 +76,5 @@ The public website uses React component trees, with prerendering and hydration f
 Shared website headers use one DS geometry and styling contract: dimensions, font metrics and border rendering must match other consumers at the same viewport and theme. Product content and navigation labels may differ; local header styling must not create visual drift.
 
 Documentation contents navigation uses the shared DS DocumentationToc, including active markers, tooltips, scroll tracking and responsive rail behavior. Consumers provide content and navigation targets instead of maintaining separate TOC implementations.
+
+Shared content elements also use canonical DS recipes: article typography, tables, code panels, copying feedback, controls and responsive spacing must match equivalent elements in other consumers. Product-specific content and demonstrated third-party components keep their own purpose.

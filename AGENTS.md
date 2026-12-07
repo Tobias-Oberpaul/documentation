@@ -84,3 +84,5 @@ The wrapper runs `docs:index` and then `docs:check`, withholding successful subp
 The public website uses React with prerendering and hydration of the same application. Shared design-system components provide common UI using ordinary CSS. Markdown remains the source of product copy; React owns interactive controls. Website build dependencies must not become requirements for installing the agent skills.
 
 Use the DS DocumentationToc for contents navigation. Pass content section IDs and stable reader/article/header refs; do not implement a local sidebar, marker tracker or responsive TOC CSS. Article content may have product-specific formatting, while the common reader and TOC geometry stay in the DS.
+
+Use ds-prose, shared code-block controls and the canonical website-content.css recipes for content UI. Do not define local typography, table, code panel or button variants. Validate all published routes, including interactive states, when integrating shared styles.

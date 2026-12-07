@@ -1,9 +1,1 @@
-/* Product content only; reader geometry and TOC belong to the design system. */
-.assistant-article h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
-.assistant-article h2{margin:2.5rem 0 1rem}.assistant-article h3{margin:1.75rem 0 .75rem}
-.assistant-article p,.assistant-article ul,.assistant-article ol,.assistant-article table{margin-block:1rem}
-.assistant-article p{color:inherit}.assistant-article li{margin-block:.5rem}
-.assistant-article pre{position:relative;overflow:auto;background:hsl(var(--secondary));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:3rem 1rem 1rem;font-size:.875rem;max-width:100%}
-.assistant-article code{overflow-wrap:anywhere}.assistant-article pre button{position:absolute;right:.5rem;top:.5rem}
-.assistant-article table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:.875rem}
-.assistant-article th,.assistant-article td{text-align:left;padding:.75rem;border-bottom:1px solid hsl(var(--border));vertical-align:top}
+/* Shared reader, article, code and controls are owned by the design system. */
