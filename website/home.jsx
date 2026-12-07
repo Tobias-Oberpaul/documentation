@@ -1,3 +1,4 @@
+import {useMdkReveal} from '@tobiasoberpaul/design-system/site-motion';
 import React,{useRef,useState} from 'react';
 import {Button} from '@tobiasoberpaul/design-system/ui/button';
 import {Card} from '@tobiasoberpaul/design-system/ui/card';
@@ -13,14 +14,15 @@ const views=[
  {id:'decisions',label:'Decisions',question:'Why was this approach chosen?',path:'src/checkout/checkout.decision-guest.md',status:'accepted',tag:'DECISION · GUEST CHECKOUT',title:'Keep account creation optional',description:'Guest checkout keeps an extra step out of the purchase flow. Creating an account can happen after the order.',reason:'The reasoning stays available to the next agent.',kind:'branch'},
 ];
 function ContextPreview(){
- const [selected,setSelected]=useState(0),tabs=useRef([]),view=views[selected];
+ const [selected,setSelected]=useState(0),tabs=useRef([]),preview=useRef(null),view=views[selected];
+ useMdkReveal(preview,{key:selected,initial:false,selector:'.pa-editor-bar,.pa-context-path,.pa-context-panel[aria-hidden=false],.pa-answer'});
  function navigate(event,index){
   const next=event.key==='ArrowRight'?(index+1)%views.length:event.key==='ArrowLeft'?(index+views.length-1)%views.length:event.key==='Home'?0:event.key==='End'?views.length-1:null;
   if(next===null)return;event.preventDefault();setSelected(next);tabs.current[next]?.focus();
  }
  return <figure className="pa-preview" aria-label="Explore the product context available to the next agent">
   <div className="pa-preview-grid" aria-hidden="true"/>
-  <div className="pa-preview-content">
+  <div ref={preview} className="pa-preview-content">
    <div className="pa-example-caption"><span className="pa-example-dot"/><span>Example project</span><span className="pa-example-name">atlas / checkout</span></div>
    <Card className="pa-change"><span className="pa-change-icon"><Icon kind="spark"/></span><div><span className="pa-label">A product change</span><p>Let customers check out as guests.</p></div></Card>
    <div className="pa-connection" aria-hidden="true"><span/><Icon kind="arrow"/></div>
@@ -51,7 +53,8 @@ function ContextPreview(){
  </figure>;
 }
 export function Home(){
- return <main id="main" className="pa-home">
+ const root=useRef(null);useMdkReveal(root);
+ return <main ref={root} id="main" className="pa-home">
   <section className="pa-home-copy ds-hero-copy" aria-labelledby="home-title">
    <p className="ds-eyebrow">Product Assistant</p>
    <h1 id="home-title">Keep the why.<br/>Build what’s next.</h1>

@@ -12,3 +12,5 @@ Shared content uses ds-prose and useCodeBlocks from the DS. React mounts the sam
 Overview renders Home without the documentation reader or TOC. Documentation and Setup use the shared reader and code-copy integration. The same three navigation destinations are rendered on every page, with the current page identified semantically.
 
 ProductHeader automatically includes the shared theme control. The page application must not render a second switch. Theme classes and persistence are owned by the design system.
+
+Header repository actions are removed. ProductHeader supplies both theme and reduced-motion controls. useMdkReveal animates page content with MDK; the shared preference controls timing and ongoing finite transitions.

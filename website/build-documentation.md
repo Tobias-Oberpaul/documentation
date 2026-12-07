@@ -10,3 +10,5 @@ The build resolves `@tobiasoberpaul/mdk/motion.css` from the installed peer, cop
 Overview is a dedicated React landing page. Documentation at documentation.html renders the maintained DOCUMENTATION.md guide, while Setup renders INSTALLATION.md. The build removes the retired performance.html output so an incremental build cannot retain the former page.
 
 The generated document head runs the DS themeInitializationScript before loading styles or hydrating React. This applies saved light/dark preferences immediately and uses the system preference when none exists.
+
+The head initializer now restores both color and reduced-motion preferences before paint. The installed MDK stylesheet supplies page-entry and content-transition tokens.
