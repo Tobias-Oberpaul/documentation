@@ -81,6 +81,6 @@ Shared content elements also use canonical DS recipes: article typography, table
 
 Overview is a distinct product landing page with an introduction on the left and a concrete visualization of requirements, resource knowledge and decision rationale on the right. Documentation explains usage and concepts; Setup owns installation and updates. All three are explicit navigation destinations. Example visualizations must be labeled and must not imply live repository access or autonomous execution.
 
-Every public page includes the shared header color-theme toggle. Explicit light/dark choices persist across pages and reloads; the system preference applies before an explicit choice. Initialize the theme before paint and preserve keyboard access and consistent switch geometry.
+Every public page includes the shared header color-theme toggle. Explicit light/dark choices persist across pages and reloads; dark is the default before an explicit choice, regardless of the OS color scheme. Initialize the theme before paint and preserve keyboard access and consistent switch geometry.
 
 The website shell exposes shared color and reduced-motion controls and no promotional GitHub action. Every website uses MDK for page entries and interactive content transitions. The saved motion choice persists, system reduction remains authoritative, and reduced motion settles ongoing transitions without blocking navigation or controls.
