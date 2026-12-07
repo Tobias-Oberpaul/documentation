@@ -68,3 +68,7 @@ Distribute the portable Documentation skills through a versioned npm package wit
 <a id="req-performance-001"></a>
 ## REQ-PERFORMANCE-001 — Optional measurement
 Documentation must work without Performance, telemetry tickets, estimates or additional model calls. Do not install or activate Performance through the Documentation installer. A deeper Performance integration remains an open product decision.
+
+<a id="req-website-001"></a>
+## REQ-WEBSITE-001 — React website
+The public website uses React component trees, with prerendering and hydration for interactive pages. Shared design-system components use ordinary CSS without a Tailwind requirement. Documentation skills remain independently installable without the website runtime.

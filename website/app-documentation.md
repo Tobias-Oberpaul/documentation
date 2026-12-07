@@ -1,0 +1,6 @@
+# app
+Render the website through React using the shared design-system header.
+
+`app.jsx` renders navigation and maintained Markdown content, and owns interactive copy controls as React portals into code blocks. The build prerenders the same component used for hydration.
+
+Keep the raw Markdown HTML prop memoized: updating portal state must not replace the article's inner HTML and detach the copy-control hosts.

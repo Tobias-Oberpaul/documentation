@@ -6,7 +6,8 @@ Public site source and build integration using the shared product design system.
 
 - Parent directory [product-assistent/](../product-assistent-documentation.md)
 - Group [README](README-documentation.md) — Explains this area, its responsibilities and the relevant files and validation paths.
-- Group [build](build-documentation.md) — Builds the public pages from maintained Markdown and the pinned shared design package.
-- Group [copy](copy-documentation.md) — Adds copy controls to installation snippets and reports clipboard failures without hiding the command.
+- Group [app](app-documentation.md) — Render the website through React using the shared design-system header.
+- Group [build](build-documentation.md) — Prerender and bundle the React website from maintained Markdown sources.
+- Group [client](client-documentation.md) — Hydrate the prerendered website with the same React component and page data.
 - Group [site](site-documentation.md) — Controls the Product Assistant reading layout while shared tokens, navigation and controls come from the design system.
 <!-- resource-bound:index:end -->

@@ -78,3 +78,7 @@ npm run --silent docs:finish
 ```
 
 The wrapper runs `docs:index` and then `docs:check`, withholding successful subprocess output. Do not also repeat the individual commands. Run again only after further changes or a correction. A change task is complete only when `docs:check` succeeds. Run `npm test` for tooling changes. If an unchanged error repeats without a safe fix, report the blocker instead of looping. No independent lifecycle monitor is configured.
+
+## Website framework
+
+The public website uses React with prerendering and hydration of the same application. Shared design-system components provide common UI using ordinary CSS. Markdown remains the source of product copy; React owns interactive controls. Website build dependencies must not become requirements for installing the agent skills.

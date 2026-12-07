@@ -1,4 +1,4 @@
 # build
-Builds the public pages from maintained Markdown and the pinned shared design package.
+Prerender and bundle the React website from maintained Markdown sources.
 
-`build.mjs` — Builds the public pages from maintained Markdown and the pinned shared design package.
+`build.mjs` renders app.jsx to HTML, serializes escaped page data, and bundles client.jsx for hydration. Copy comes from maintained Markdown; CSS comes from the pinned design-system package.
